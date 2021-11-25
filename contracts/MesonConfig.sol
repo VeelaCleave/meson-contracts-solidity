@@ -4,6 +4,7 @@ pragma solidity 0.8.6;
 // import "@openzeppelin/contracts/access/Ownable.sol";
 
 /// @notice Parameters of the Meson contract
+/// for Ethereum
 contract MesonConfig {
   // Ref https://github.com/satoshilabs/slips/blob/master/slip-0044.md
   bytes4 constant CURRENT_CHAIN = 0x8000003c;
