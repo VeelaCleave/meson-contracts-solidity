@@ -4,6 +4,7 @@
 import {
   BaseContract,
   BigNumber,
+  BigNumberish,
   BytesLike,
   CallOverrides,
   PopulatedTransaction,
@@ -16,31 +17,67 @@ import { TypedEventFilter, TypedEvent, TypedListener, OnEvent } from "./common";
 
 export interface MesonStatesInterface extends utils.Interface {
   functions: {
+    "addressOfIndex(uint40)": FunctionFragment;
     "balanceOf(address,address)": FunctionFragment;
-    "getCoinType()": FunctionFragment;
-    "supportedTokens(address)": FunctionFragment;
+    "getShortCoinType()": FunctionFragment;
+    "indexOfAddress(address)": FunctionFragment;
+    "indexOfToken(address)": FunctionFragment;
+    "supportedTokens()": FunctionFragment;
+    "tokenForIndex(uint8)": FunctionFragment;
   };
 
+  encodeFunctionData(
+    functionFragment: "addressOfIndex",
+    values: [BigNumberish]
+  ): string;
   encodeFunctionData(
     functionFragment: "balanceOf",
     values: [string, string]
   ): string;
   encodeFunctionData(
-    functionFragment: "getCoinType",
+    functionFragment: "getShortCoinType",
     values?: undefined
   ): string;
   encodeFunctionData(
-    functionFragment: "supportedTokens",
+    functionFragment: "indexOfAddress",
     values: [string]
   ): string;
+  encodeFunctionData(
+    functionFragment: "indexOfToken",
+    values: [string]
+  ): string;
+  encodeFunctionData(
+    functionFragment: "supportedTokens",
+    values?: undefined
+  ): string;
+  encodeFunctionData(
+    functionFragment: "tokenForIndex",
+    values: [BigNumberish]
+  ): string;
 
+  decodeFunctionResult(
+    functionFragment: "addressOfIndex",
+    data: BytesLike
+  ): Result;
   decodeFunctionResult(functionFragment: "balanceOf", data: BytesLike): Result;
   decodeFunctionResult(
-    functionFragment: "getCoinType",
+    functionFragment: "getShortCoinType",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "indexOfAddress",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "indexOfToken",
     data: BytesLike
   ): Result;
   decodeFunctionResult(
     functionFragment: "supportedTokens",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
+    functionFragment: "tokenForIndex",
     data: BytesLike
   ): Result;
 
@@ -74,70 +111,139 @@ export interface MesonStates extends BaseContract {
   removeListener: OnEvent<this>;
 
   functions: {
+    addressOfIndex(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<[string]>;
+
     balanceOf(
-      arg0: string,
-      arg1: string,
+      token: string,
+      addr: string,
       overrides?: CallOverrides
     ): Promise<[BigNumber]>;
 
-    getCoinType(overrides?: CallOverrides): Promise<[string]>;
+    getShortCoinType(overrides?: CallOverrides): Promise<[string]>;
+
+    indexOfAddress(arg0: string, overrides?: CallOverrides): Promise<[number]>;
+
+    indexOfToken(token: string, overrides?: CallOverrides): Promise<[number]>;
 
     supportedTokens(
-      arg0: string,
       overrides?: CallOverrides
-    ): Promise<[boolean]>;
+    ): Promise<[string[]] & { tokens: string[] }>;
+
+    tokenForIndex(
+      tokenIndex: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<[string]>;
   };
 
+  addressOfIndex(
+    arg0: BigNumberish,
+    overrides?: CallOverrides
+  ): Promise<string>;
+
   balanceOf(
-    arg0: string,
-    arg1: string,
+    token: string,
+    addr: string,
     overrides?: CallOverrides
   ): Promise<BigNumber>;
 
-  getCoinType(overrides?: CallOverrides): Promise<string>;
+  getShortCoinType(overrides?: CallOverrides): Promise<string>;
 
-  supportedTokens(arg0: string, overrides?: CallOverrides): Promise<boolean>;
+  indexOfAddress(arg0: string, overrides?: CallOverrides): Promise<number>;
+
+  indexOfToken(token: string, overrides?: CallOverrides): Promise<number>;
+
+  supportedTokens(overrides?: CallOverrides): Promise<string[]>;
+
+  tokenForIndex(
+    tokenIndex: BigNumberish,
+    overrides?: CallOverrides
+  ): Promise<string>;
 
   callStatic: {
+    addressOfIndex(
+      arg0: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<string>;
+
     balanceOf(
-      arg0: string,
-      arg1: string,
+      token: string,
+      addr: string,
       overrides?: CallOverrides
     ): Promise<BigNumber>;
 
-    getCoinType(overrides?: CallOverrides): Promise<string>;
+    getShortCoinType(overrides?: CallOverrides): Promise<string>;
 
-    supportedTokens(arg0: string, overrides?: CallOverrides): Promise<boolean>;
+    indexOfAddress(arg0: string, overrides?: CallOverrides): Promise<number>;
+
+    indexOfToken(token: string, overrides?: CallOverrides): Promise<number>;
+
+    supportedTokens(overrides?: CallOverrides): Promise<string[]>;
+
+    tokenForIndex(
+      tokenIndex: BigNumberish,
+      overrides?: CallOverrides
+    ): Promise<string>;
   };
 
   filters: {};
 
   estimateGas: {
-    balanceOf(
-      arg0: string,
-      arg1: string,
+    addressOfIndex(
+      arg0: BigNumberish,
       overrides?: CallOverrides
     ): Promise<BigNumber>;
 
-    getCoinType(overrides?: CallOverrides): Promise<BigNumber>;
+    balanceOf(
+      token: string,
+      addr: string,
+      overrides?: CallOverrides
+    ): Promise<BigNumber>;
 
-    supportedTokens(
-      arg0: string,
+    getShortCoinType(overrides?: CallOverrides): Promise<BigNumber>;
+
+    indexOfAddress(arg0: string, overrides?: CallOverrides): Promise<BigNumber>;
+
+    indexOfToken(token: string, overrides?: CallOverrides): Promise<BigNumber>;
+
+    supportedTokens(overrides?: CallOverrides): Promise<BigNumber>;
+
+    tokenForIndex(
+      tokenIndex: BigNumberish,
       overrides?: CallOverrides
     ): Promise<BigNumber>;
   };
 
   populateTransaction: {
-    balanceOf(
-      arg0: string,
-      arg1: string,
+    addressOfIndex(
+      arg0: BigNumberish,
       overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
 
-    getCoinType(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+    balanceOf(
+      token: string,
+      addr: string,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
 
-    supportedTokens(
+    getShortCoinType(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    indexOfAddress(
       arg0: string,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
+
+    indexOfToken(
+      token: string,
+      overrides?: CallOverrides
+    ): Promise<PopulatedTransaction>;
+
+    supportedTokens(overrides?: CallOverrides): Promise<PopulatedTransaction>;
+
+    tokenForIndex(
+      tokenIndex: BigNumberish,
       overrides?: CallOverrides
     ): Promise<PopulatedTransaction>;
   };
