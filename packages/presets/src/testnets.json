@@ -11,7 +11,7 @@
       "walletconnect"
     ],
     "addressFormat": "hex",
-    "url": "https://ropsten.infura.io/v3/${INFURA_API_KEY}",
+    "url": "https://rpc.ankr.com/eth_ropsten",
     "explorer": "https://ropsten.etherscan.io",
     "mesonAddress": "0xAB3F5A89FdaD07e5CEdf005BF8387CcD59c6Af98",
     "tokens": [
@@ -50,27 +50,27 @@
       "symbol": "tBNB",
       "decimals": 18
     },
-    "mesonAddress": "0xEdaeb96bF8692Acc91d7d0F92B6BD08Fc43EAAf9",
+    "mesonAddress": "0x811CFCFa71baD1Fa93454C4496094Ab9446f07bD",
     "tokens": [
       {
         "name": "USDC",
         "symbol": "USDC",
         "decimals": 18,
-        "addr": "0x84271EAa186c4d2441ff02c853e881C6bdcB9027",
+        "addr": "0x6e86421f4e9667af87BBf4F3c7ec85130880Fa83",
         "tokenIndex": 33
       },
       {
         "name": "USDT",
         "symbol": "USDT",
         "decimals": 18,
-        "addr": "0x54Ac1B50D6187449e3586Be6A9cd7FABBBf671c7",
+        "addr": "0xaff1B7dDBD1151F789Cb5b8eD363858CDDC40aBB",
         "tokenIndex": 34
       },
       {
-        "name": "BUST",
-        "symbol": "BUST",
+        "name": "BUSD",
+        "symbol": "BUSD",
         "decimals": 18,
-        "addr": "0x2237091a0B44127f79DBd4298C8507741C95C824",
+        "addr": "0x5a6771B82128E3590D4b9927Eb0Cb58F0660ec7C",
         "tokenIndex": 35
       }
     ]
@@ -187,7 +187,7 @@
         "tokenIndex": 2
       }
     ],
-    "uctAddress": "0xBDFE12A2290883886fDa279472a5E9F41f6C0D5e"
+    "uctAddress": "0xD14a715D5d1CBCBcd9ff9A711723f2F7eFa04542"
   },
   {
     "id": "ftm-testnet",
@@ -520,6 +520,7 @@
         "tokenIndex": 2,
         "addr": "0xdf5A60db3B5B228E02B6209175797a996b4e1F31"
       }
-    ]
+    ],
+    "uctAddress": "0x88C6C4B902EEB10E192282F74B894bB7AA8B0640"
   }
 ]
