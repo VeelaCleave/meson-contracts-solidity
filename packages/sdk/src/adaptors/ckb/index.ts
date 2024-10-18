@@ -214,7 +214,12 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
     let newDataList = ''
     while (dataList.length > 0) {
       const item = dataList.substring(0, 4)
-      const updatedItem = (Number('0x' + item.substring(0, 2)) - delta).toString(16).padStart(2, '0') + item.substring(2)
+      const updatedValue = Number('0x' + item.substring(0, 2)) - delta
+      if (updatedValue < 0) {
+        dataList = dataList.substring(4)
+        continue
+      }
+      const updatedItem = updatedValue.toString(16).padStart(2, '0') + item.substring(2)
       if (newItem === updatedItem) {
         throw new Error('Duplicated item in ref cell')
       }

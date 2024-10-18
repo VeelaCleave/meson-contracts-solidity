@@ -88,19 +88,19 @@ export default class BtcAdaptor implements IAdaptor {
         const hash = await this.#getTipHash()
         const block = await this.#getBlock(hash)
         const txs = params[1] && await this.#getBlockTxs(hash)
-        return _wrapBtcBlock(block, txs, this.mesonAddress)
+        return _wrapBtcBlock(block, txs || [], this.mesonAddress)
       }
       const hash = await this.#getBlockHashByHeight(params[0])
       const block = await this.#getBlock(hash)
       const txs = params[1] && await this.#getBlockTxs(hash)
-      return _wrapBtcBlock(block, txs, this.mesonAddress)
+      return _wrapBtcBlock(block, txs || [], this.mesonAddress)
     } else if (method === 'eth_getBlockByHash') {
       if (params[0] === 'n/a') {
         return {}
       }
       const block = await this.#getBlock(params[0])
       const txs = params[1] && await this.#getBlockTxs(params[0])
-      return _wrapBtcBlock(block, txs, this.mesonAddress)
+      return _wrapBtcBlock(block, txs || [], this.mesonAddress)
     }
   }
 
@@ -191,7 +191,7 @@ function _wrapBtcTx(raw, mesonAddress) {
     hash: raw.txid,
     status: block.confirmed ? '1' : '0',
     to: matched.map(v => v.scriptpubkey_address),
-    input: matched.map(v => v.value),
+    input: matched.map(v => v.value.toString()),
     value: '0',
     timestamp: block.block_time.toString(),
   }

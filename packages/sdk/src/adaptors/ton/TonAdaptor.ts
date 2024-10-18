@@ -108,10 +108,19 @@ export default class TonAdaptor implements IAdaptor {
 
   protected _wrapTonTx(tx: Trace) {
     const { transaction } = tx
-    const parsed = transaction.in_msg.decoded_body?.actions.map(a => {
-      switch (a.msg.sum_type) {
+    const { decoded_op_name, decoded_body } = transaction.in_msg
+
+    let messageList
+    if (decoded_op_name === 'wallet_signed_v4') {
+      messageList = decoded_body.payload.map(a => a.message)
+    } else if (decoded_op_name === 'wallet_signed_external_v5_r1') {
+      messageList = decoded_body.actions.map(a => a.msg)
+    }
+
+    const parsed = messageList?.map(msg => {
+      switch (msg.sum_type) {
         case 'MessageInternal': {
-          const data = a.msg.message_internal.body.value
+          const data = msg.message_internal.body.value
           if (data.sum_type === 'JettonTransfer') {
             return {
               value: data.value.amount,
@@ -121,10 +130,11 @@ export default class TonAdaptor implements IAdaptor {
           return
         }
         default:
-          console.log(a)
+          console.log(msg)
           return
       }
     })
+
     return {
       blockHash: 'n/a',
       blockNumber: '',
