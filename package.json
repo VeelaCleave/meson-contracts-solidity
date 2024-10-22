@@ -94,7 +94,9 @@
     "deploy:taiko": "hardhat deploy --mainnet taiko --upgradable true",
     "deploy:ailayer": "hardhat deploy --mainnet ailayer --upgradable true",
     "deploy:zircuit": "hardhat deploy --mainnet zircuit --upgradable true",
-    "deploy:iotex": "hardhat deploy --mainnet iotex --upgradable true"
+    "deploy:iotex": "hardhat deploy --mainnet iotex --upgradable true",
+    "deploy:sei": "hardhat deploy --mainnet sei --upgradable true",
+    "deploy:duck": "hardhat deploy --mainnet duck --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",

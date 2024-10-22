@@ -1333,6 +1333,22 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "SolvBTC",
+        "symbol": "SolvBTC",
+        "decimals": 18,
+        "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
+        "tokenIndex": 75,
+        "partner": "free"
+      },
+      {
+        "name": "SolvBTC.BBN",
+        "symbol": "SolvBTC.BBN",
+        "decimals": 18,
+        "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
+        "tokenIndex": 81,
+        "partner": "free"
       }
     ]
   },
@@ -1979,7 +1995,8 @@
         "decimals": 6,
         "addr": "0x5d4b302506645c37ff133b98c4b50a5ae14841659738d6d733d59d0d217a93bf::coin::COIN",
         "link": "object/0x5d4b302506645c37ff133b98c4b50a5ae14841659738d6d733d59d0d217a93bf",
-        "tokenIndex": 1
+        "tokenIndex": 1,
+        "disabled": true
       },
       {
         "name": "Tether USD",
@@ -1988,6 +2005,14 @@
         "addr": "0xc060006111016b8a020ad5b33834984a437aaa7d3c74c18e09a95d48aceab08c::coin::COIN",
         "link": "object/0xc060006111016b8a020ad5b33834984a437aaa7d3c74c18e09a95d48aceab08c",
         "tokenIndex": 2
+      },
+      {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7::usdc::USDC",
+        "link": "object/0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7",
+        "tokenIndex": 9
       }
     ]
   },
@@ -3172,7 +3197,7 @@
   },
   {
     "id": "ton",
-    "name": "TON",
+    "name": "Ton",
     "alias": "TON",
     "chainId": "ton:-239",
     "slip44": "0x8000025f",
@@ -3182,7 +3207,7 @@
     ],
     "addressFormat": "ton",
     "url": "https://toncenter.com/api/v2/jsonRPC",
-    "explorer": "https://tonviewer.com/",
+    "explorer": "https://tonviewer.com",
     "nativeCurrency": {
       "name": "TON",
       "symbol": "TON",
@@ -3200,6 +3225,68 @@
         "addr": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
         "link": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
         "tokenIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "sei",
+    "name": "Sei",
+    "alias": "SEI",
+    "chainId": "0x531",
+    "slip44": "0x80000531",
+    "shortSlip44": "0x0531",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://evm-rpc.sei-apis.com",
+    "explorer": "https://seitrace.com",
+    "nativeCurrency": {
+      "name": "SEI",
+      "symbol": "SEI",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Merlin BTC",
+        "symbol": "M-BTC",
+        "decimals": 18,
+        "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
+        "tokenIndex": 67,
+        "partner": "free"
+      }
+    ]
+  },
+  {
+    "id": "duck",
+    "name": "DuckChain",
+    "alias": "DUCK",
+    "chainId": "0x15a9",
+    "slip44": "0x800015a9",
+    "shortSlip44": "0x15a9",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.duckchain.io",
+    "explorer": "https://scan.duckchain.io",
+    "nativeCurrency": {
+      "name": "TON",
+      "symbol": "TON",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Merlin BTC",
+        "symbol": "M-BTC",
+        "decimals": 18,
+        "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
+        "tokenIndex": 67,
+        "partner": "free"
       }
     ]
   }
