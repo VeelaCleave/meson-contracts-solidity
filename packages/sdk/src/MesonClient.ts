@@ -140,7 +140,7 @@ export class MesonClient {
       return 'matic'
     } else if (lowerCaseSymbol.includes('usdc') || lowerCaseSymbol.includes('usdbc')) {
       return 'usdc'
-    } else if (lowerCaseSymbol.includes('usdt')) {
+    } else if (lowerCaseSymbol.includes('usdt') || lowerCaseSymbol.includes('usd₮')) {
       return 'usdt'
     } else if (lowerCaseSymbol.includes('busd')) {
       return 'busd'
