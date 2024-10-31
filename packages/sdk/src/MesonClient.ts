@@ -116,8 +116,10 @@ export class MesonClient {
         return 'pod'
       }
       return 'stablecoins'
-    } else if (tokenIndex <= 128) {
+    } else if (tokenIndex <= 112) {
       return (Math.floor(tokenIndex / 2) - 31).toString()
+    } else if (tokenIndex <= 128) {
+      return (tokenIndex - 88).toString()
     } else {
       return 'unknown'
     }

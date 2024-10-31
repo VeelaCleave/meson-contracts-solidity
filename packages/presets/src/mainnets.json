@@ -135,6 +135,14 @@
         "addr": "0x0F3A12b78FEE11Ee088E454a0547BdBC5A253a6d",
         "tokenIndex": 69,
         "partner": "free"
+      },
+      {
+        "name": "uBTC",
+        "symbol": "uBTC",
+        "decimals": 18,
+        "addr": "0x160025Ea66a26eCA9ea4042B22F618381fCB86Cb",
+        "tokenIndex": 79,
+        "partner": "free"
       }
     ]
   },
@@ -240,6 +248,14 @@
         "decimals": 8,
         "addr": "0xf9C4FF105803A77eCB5DAE300871Ad76c2794fa4",
         "tokenIndex": 113,
+        "partner": "free"
+      },
+      {
+        "name": "uBTC",
+        "symbol": "uBTC",
+        "decimals": 18,
+        "addr": "0x2a3DC2D5daF9c8c46C954b8669F4643C6b1C081a",
+        "tokenIndex": 79,
         "partner": "free"
       }
     ]
@@ -959,6 +975,22 @@
         "partner": "free"
       },
       {
+        "name": "MERL",
+        "symbol": "MERL",
+        "decimals": 18,
+        "addr": "0x985bf15218C2B25d9675D5ac6f1dBE0847Eee759",
+        "tokenIndex": 69,
+        "partner": "free"
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0x6B2a01A5f79dEb4c2f3c0eDa7b01DF456FbD726a",
+        "tokenIndex": 114,
+        "partner": "free"
+      },
+      {
         "name": "BBTC",
         "symbol": "BBTC",
         "decimals": 18,
@@ -1438,6 +1470,14 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 251
+      },
+      {
+        "name": "uBTC",
+        "symbol": "uBTC",
+        "decimals": 18,
+        "addr": "0xf7fB2DF9280eB0a76427Dc3b34761DB8b1441a49",
+        "tokenIndex": 79,
+        "partner": "free"
       }
     ]
   },
@@ -3147,6 +3187,14 @@
         "decimals": 18,
         "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
         "tokenIndex": 67,
+        "partner": "free"
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0x93919784C523f39CACaa98Ee0a9d96c3F32b593e",
+        "tokenIndex": 114,
         "partner": "free"
       }
     ]

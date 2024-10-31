@@ -43,6 +43,7 @@ contract MesonTokens {
   ///       83:      SolvBTC.ENA
   ///     113-128:  3rd party tokens (decimals 8)
   ///       113:     pumpBTC
+  ///       114:     uniBTC
   ///     129-190: (Unspecified)
   ///     191:     No-swap core
   ///     192-235: (Unspecified)
