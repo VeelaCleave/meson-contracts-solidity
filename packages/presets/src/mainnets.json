@@ -401,6 +401,14 @@
         "addr": "0x346c574C56e1A4aAa8dc88Cda8F7EB12b39947aB",
         "tokenIndex": 81,
         "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
+        "tokenIndex": 113,
+        "partner": "free"
       }
     ]
   },
@@ -800,6 +808,22 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "Merlin BTC",
+        "symbol": "M-BTC",
+        "decimals": 18,
+        "addr": "0xE757355edba7ced7B8c0271BBA4eFDa184aD75Ab",
+        "tokenIndex": 67,
+        "partner": "free"
+      },
+      {
+        "name": "MERL",
+        "symbol": "MERL",
+        "decimals": 18,
+        "addr": "0x074be38e474F17ABC9B66D781CC2249C90F9bF63",
+        "tokenIndex": 69,
+        "partner": "free"
       }
     ]
   },
@@ -965,6 +989,14 @@
         "decimals": 8,
         "addr": "0xcDd475325D6F564d27247D1DddBb0DAc6fA0a5CF",
         "tokenIndex": 242
+      },
+      {
+        "name": "SolvBTC",
+        "symbol": "SolvBTC",
+        "decimals": 18,
+        "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
+        "tokenIndex": 75,
+        "partner": "free"
       },
       {
         "name": "Merlin BTC",
@@ -2444,6 +2476,14 @@
         "decimals": 18,
         "addr": "0x5B1Fb849f1F76217246B8AAAC053b5C7b15b7dc3",
         "tokenIndex": 75,
+        "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0x5a2aa871954eBdf89b1547e75d032598356caad5",
+        "tokenIndex": 113,
         "partner": "free"
       },
       {
