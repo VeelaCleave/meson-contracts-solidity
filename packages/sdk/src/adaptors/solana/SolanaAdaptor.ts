@@ -141,7 +141,7 @@ function _wrapSolanaTx(raw: VersionedTransactionResponse) {
     blockTime,
     slot,
     transaction: { signatures, message },
-    meta: { err, logMessages, innerInstructions, loadedAddresses }
+    meta: { fee, err, logMessages, innerInstructions, loadedAddresses }
   } = raw
   const { recentBlockhash } = message
   const accountKeys = message.version === 'legacy'
@@ -166,6 +166,7 @@ function _wrapSolanaTx(raw: VersionedTransactionResponse) {
     to: allParsed.map(parsed => parsed.programId),
     input: allParsed.map(parsed => parsed.data),
     value: '0',
+    fee,
     timestamp: blockTime,
     status: err ? '0x0' : '0x1'
   }

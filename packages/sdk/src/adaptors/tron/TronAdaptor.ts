@@ -33,7 +33,7 @@ export default class TronAdaptor implements IAdaptor {
   }
 
   async getGasPrice() {
-    return BigNumber.from(0)
+    return BigNumber.from(420_000_000_000_000)
   }
 
   async getTransactionCount(addr: string) {
@@ -169,15 +169,17 @@ function _wrapTronTx(raw) {
 }
 
 function _wrapTronReceipt(raw) {
+  const { energy_usage, energy_usage_total, net_usage } = raw.receipt
   return {
     blockHash: '',
     status: raw.receipt?.result === 'SUCCESS' ? '1' : '0',
     blockNumber: raw.blockNumber,
     timestamp: Math.floor(raw.blockTimeStamp / 1000).toString(),
+    fee: raw.fee || 0,
     logs: raw.log?.map(log => ({
-        address: TronWeb.address.fromHex(`0x${log.address}`),
-        topics: log.topics.map(topic => `0x${topic}`),
-        data: `0x${log.data || ''}`
+      address: TronWeb.address.fromHex(`0x${log.address}`),
+      topics: log.topics.map(topic => `0x${topic}`),
+      data: `0x${log.data || ''}`
     })),
   }
 }

@@ -1972,9 +1972,9 @@
     ]
   },
   {
-    "id": "klaytn",
-    "name": "Klaytn",
-    "alias": "klaytn",
+    "id": "kaia",
+    "name": "Kaia",
+    "alias": "kaia",
     "chainId": "0x2019",
     "slip44": "0x80002019",
     "shortSlip44": "0x2019",
@@ -1983,11 +1983,11 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://public-en-cypress.klaytn.net",
-    "explorer": "https://klaytnscope.com",
+    "url": "https://public-en.node.kaia.io",
+    "explorer": "https://kaiascope.com",
     "nativeCurrency": {
-      "name": "KLAY",
-      "symbol": "KLAY",
+      "name": "KAIA",
+      "symbol": "KAIA",
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
