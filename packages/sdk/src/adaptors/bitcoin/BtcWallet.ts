@@ -25,7 +25,7 @@ export default class BtcWallet extends BtcAdaptor {
       this.#address = btclib.payments.p2wpkh({ pubkey: this.pubkey, network: this.network }).address
     }
 
-    this.#dustValue = 10000
+    this.#dustValue = 600
     this.#tolerance = 4
   }
 
@@ -40,7 +40,7 @@ export default class BtcWallet extends BtcAdaptor {
   async _getTransferSkeleton({ to, value }) {
     // Fetch utxos
     const response = await fetch(`${this.nodeUrl}/address/${this.#address}/utxo`)
-    const utxos = await response.json()
+    const utxos = (await response.json()).sort(() => Math.sign(Math.random() - 0.5))
     const feeRate = (await this._getFeeRate()).fastestFee
 
     // Collect utxos until reach the value
