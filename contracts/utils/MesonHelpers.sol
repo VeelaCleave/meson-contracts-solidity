@@ -182,9 +182,12 @@ contract MesonHelpers is MesonConfig, Context {
     } else if (tokenIndex <= 64) {
       // Stablecoins [1, 64] -> 0
       return 0;
+    } else if (tokenIndex <= 112) {
+      // 3rd party tokens [65, 112] -> [1, 24]
+      return (tokenIndex + 1) / 2 - 32;
     } else if (tokenIndex <= 128) {
-      // 3rd party tokens [65, 128] -> [1, 33]
-      return tokenIndex / 2 - 31;
+      // 3rd party tokens [113, 128] -> [33, 48]
+      return tokenIndex - 80;
     }
     revert("Token index not allowed for swapping");
   }

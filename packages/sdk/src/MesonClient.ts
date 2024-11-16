@@ -117,9 +117,11 @@ export class MesonClient {
       }
       return 'stablecoins'
     } else if (tokenIndex <= 112) {
-      return (Math.floor(tokenIndex / 2) - 31).toString()
+      // [65, 112] -> [1, 24]
+      return (Math.floor((tokenIndex + 1) / 2) - 32).toString()
     } else if (tokenIndex <= 128) {
-      return (tokenIndex - 88).toString()
+      // [113, 128] -> [33, 48]
+      return (tokenIndex - 80).toString()
     } else {
       return 'unknown'
     }
