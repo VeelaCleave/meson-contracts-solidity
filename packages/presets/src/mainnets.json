@@ -3378,5 +3378,27 @@
         "partner": "free"
       }
     ]
+  },
+  {
+    "id": "morph",
+    "name": "Morph",
+    "alias": "MORPH",
+    "chainId": "0xb02",
+    "slip44": "0x80000b02",
+    "shortSlip44": "0x0b02",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.morphl2.io",
+    "explorer": "https://explorer.morphl2.io",
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": []
   }
 ]
