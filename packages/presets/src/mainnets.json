@@ -2029,7 +2029,6 @@
       "decimals": 8
     },
     "mesonAddress": "0xc0de4c979914cc543a8b57829b4eca3829a4362791ccaf153d7c8dafc9d5dd37",
-    "uctAddress": "0xc0de4c979914cc543a8b57829b4eca3829a4362791ccaf153d7c8dafc9d5dd37::Coins::UCT",
     "tokens": [
       {
         "name": "USD Coin",
@@ -2821,6 +2820,13 @@
         "tokenIndex": 242
       },
       {
+        "name": "Bridged USDC (BOB)",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0xe75D0fB2C24A55cA1e3F96781a2bCC7bdba058F0",
+        "tokenIndex": 1
+      },
+      {
         "name": "Tether USD",
         "symbol": "USDT",
         "decimals": 6,
@@ -3230,6 +3236,27 @@
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
       {
+        "name": "Bridged USDC",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0xcdf79194c6c285077a58da47641d4dbe51f63542",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Tether USD",
+        "symbol": "ioUSDT",
+        "decimals": 6,
+        "addr": "0x6fbcdc1169b5130c59e72e51ed68a84841c98cd1",
+        "tokenIndex": 2
+      },
+      {
+        "name": "Wrapped Ether",
+        "symbol": "ioETH",
+        "decimals": 18,
+        "addr": "0x0258866edaf84d6081df17660357ab20a07d0c80",
+        "tokenIndex": 254
+      },
+      {
         "name": "Merlin BTC",
         "symbol": "M-BTC",
         "decimals": 18,
@@ -3377,6 +3404,13 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "Tether USD",
+        "symbol": "USDT",
+        "decimals": 18,
+        "addr": "0xbE138aD5D41FDc392AE0B61b09421987C1966CC3",
+        "tokenIndex": 34
+      },
       {
         "name": "Merlin BTC",
         "symbol": "M-BTC",
