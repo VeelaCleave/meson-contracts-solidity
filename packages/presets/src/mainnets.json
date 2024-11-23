@@ -3422,6 +3422,50 @@
     ]
   },
   {
+    "id": "neox",
+    "name": "Neo X",
+    "alias": "NEOX",
+    "chainId": "0xba93",
+    "slip44": "0x8000ba93",
+    "shortSlip44": "0xba93",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://mainnet-1.rpc.banelabs.org",
+    "explorer": "https://xexplorer.neo.org",
+    "nativeCurrency": {
+      "name": "GAS",
+      "symbol": "GAS",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": []
+  },
+  {
+    "id": "hemi",
+    "name": "Hemi",
+    "alias": "HEMI",
+    "chainId": "0xa867",
+    "slip44": "0x8000a867",
+    "shortSlip44": "0xa867",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://7e57304f.rpc.hemi.network/rpc",
+    "explorer": "https://explorer-b81c3bd8.hemi.xyz",
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": []
+  },
+  {
     "id": "morph",
     "name": "Morph",
     "alias": "MORPH",

@@ -97,7 +97,9 @@
     "deploy:iotex": "hardhat deploy --mainnet iotex --upgradable true",
     "deploy:sei": "hardhat deploy --mainnet sei --upgradable true",
     "deploy:duck": "hardhat deploy --mainnet duck --upgradable true",
-    "deploy:morph": "hardhat deploy --mainnet morph --upgradable true"
+    "deploy:morph": "hardhat deploy --mainnet morph --upgradable true",
+    "deploy:neox": "hardhat deploy --mainnet neox --upgradable true",
+    "deploy:hemi": "hardhat deploy --mainnet hemi --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",
