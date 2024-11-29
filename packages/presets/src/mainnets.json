@@ -2516,7 +2516,7 @@
     ],
     "addressFormat": "ethers",
     "url": "https://zetachain-evm.blockpi.network:443/v1/rpc/public",
-    "explorer": "https://explorer.zetachain.com",
+    "explorer": "https://zetachain.blockscout.com",
     "nativeCurrency": {
       "name": "ZETA",
       "symbol": "ZETA",
@@ -3485,6 +3485,28 @@
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
-    "tokens": []
+    "tokens": [
+      {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0xe34c91815d7fc18A9e2148bcD4241d0a5848b693",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Tether USD",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xc7D67A9cBB121b3b0b9c053DD9f469523243379A",
+        "tokenIndex": 2
+      },
+      {
+        "name": "ETH",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 255
+      }
+    ]
   }
 ]
