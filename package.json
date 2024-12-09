@@ -99,7 +99,8 @@
     "deploy:duck": "hardhat deploy --mainnet duck --upgradable true",
     "deploy:morph": "hardhat deploy --mainnet morph --upgradable true",
     "deploy:neox": "hardhat deploy --mainnet neox --upgradable true",
-    "deploy:hemi": "hardhat deploy --mainnet hemi --upgradable true"
+    "deploy:hemi": "hardhat deploy --mainnet hemi --upgradable true",
+    "deploy:exsat": "hardhat deploy --mainnet exsat --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",

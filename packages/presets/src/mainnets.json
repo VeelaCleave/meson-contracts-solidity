@@ -461,6 +461,14 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
+        "tokenIndex": 113,
+        "partner": "free"
       }
     ]
   },
@@ -529,6 +537,14 @@
         "decimals": 18,
         "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
         "tokenIndex": 81,
+        "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0x1fCca65fb6Ae3b2758b9b2B394CB227eAE404e1E",
+        "tokenIndex": 113,
         "partner": "free"
       }
     ]
@@ -751,6 +767,14 @@
         "decimals": 18,
         "addr": "0x17E7332300F6a1B3b14eDce9Ef9Bf582E32a00f4",
         "tokenIndex": 41,
+        "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
+        "tokenIndex": 113,
         "partner": "free"
       }
     ]
@@ -1397,6 +1421,13 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "Wrapped BTC",
+        "symbol": "WBTC",
+        "decimals": 8,
+        "addr": "0xc4C410459fbaF8f7F86b6cEE52b4fA1282FF9704",
+        "tokenIndex": 242
       },
       {
         "name": "Merlin BTC",
@@ -2841,19 +2872,19 @@
         "tokenIndex": 255
       },
       {
-        "name": "SolvBTC.m",
-        "symbol": "SolvBTC.m",
-        "decimals": 18,
-        "addr": "0x0fB263c9514EB8d2c577A8e65cB6CAA57c49848f",
-        "tokenIndex": 73,
-        "partner": "free"
-      },
-      {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
+        "partner": "free"
+      },
+      {
+        "name": "SolvBTC.m",
+        "symbol": "SolvBTC.m",
+        "decimals": 18,
+        "addr": "0x0fB263c9514EB8d2c577A8e65cB6CAA57c49848f",
+        "tokenIndex": 73,
         "partner": "free"
       },
       {
@@ -3441,7 +3472,15 @@
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
-    "tokens": []
+    "tokens": [
+      {
+        "name": "BridgedUSDT",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xAFbf5d6dCA6Bd673c9B7ba796F350665c670DFEF",
+        "tokenIndex": 2
+      }
+    ]
   },
   {
     "id": "hemi",
@@ -3506,6 +3545,36 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      }
+    ]
+  },
+  {
+    "id": "exsat",
+    "name": "exSat",
+    "alias": "EXSAT",
+    "chainId": "0x1c20",
+    "slip44": "0x80001c20",
+    "shortSlip44": "0x1c20",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://evm.exsat.network",
+    "explorer": "https://scan.exsat.network",
+    "nativeCurrency": {
+      "name": "BTC",
+      "symbol": "BTC",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "BTC",
+        "symbol": "BTC",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 243
       }
     ]
   }
