@@ -1733,6 +1733,7 @@
   },
   {
     "id": "movr",
+    "disabled": true,
     "name": "Moonriver",
     "alias": "MOVR",
     "chainId": "0x505",
@@ -2274,6 +2275,7 @@
   },
   {
     "id": "naut",
+    "disabled": true,
     "name": "Nautilus",
     "alias": "NAUT",
     "chainId": "0x56ce",
@@ -3037,6 +3039,7 @@
   },
   {
     "id": "taproot",
+    "disabled": true,
     "name": "Taproot",
     "alias": "TR",
     "chainId": "0x38f",

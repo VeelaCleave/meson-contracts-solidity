@@ -13,48 +13,39 @@ function extendProvider(Provider: Class<providers.JsonRpcProvider>) {
       return gasLimit.mul(1.2 * 100).div(100)
     }
 
-    override async getFeeData(): Promise<providers.FeeData> {
-      const { block, gasPrice } = await utils.resolveProperties({
-        block: this.getBlock('latest'),
-        gasPrice: this.getGasPrice().catch((error) => {
-          // @TODO: Why is this now failing on Calaveras?
-          //console.log(error);
-          return null
-        })
-      })
-
-      let maxFeePerGas = null
-      let maxPriorityFeePerGas = null
-      if (block && block.baseFeePerGas) {
-        // We may want to compute this more accurately in the future,
-        // using the formula "check if the base fee is correct".
-        // See: https://eips.ethereum.org/EIPS/eip-1559
-        maxPriorityFeePerGas = await this.getRecommendedPriorityPrice() // TODO: gasPriorityFeeRange.limitWithin
-        maxFeePerGas = block.baseFeePerGas.mul(2).add(maxPriorityFeePerGas) // TODO: gasPriceRange.limitWithin
+    override async getFeeData(): Promise<providers.FeeData>  {
+      const feeData = await this._checkEip1559() || { gasPrice: await this.getGasPrice() }
+      return feeData
+    }
+  
+    #eip1559FeeData = undefined
+    async _checkEip1559 () {
+      if (typeof this.#eip1559FeeData !== 'undefined') {
+        return this.#eip1559FeeData
       }
-
-      // TODO: gasPriceRange.limitWithin(result.gasPrice)
-      // TODO: log and log errors
-      return { maxFeePerGas, maxPriorityFeePerGas, gasPrice, lastBaseFeePerGas: null }
-    }
-
-    override async getGasPrice(): Promise<BigNumber> {
-      return super.getGasPrice()
-    }
-
-    async getRecommendedPriorityPrice(): Promise<BigNumber> {
-      let block = await this.getBlockWithTransactions('latest')
-      let retries = 3
-      do {
-        const fees = block.transactions.map((tx) => tx.maxPriorityFeePerGas).filter(Boolean)
-        const sorted = fees.sort((a, b) => (a.eq(b) ? 0 : a.lt(b) ? -1 : 1))
-        if (sorted.length > 0) {
-          const index = Math.min(Math.ceil(sorted.length * 0.8), sorted.length - 1)
-          return sorted[index]
-        }
-        block = await this.getBlockWithTransactions(block.number - 5)
-      } while (--retries)
-      return BigNumber.from(2_500_000_000)
+  
+      const block = await this.getBlockWithTransactions('latest')
+      const transactions = [...block.transactions]
+      let offset = 0
+      while (transactions.length < 10) {
+        offset++
+        transactions.push(...(await this.getBlockWithTransactions(block.number - offset)).transactions)
+      }
+      const eip1559Transactions = transactions.filter(tx => tx.maxFeePerGas && tx.maxPriorityFeePerGas)
+  
+      setTimeout(() => this.#eip1559FeeData = undefined, 10_000)
+  
+      if (eip1559Transactions.length / transactions.length < 0.5) {
+        this.#eip1559FeeData = null
+        return
+      }
+  
+      const sorted = eip1559Transactions.sort((tx1, tx2) => tx1.maxFeePerGas.lt(tx2.maxFeePerGas) ? -1 : 1)
+      const index = Math.ceil(sorted.length * 0.1)
+      const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = sorted[index]
+      this.#eip1559FeeData = { gasPrice, maxFeePerGas, maxPriorityFeePerGas }
+  
+      return this.#eip1559FeeData
     }
   }
   return CustomFeeProvider as unknown
