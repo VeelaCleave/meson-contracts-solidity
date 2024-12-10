@@ -30,10 +30,14 @@ function extendProvider(Provider: Class<providers.JsonRpcProvider>) {
       while (transactions.length < 10) {
         offset++
         transactions.push(...(await this.getBlockWithTransactions(block.number - offset)).transactions)
+        if (offset > 10) {
+          transactions.push({} as any)
+          break
+        }
       }
       const eip1559Transactions = transactions.filter(tx => tx.maxFeePerGas && tx.maxPriorityFeePerGas)
   
-      setTimeout(() => this.#eip1559FeeData = undefined, 10_000)
+      setTimeout(() => this.#eip1559FeeData = undefined, 30_000)
   
       if (eip1559Transactions.length / transactions.length < 0.5) {
         this.#eip1559FeeData = null
