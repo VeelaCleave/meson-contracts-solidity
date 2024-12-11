@@ -3580,5 +3580,50 @@
         "tokenIndex": 243
       }
     ]
+  },
+  {
+    "id": "corn",
+    "name": "Corn",
+    "alias": "CORN",
+    "chainId": "0x1406f40",
+    "slip44": "0x80006f40",
+    "shortSlip44": "0x6f40",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://maizenet-rpc.usecorn.com",
+    "explorer": "https://cornscan.io",
+    "nativeCurrency": {
+      "name": "BTCN",
+      "symbol": "BTCN",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+    ]
+  },
+  {
+    "id": "lisk",
+    "name": "Lisk",
+    "alias": "LISK",
+    "chainId": "0x46f",
+    "slip44": "0x8000046f",
+    "shortSlip44": "0x046f",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.api.lisk.com",
+    "explorer": "https://blockscout.lisk.com",
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": []
   }
 ]
