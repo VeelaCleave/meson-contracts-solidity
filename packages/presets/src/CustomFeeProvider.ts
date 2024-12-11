@@ -31,7 +31,6 @@ function extendProvider(Provider: Class<providers.JsonRpcProvider>) {
         offset++
         transactions.push(...(await this.getBlockWithTransactions(block.number - offset)).transactions)
         if (offset > 10) {
-          transactions.push({} as any)
           break
         }
       }
@@ -39,7 +38,7 @@ function extendProvider(Provider: Class<providers.JsonRpcProvider>) {
   
       setTimeout(() => this.#eip1559FeeData = undefined, 30_000)
   
-      if (eip1559Transactions.length / transactions.length < 0.5) {
+      if (!transactions.length || eip1559Transactions.length / transactions.length < 0.5) {
         this.#eip1559FeeData = null
         return
       }

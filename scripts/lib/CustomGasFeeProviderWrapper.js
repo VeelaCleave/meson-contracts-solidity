@@ -19,7 +19,6 @@ module.exports = class CustomGasFeeProviderWrapper extends EthersProviderWrapper
       offset++
       transactions.push(...(await this.getBlockWithTransactions(block.number - offset)).transactions)
       if (offset > 10) {
-        transactions.push({})
         break
       }
     }
@@ -27,13 +26,13 @@ module.exports = class CustomGasFeeProviderWrapper extends EthersProviderWrapper
 
     setTimeout(() => this._eip1559FeeData = undefined, 30_000)
 
-    if (eip1559Transactions.length / transactions.length < 0.5) {
+    if (!transactions.length || eip1559Transactions.length / transactions.length < 0.5) {
       this._eip1559FeeData = null
       return
     }
 
     const sorted = eip1559Transactions.sort((tx1, tx2) => tx1.maxFeePerGas.lt(tx2.maxFeePerGas) ? -1 : 1)
-    const index = Math.ceil(sorted.length * 0.1)
+    const index = Math.floor(sorted.length * 0.1)
     const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = sorted[index]
     this._eip1559FeeData = { gasPrice, maxFeePerGas, maxPriorityFeePerGas }
 
