@@ -1452,6 +1452,14 @@
         "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
         "tokenIndex": 81,
         "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xDBc80A09dE9b075f9380801De2030B3467e3B8FA",
+        "tokenIndex": 113,
+        "partner": "free"
       }
     ]
   },
@@ -2826,7 +2834,7 @@
   },
   {
     "id": "bob",
-    "name": "Bob",
+    "name": "BOB",
     "alias": "BOB",
     "chainId": "0xed88",
     "slip44": "0x8000ed88",
@@ -3480,7 +3488,7 @@
         "name": "BridgedUSDT",
         "symbol": "USDT",
         "decimals": 6,
-        "addr": "0xAFbf5d6dCA6Bd673c9B7ba796F350665c670DFEF",
+        "addr": "0x242D405a58F2358eC2810De195b31FbD0508bb18",
         "tokenIndex": 2
       }
     ]
@@ -3602,6 +3610,14 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
+        "tokenIndex": 113,
+        "partner": "free"
+      }
     ]
   },
   {
