@@ -2100,7 +2100,7 @@
     ],
     "addressFormat": "sui",
     "url": "https://fullnode.mainnet.sui.io:443",
-    "explorer": "https://suiscan.xyz/mainnet",
+    "explorer": "https://suivision.xyz",
     "nativeCurrency": {
       "name": "SUI",
       "symbol": "SUI",
@@ -3601,7 +3601,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://maizenet-rpc.usecorn.com",
+    "url": "https://rpc.ankr.com/corn_maizenet",
     "explorer": "https://cornscan.io",
     "nativeCurrency": {
       "name": "BTCN",
@@ -3610,6 +3610,13 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "BTCN",
+        "symbol": "BTCN",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 243
+      },
       {
         "name": "pumpBTC",
         "symbol": "pumpBTC",
