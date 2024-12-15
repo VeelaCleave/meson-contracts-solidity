@@ -1,4 +1,4 @@
-import { BigNumber } from 'ethers'
+import { BigNumber, providers } from 'ethers'
 import TronWeb from 'tronweb'
 
 import { timer } from '../../utils'
@@ -21,6 +21,15 @@ export default class TronAdaptor implements IAdaptor {
 
   get nodeUrl() {
     return this.client.fullNode.host
+  }
+
+  get rpcUrl() {
+    let url = this.nodeUrl
+    if (url.includes('quiknode')) {
+      return url + '/jsonrpc'
+    } else if (url.includes('ankr')) {
+      return url.replace('premium-http/tron', 'tron_jsonrpc')
+    }
   }
 
   async detectNetwork(): Promise<any> {
@@ -49,29 +58,11 @@ export default class TronAdaptor implements IAdaptor {
   }
 
   async getLogs(filter) {
-    const toBlock = await this.client.trx.getBlockByNumber(filter.toBlock)
-    const sinceTimestamp = toBlock.block_header.raw_data.timestamp
-
-    const cache = []
-    let page = 1
-    while (true) {
-      const events = await this.client.event.getEventsByContractAddress(filter.address, {
-        onlyConfirmed: true,
-        sinceTimestamp,
-        size: 200,
-        page,
-      })
-      const filtered = events.filter(e => e.block >= filter.fromBlock)
-      cache.push(filtered)
-      if (filtered.length < events.length) {
-        break
-      }
-      page++
-
-      // TODO: page doesn't work
-      break
-    }
-    return cache.flat().reverse().map(_wrapTronEvent)
+    const provider = new providers.JsonRpcProvider(this.rpcUrl)
+    return await provider.getLogs({
+      ...filter,
+      address: TronWeb.address.toHex(filter.address).replace(/^41/, '0x')
+    })
   }
 
   on () {}

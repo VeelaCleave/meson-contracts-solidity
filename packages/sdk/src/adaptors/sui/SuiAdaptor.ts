@@ -51,7 +51,12 @@ export default class SuiAdaptor implements IAdaptor {
     return ''
   }
 
-  async getLogs() {
+  async getLogs(filter) {
+    const data = await this.client.queryTransactionBlocks({
+      filter: { InputObject: filter.address },
+      order: 'descending',
+    })
+    return data.data.map(({ digest }) => ({ transactionHash: digest }))
   }
 
   on () {}
