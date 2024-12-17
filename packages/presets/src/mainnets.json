@@ -202,7 +202,8 @@
         "decimals": 18,
         "addr": "0x0A3BB08b3a15A19b4De82F8AcFc862606FB69A2D",
         "tokenIndex": 65,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "BNB",
@@ -892,7 +893,8 @@
         "decimals": 18,
         "addr": "0x0A3BB08b3a15A19b4De82F8AcFc862606FB69A2D",
         "tokenIndex": 65,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -944,7 +946,8 @@
         "decimals": 18,
         "addr": "0x078f712f038a95beea94f036cadb49188a90604b",
         "tokenIndex": 65,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "Blast ETH",
@@ -2683,7 +2686,8 @@
         "decimals": 18,
         "addr": "0x0A3BB08b3a15A19b4De82F8AcFc862606FB69A2D",
         "tokenIndex": 65,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "Merlin BTC",
@@ -3610,6 +3614,13 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "USD Coin",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0xDF0B24095e15044538866576754F3C964e902Ee6",
+        "tokenIndex": 1
+      },
       {
         "name": "BTCN",
         "symbol": "BTCN",
