@@ -102,7 +102,8 @@
     "deploy:hemi": "hardhat deploy --mainnet hemi --upgradable true",
     "deploy:exsat": "hardhat deploy --mainnet exsat --upgradable true",
     "deploy:corn": "hardhat deploy --mainnet corn --upgradable true",
-    "deploy:lisk": "hardhat deploy --mainnet lisk --upgradable true"
+    "deploy:lisk": "hardhat deploy --mainnet lisk --upgradable true",
+    "deploy:taker": "hardhat deploy --mainnet taker --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",
