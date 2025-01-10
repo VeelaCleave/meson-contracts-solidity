@@ -2711,7 +2711,8 @@
         "decimals": 18,
         "addr": "0x1760900aCA15B90Fa2ECa70CE4b4EC441c2CF6c5",
         "tokenIndex": 81,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "Merlin's Seal STONE",
@@ -3426,6 +3427,14 @@
         "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
         "tokenIndex": 67,
         "partner": "free"
+      },
+      {
+        "name": "SolvBTC",
+        "symbol": "SolvBTC",
+        "decimals": 18,
+        "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
+        "tokenIndex": 75,
+        "partner": "free"
       }
     ]
   },
@@ -3673,13 +3682,42 @@
     ],
     "addressFormat": "ethers",
     "url": "https://rpc-mainnet.taker.xyz",
-    "explorer": "https://mainnet-explorer.taker.xyz",
+    "explorer": "https://explorer.taker.xyz",
     "nativeCurrency": {
       "name": "TAKER",
       "symbol": "TAKER",
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
-    "tokens": []
+    "tokens": [
+      {
+        "name": "Taker pegged USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0xaAd3bDD2cC21e263Bdf8C0b9d87E2522F0D2499c",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Taker pegged USDT",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0x0826984FABfA951816dC368Ef99228A956828C15",
+        "tokenIndex": 2
+      },
+      {
+        "name": "Taker pegged BTCB",
+        "symbol": "BTCB",
+        "decimals": 18,
+        "addr": "0x86a91245b13bE5b54cB74b0f2cb19e4DcF85fbF0",
+        "tokenIndex": 241
+      },
+      {
+        "name": "Taker pegged Ethereum Token",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0x8dDB62dF254FaC70fE7De12570745aD12872Cfb2",
+        "tokenIndex": 254
+      }
+    ]
   }
 ]
