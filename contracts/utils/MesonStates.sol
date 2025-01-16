@@ -189,8 +189,10 @@ contract MesonStates is MesonTokens, MesonHelpers {
       return 1;
     } else if (tokenIndex == 242 && SHORT_COIN_TYPE != 0x02ca && SHORT_COIN_TYPE != 0x1771) {
       return 100;
-    } else if (tokenIndex > 112 && tokenIndex <= 128) {
+    } else if (tokenIndex > 112 && tokenIndex <= 123) {
       return 100;
+    } else if (tokenIndex > 123 && tokenIndex <= 128) {
+      return 1000;
     }
     return 1e12;
   }

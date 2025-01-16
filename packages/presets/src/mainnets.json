@@ -410,6 +410,14 @@
         "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
         "tokenIndex": 113,
         "partner": "free"
+      },
+      {
+        "name": "DUCK",
+        "symbol": "DUCK",
+        "decimals": 9,
+        "addr": "0xdA65892eA771d3268610337E9964D916028B7dAD",
+        "tokenIndex": 124,
+        "partner": "free"
       }
     ]
   },
@@ -684,6 +692,14 @@
         "decimals": 8,
         "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
         "tokenIndex": 113,
+        "partner": "free"
+      },
+      {
+        "name": "DUCK",
+        "symbol": "DUCK",
+        "decimals": 9,
+        "addr": "0xdA65892eA771d3268610337E9964D916028B7dAD",
+        "tokenIndex": 124,
         "partner": "free"
       }
     ]
@@ -3473,6 +3489,14 @@
         "addr": "0x9BFA177621119e64CecbEabE184ab9993E2ef727",
         "tokenIndex": 67,
         "partner": "free"
+      },
+      {
+        "name": "DUCK",
+        "symbol": "DUCK",
+        "decimals": 9,
+        "addr": "0xdA65892eA771d3268610337E9964D916028B7dAD",
+        "tokenIndex": 124,
+        "partner": "free"
       }
     ]
   },
@@ -3498,11 +3522,32 @@
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
       {
-        "name": "BridgedUSDT",
+        "name": "Bridged USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0xEC85a7Cc8CD0F4142d1007FA50C28e96a65A9452",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Bridged USDT",
         "symbol": "USDT",
         "decimals": 6,
         "addr": "0x242D405a58F2358eC2810De195b31FbD0508bb18",
         "tokenIndex": 2
+      },
+      {
+        "name": "Bridged ETH",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0x3CaCb38F6f4C2718D16788D23687801633d1e03b",
+        "tokenIndex": 254
+      },
+      {
+        "name": "BTCB",
+        "symbol": "BTCB",
+        "decimals": 18,
+        "addr": "0x04d66bBFE98927cC6303B56760034cf9F1DfE616",
+        "tokenIndex": 241
       }
     ]
   },
@@ -3689,34 +3734,42 @@
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": []
+  },
+  {
+    "id": "thunder",
+    "name": "ThunderCore",
+    "alias": "THUNDER",
+    "chainId": "0x6c",
+    "slip44": "0x8000006c",
+    "shortSlip44": "0x006c",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://mainnet-rpc.thundercore.com",
+    "explorer": "https://explorer-mainnet.thundercore.com",
+    "nativeCurrency": {
+      "name": "TT",
+      "symbol": "TT",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
       {
-        "name": "Taker pegged USDC",
-        "symbol": "USDC",
+        "name": "TT-USDC",
+        "symbol": "TT-USDC",
         "decimals": 6,
-        "addr": "0xaAd3bDD2cC21e263Bdf8C0b9d87E2522F0D2499c",
+        "addr": "0x22e89898A04eaf43379BeB70bf4E38b1faf8A31e",
         "tokenIndex": 1
       },
       {
-        "name": "Taker pegged USDT",
-        "symbol": "USDT",
+        "name": "TT-USDT",
+        "symbol": "TT-USDT",
         "decimals": 6,
-        "addr": "0x0826984FABfA951816dC368Ef99228A956828C15",
+        "addr": "0x4f3c8e20942461e2c3bdd8311ac57b0c222f2b82",
         "tokenIndex": 2
-      },
-      {
-        "name": "Taker pegged BTCB",
-        "symbol": "BTCB",
-        "decimals": 18,
-        "addr": "0x86a91245b13bE5b54cB74b0f2cb19e4DcF85fbF0",
-        "tokenIndex": 241
-      },
-      {
-        "name": "Taker pegged Ethereum Token",
-        "symbol": "ETH",
-        "decimals": 18,
-        "addr": "0x8dDB62dF254FaC70fE7De12570745aD12872Cfb2",
-        "tokenIndex": 254
       }
     ]
   }
