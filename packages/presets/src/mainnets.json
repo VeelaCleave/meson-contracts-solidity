@@ -105,14 +105,6 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.ENA",
-        "symbol": "SolvBTC.ENA",
-        "decimals": 18,
-        "addr": "0x325DC9EBceC31940C658aCACa45f8293418d811E",
-        "tokenIndex": 83,
-        "partner": "free"
-      },
-      {
         "name": "pumpBTC",
         "symbol": "pumpBTC",
         "decimals": 8,
@@ -134,14 +126,6 @@
         "decimals": 18,
         "addr": "0x0F3A12b78FEE11Ee088E454a0547BdBC5A253a6d",
         "tokenIndex": 69,
-        "partner": "free"
-      },
-      {
-        "name": "uBTC",
-        "symbol": "uBTC",
-        "decimals": 18,
-        "addr": "0x160025Ea66a26eCA9ea4042B22F618381fCB86Cb",
-        "tokenIndex": 79,
         "partner": "free"
       }
     ]
@@ -233,14 +217,6 @@
         "decimals": 18,
         "addr": "0x1346b618dC92810EC74163e4c27004c921D446a5",
         "tokenIndex": 81,
-        "partner": "free"
-      },
-      {
-        "name": "SolvBTC.ENA",
-        "symbol": "SolvBTC.ENA",
-        "decimals": 18,
-        "addr": "0x53E63a31fD1077f949204b94F431bCaB98F72BCE",
-        "tokenIndex": 83,
         "partner": "free"
       },
       {
@@ -470,14 +446,6 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
-      },
-      {
-        "name": "pumpBTC",
-        "symbol": "pumpBTC",
-        "decimals": 8,
-        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
-        "tokenIndex": 113,
-        "partner": "free"
       }
     ]
   },
@@ -1050,27 +1018,11 @@
         "partner": "free"
       },
       {
-        "name": "MERL",
-        "symbol": "MERL",
-        "decimals": 18,
-        "addr": "0x985bf15218C2B25d9675D5ac6f1dBE0847Eee759",
-        "tokenIndex": 69,
-        "partner": "free"
-      },
-      {
         "name": "uniBTC",
         "symbol": "uniBTC",
         "decimals": 8,
         "addr": "0x6B2a01A5f79dEb4c2f3c0eDa7b01DF456FbD726a",
         "tokenIndex": 114,
-        "partner": "free"
-      },
-      {
-        "name": "BBTC",
-        "symbol": "BBTC",
-        "decimals": 18,
-        "addr": "0xF570e9f6a6916eA31c12c2234a11941f5E990783",
-        "tokenIndex": 241,
         "partner": "free"
       },
       {
@@ -1387,22 +1339,6 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
-      },
-      {
-        "name": "SolvBTC.m",
-        "symbol": "SolvBTC.m",
-        "decimals": 18,
-        "addr": "0x2D8100E48c1A954601F3E1aA9aC1554D850f9068",
-        "tokenIndex": 73,
-        "partner": "free"
-      },
-      {
-        "name": "SolvBTC.b",
-        "symbol": "SolvBTC.b",
-        "decimals": 18,
-        "addr": "0x59889b7021243dB5B1e065385F918316cD90D46c",
-        "tokenIndex": 75,
-        "partner": "free"
       }
     ]
   },
@@ -2013,7 +1949,7 @@
     ],
     "addressFormat": "ethers",
     "url": "https://api.kroma.network",
-    "explorer": "https://kromascan.com",
+    "explorer": "https://blockscout.kroma.network",
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
@@ -2522,14 +2458,6 @@
         "tokenIndex": 242
       },
       {
-        "name": "Merlin BTC",
-        "symbol": "M-BTC",
-        "decimals": 18,
-        "addr": "0x985bf15218C2B25d9675D5ac6f1dBE0847Eee759",
-        "tokenIndex": 67,
-        "partner": "free"
-      },
-      {
         "name": "SolvBTC.m",
         "symbol": "SolvBTC.m",
         "decimals": 18,
@@ -2911,14 +2839,6 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.m",
-        "symbol": "SolvBTC.m",
-        "decimals": 18,
-        "addr": "0x0fB263c9514EB8d2c577A8e65cB6CAA57c49848f",
-        "tokenIndex": 73,
-        "partner": "free"
-      },
-      {
         "name": "SolvBTC.BBN",
         "symbol": "SolvBTC.BBN",
         "decimals": 18,
@@ -3171,13 +3091,6 @@
         "tokenIndex": 2
       },
       {
-        "name": "BETH",
-        "symbol": "BETH",
-        "decimals": 18,
-        "addr": "0xc68Ddbe40A24Ab7FE7987F3c97d4094f4dC68f21",
-        "tokenIndex": 254
-      },
-      {
         "name": "BEV-STONE",
         "symbol": "BEV-STONE",
         "decimals": 18,
@@ -3228,14 +3141,6 @@
         "decimals": 18,
         "addr": "0x0663C09Bd0911181B39D66ec4bfAC9d89c8516BA",
         "tokenIndex": 34
-      },
-      {
-        "name": "SolvBTC.b",
-        "symbol": "SolvBTC.b",
-        "decimals": 18,
-        "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
-        "tokenIndex": 75,
-        "partner": "free"
       }
     ]
   },
