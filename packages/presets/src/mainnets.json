@@ -391,7 +391,7 @@
         "name": "DUCK",
         "symbol": "DUCK",
         "decimals": 9,
-        "addr": "0xdA65892eA771d3268610337E9964D916028B7dAD",
+        "addr": "0xBC855f68bCe67CDC9EeA416211Dc7Edf05a72a57",
         "tokenIndex": 124,
         "partner": "free"
       }
@@ -666,7 +666,7 @@
         "name": "DUCK",
         "symbol": "DUCK",
         "decimals": 9,
-        "addr": "0xdA65892eA771d3268610337E9964D916028B7dAD",
+        "addr": "0xBC855f68bCe67CDC9EeA416211Dc7Edf05a72a57",
         "tokenIndex": 124,
         "partner": "free"
       }
