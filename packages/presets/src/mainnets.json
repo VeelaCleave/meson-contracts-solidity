@@ -578,7 +578,7 @@
     ],
     "addressFormat": "solana",
     "url": "https://api.mainnet-beta.solana.com",
-    "explorer": "https://explorer.solana.com",
+    "explorer": "https://solscan.io",
     "nativeCurrency": {
       "name": "SOL",
       "symbol": "SOL",
