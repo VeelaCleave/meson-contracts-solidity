@@ -149,6 +149,11 @@ export function getContract(address: string, abi, adaptor: TonAdaptor) {
               options = args.pop()
             }
 
+            if (prop === 'transfer') {
+              const txData = await _buildTransfer(address, adaptor.address, args[0], args[1])
+              return await adaptor.sendTransaction(txData)
+            }
+
             const swap = Swap.decode(args[0])
             if (prop === 'directRelease') {
               const [_encoded, _r, _yParityAndS, _initiator, recipient] = args

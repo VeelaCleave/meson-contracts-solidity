@@ -4,6 +4,7 @@ import {
   PublicKey as SolPublicKey,
   Transaction as SolTransaction,
   SystemProgram,
+  ComputeBudgetProgram,
 } from '@solana/web3.js'
 import nacl from 'tweetnacl'
 import SolanaAdaptor from './SolanaAdaptor'
@@ -44,6 +45,9 @@ export default class SolanaWallet extends SolanaAdaptor {
           lamports: tx.value.toString(),
         })
       )
+    }
+    if (options.gasPrice) {
+      tx.add(ComputeBudgetProgram.setComputeUnitPrice({ microLamports: options.gasPrice }))
     }
     const hash = await this.client.sendTransaction(tx, [this.keypair])
     return {

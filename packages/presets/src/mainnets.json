@@ -3639,7 +3639,36 @@
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
-    "tokens": []
+    "tokens": [
+      {
+        "name": "Taker pegged USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0x4281ed2670c2ac5d2710b88082d191ef3ebb2f0f",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Taker pegged USDT",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xb8cc5b93cb51b35789cf4266e4d1f6e3a5fa857b",
+        "tokenIndex": 2
+      },
+      {
+        "name": "Taker pegged ETH",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0xe77525b7d47b67a51c9119d68e990d84b1b4eba9",
+        "tokenIndex": 254
+      },
+      {
+        "name": "Taker pegged BTCB",
+        "symbol": "BTCB",
+        "decimals": 18,
+        "addr": "0x97636cee1645db17a8e92168a4e0284088a29822",
+        "tokenIndex": 241
+      }
+    ]
   },
   {
     "id": "thunder",
