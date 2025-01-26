@@ -81,11 +81,13 @@ export class SuiExtWallet extends SuiWallet {
   }
 
   async sendTransaction(transaction: SuiTransaction, options?: SuiTransactionBlockResponseOptions) {
-    const feat = this.ext.signer.features['sui:signAndExecuteTransaction']
-    const result = await feat.signAndExecuteTransaction({ transaction, options })
+    const feat = this.ext.signer.features['sui:signAndExecuteTransactionBlock']
+    const result = await feat.signAndExecuteTransactionBlock({ transactionBlock: transaction, options })
     return {
       hash: result.digest,
-      wait: () => this._wrapSuiTx(result)
+      wait: () => this._wrapSuiTx(result),
+      chain: this.ext.extention.chainId,
+      account: this.ext.signer.accounts[0],
     }
   }
 

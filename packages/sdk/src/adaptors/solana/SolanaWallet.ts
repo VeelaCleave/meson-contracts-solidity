@@ -36,7 +36,7 @@ export default class SolanaWallet extends SolanaAdaptor {
     return utils.hexlify(signature)
   }
 
-  async sendTransaction(tx, options?) {
+  async sendTransaction(tx, options: { gasPrice?: number } = { gasPrice: 500_000 }) {
     if (!(tx instanceof SolTransaction)) {
       tx = new SolTransaction().add(
         SystemProgram.transfer({
