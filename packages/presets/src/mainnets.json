@@ -1614,6 +1614,7 @@
   },
   {
     "id": "ftm",
+    "disabled": true,
     "name": "Fantom",
     "alias": "FTM",
     "chainId": "0xfa",
@@ -1646,6 +1647,37 @@
         "symbol": "USDC",
         "decimals": 6,
         "addr": "0x28a92dde19D9989F39A49905d7C9C2FAc7799bDf",
+        "tokenIndex": 9,
+        "disabled": true
+      }
+    ]
+  },
+  {
+    "id": "sonic",
+    "name": "Sonic",
+    "alias": "SONIC",
+    "chainId": "0x92",
+    "slip44": "0x80000092",
+    "shortSlip44": "0x0092",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.soniclabs.com",
+    "explorer": "https://sonicscan.org",
+    "nativeCurrency": {
+      "name": "Sonic",
+      "symbol": "S",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "USD Coin",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
         "tokenIndex": 9
       }
     ]

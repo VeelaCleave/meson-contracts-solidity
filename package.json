@@ -44,6 +44,7 @@
     "deploy:polygon": "hardhat deploy --mainnet polygon --upgradable true",
     "deploy:avax": "hardhat deploy --mainnet avax --upgradable true",
     "deploy:ftm": "hardhat deploy --mainnet ftm --upgradable true",
+    "deploy:sonic": "hardhat deploy --mainnet sonic --upgradable true",
     "deploy:arb": "hardhat deploy --mainnet arb --upgradable true",
     "deploy:opt": "hardhat deploy --mainnet opt --upgradable true",
     "deploy:one": "hardhat deploy --mainnet one --upgradable true",
