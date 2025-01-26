@@ -1,6 +1,6 @@
 import { BigNumber, BigNumberish, utils } from 'ethers'
-import { Ed25519Keypair as SuiKeypair } from '@mysten/sui.js/keypairs/ed25519'
-import { TransactionBlock } from '@mysten/sui.js/transactions'
+import { Ed25519Keypair as SuiKeypair } from '@mysten/sui/keypairs/ed25519'
+import { Transaction as SuiTransaction } from '@mysten/sui/transactions'
 
 import memoize from 'lodash/memoize'
 
@@ -212,15 +212,15 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
         throw new Error('SuiContract.filters not implemented')
       } else if (prop === 'call') {
         return async (target, getArguments) => {
-          const txb = new TransactionBlock()
+          const transaction = new SuiTransaction()
           let metadata
           if (target.includes('::Meson')) {
             metadata = await getMetadata()
           }
-          const { arguments: args = [], typeArguments = [] } = getArguments(txb, metadata)
+          const { arguments: args = [], typeArguments = [] } = getArguments(transaction, metadata)
           const payload = { target, arguments: args, typeArguments }
-          txb.moveCall(<any>payload)
-          return await (<SuiWallet>adaptor).sendTransaction(txb)
+          transaction.moveCall(<any>payload)
+          return await (<SuiWallet>adaptor).sendTransaction(transaction)
         }
       } else if (prop === 'pendingTokenBalance') {
         return async tokenIndex => {
@@ -237,6 +237,13 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
       }
 
       let method = abi.find(item => item.name === prop)
+      if (prop === 'simpleRelease') {
+        method = {
+          type: 'function',
+          stateMutability: 'nonpayable',
+          inputs: ['', '']
+        }
+      }
       if (method?.type === 'function') {
         if (['view', 'pure'].includes(method.stateMutability)) {
           return async (...args) => {
@@ -306,7 +313,7 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
             } else if (prop === 'getPostedSwap') {
               const storeG = await getStoreG()
               const swap = Swap.decode(args[0])
-              const result = await getDynamicFieldValue(storeG.posted_swaps, { type: 'vector<u8>', value: _vectorize(swap.encoded + 'ff') })
+              const result = await getDynamicFieldValue(storeG.posted_swaps, { type: 'vector<u8>', value: _arrayify(swap.encoded + 'ff') })
               if (!result) {
                 return { exist: false }
               }
@@ -320,7 +327,7 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
               const storeG = await getStoreG()
               const swap = Swap.decode(args[0])
               const swapId = getSwapId(swap.encoded, args[1])
-              const result = await getDynamicFieldValue(storeG.locked_swaps, { type: 'vector<u8>', value: _vectorize(swapId) })
+              const result = await getDynamicFieldValue(storeG.locked_swaps, { type: 'vector<u8>', value: _arrayify(swapId) })
               if (!result) {
                 return { until: 0 } // never locked
               } else if (!Number(result.fields.until)) {
@@ -341,7 +348,7 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
               options = args.pop()
             }
 
-            const txb = new TransactionBlock()
+            const transaction = new SuiTransaction()
             const module = _findMesonMethodModule(prop)
             const payload = {
               target: `${address}::${module}::${prop}`,
@@ -360,15 +367,15 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
               if (coins.length > 1) {
                 throw new Error('Need to merge coins.')
               }
-              const [coin] = txb.splitCoins(txb.object(coins[0].coinObjectId), [txb.pure(value)])
-              txb.transferObjects([coin], txb.pure(to))
+              const [coin] = transaction.splitCoins(transaction.object(coins[0].coinObjectId), [value])
+              transaction.transferObjects([coin], to)
             } else if (prop === 'addSupportToken') {
               const [tokenAddr, tokenIndex] = args
               payload.typeArguments = [tokenAddr]
               payload.arguments = [
-                txb.pure(metadata.adminCap),
-                txb.pure(tokenIndex),
-                txb.pure(metadata.storeG),
+                transaction.object(metadata.adminCap),
+                transaction.pure.u8(tokenIndex),
+                transaction.object(metadata.storeG),
               ]
             } else if (['depositAndRegister', 'deposit'].includes(prop)) {
               const poolTokenIndex = BigNumber.from(args[1])
@@ -378,10 +385,10 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
               const coinList = await pickCoinObjects(tokenAddr, args[0])
               payload.typeArguments = [tokenAddr]
               payload.arguments = [
-                txb.pure(BigNumber.from(args[0]).toHexString()),
-                txb.pure(poolIndex),
-                txb.makeMoveVec({ objects: coinList.map(obj => txb.object(obj.coinObjectId)) }),
-                txb.object(metadata.storeG),
+                transaction.pure.u64(BigNumber.from(args[0]).toHexString()),
+                transaction.pure.u64(poolIndex),
+                transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
+                transaction.object(metadata.storeG),
               ]
             } else if (prop === 'withdraw') {
               const poolTokenIndex = BigNumber.from(args[1])
@@ -390,20 +397,20 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
               const tokenAddr = await getTokenAddr(tokenIndex)
               payload.typeArguments = [tokenAddr]
               payload.arguments = [
-                txb.pure(BigNumber.from(args[0]).toHexString()),
-                txb.pure(poolIndex),
-                txb.object(metadata.storeG),
+                transaction.pure.u64(BigNumber.from(args[0]).toHexString()),
+                transaction.pure.u64(poolIndex),
+                transaction.object(metadata.storeG),
               ]
             } else if (['addAuthorizedAddr', 'removeAuthorizedAddr', 'transferPoolOwner'].includes(prop)) {
-              payload.arguments = [txb.object(args[0]), txb.object(metadata.storeG)]
+              payload.arguments = [transaction.object(args[0]), transaction.object(metadata.storeG)]
             } else if (prop === 'withdrawServiceFee') {
               const [tokenIndex, amount, toPoolIndex] = args
               payload.typeArguments = [await getTokenAddr(tokenIndex)]
               payload.arguments = [
-                txb.pure(metadata.adminCap),
-                txb.pure(BigNumber.from(amount).toHexString()),
-                txb.pure(toPoolIndex),
-                txb.object(metadata.storeG),
+                transaction.object(metadata.adminCap),
+                transaction.pure.u64(BigNumber.from(amount).toHexString()),
+                transaction.pure.u64(toPoolIndex),
+                transaction.object(metadata.storeG),
               ]
             } else {
               const swap = Swap.decode(args[0])
@@ -413,93 +420,93 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
                 const coinList = await pickCoinObjects(tokenAddr, swap.amount)
                 payload.typeArguments = [tokenAddr]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_vectorize(postingValue.substring(0, 42))), // initiator
-                  txb.pure(`0x${postingValue.substring(42)}`), // pool_index
-                  txb.makeMoveVec({ objects: coinList.map(obj => txb.object(obj.coinObjectId)) }),
-                  txb.object('0x6'),
-                  txb.object(metadata.storeG),
+                  _vectorize(transaction, swap.encoded),
+                  _vectorize(transaction, postingValue.substring(0, 42)), // initiator
+                  transaction.pure.u64(`0x${postingValue.substring(42)}`), // pool_index
+                  transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
+                  transaction.object('0x6'),
+                  transaction.object(metadata.storeG),
                 ]
               } else if (prop === 'bondSwap') {
                 payload.typeArguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(args[1].toString()),
-                  txb.object(metadata.storeG),
+                  _vectorize(transaction, swap.encoded),
+                  transaction.pure.u64(args[1].toString()),
+                  transaction.object(metadata.storeG),
                 ]
               } else if (prop === 'cancelSwap') {
                 payload.typeArguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'executeSwap') {
                 const [_, r, yParityAndS, recipient, depositToPool] = args
                 payload.typeArguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_getCompactSignature(r, yParityAndS)),
-                  txb.pure(_vectorize(recipient.substring(0, 42))),
-                  txb.pure(depositToPool),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  _getCompactSignature(transaction, r, yParityAndS),
+                  _vectorize(transaction, recipient.substring(0, 42)),
+                  transaction.pure.bool(depositToPool),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_vectorize(initiator)),
-                  txb.pure(recipient),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  _vectorize(transaction, initiator),
+                  transaction.pure.address(recipient),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'unlock') {
                 const [_, initiator] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_vectorize(initiator)),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  _vectorize(transaction, initiator),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'release') {
                 const [_, r, yParityAndS, initiator] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_getCompactSignature(r, yParityAndS)),
-                  txb.pure(_vectorize(initiator)),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  _getCompactSignature(transaction, r, yParityAndS),
+                  _vectorize(transaction, initiator),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'directRelease') {
                 const [_, r, yParityAndS, initiator, recipient] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(_getCompactSignature(r, yParityAndS)),
-                  txb.pure(_vectorize(initiator)),
-                  txb.pure(recipient),
-                  txb.object(metadata.storeG),
-                  txb.object('0x6'),
+                  _vectorize(transaction, swap.encoded),
+                  _getCompactSignature(transaction, r, yParityAndS),
+                  _vectorize(transaction, initiator),
+                  transaction.pure.address(recipient),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
                 ]
               } else if (prop === 'simpleRelease') {
                 const [_, recipient] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
-                  txb.pure(_vectorize(swap.encoded)),
-                  txb.pure(recipient),
-                  txb.object(metadata.storeG),
+                  _vectorize(transaction, swap.encoded),
+                  transaction.pure.address(recipient),
+                  transaction.object(metadata.storeG),
                 ]
               }
             }
 
             if (payload.arguments) {
-              txb.moveCall(<any>payload)
+              transaction.moveCall(payload)
             }
-            return await (<SuiWallet>adaptor).sendTransaction(txb, options)
+            return await (<SuiWallet>adaptor).sendTransaction(transaction, options)
           }
         }
       }
@@ -535,12 +542,16 @@ function _findMesonMethodModule(method) {
   }
 }
 
-function _vectorize(hex: string) {
+function _arrayify(hex: string) {
   return Array.from(utils.arrayify(hex))
 }
 
-function _getCompactSignature(r: string, yParityAndS: string) {
-  return _vectorize(r + yParityAndS.replace(/^0x/, ''))
+function _vectorize(transaction: SuiTransaction, hex: string) {
+  return transaction.pure('vector<u8>', _arrayify(hex))
+}
+
+function _getCompactSignature(transaction: SuiTransaction, r: string, yParityAndS: string) {
+  return _vectorize(transaction, r + yParityAndS.replace(/^0x/, ''))
 }
 
 export function formatAddress(addr: string) {

@@ -9,8 +9,8 @@ exports.getAdaptor = function getAdaptor (network) {
   }
 
   if (network.addressFormat === 'ethers' && !network.id.startsWith('zksync') && !network.id.startsWith('zklink')) {
-    hre.changeNetwork(network.id)
-    ethers.provider = new CustomGasFeeProviderWrapper(ethers.provider)
+    const provider = new ethers.providers.JsonRpcProvider(network.url)
+    ethers.provider = new CustomGasFeeProviderWrapper(provider)
     return ethers.provider
   } else {
     return presets.createAdaptor(network.id, network.url)

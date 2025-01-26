@@ -1,5 +1,5 @@
 import { BigNumber, utils } from 'ethers'
-import { SuiClient, type SuiTransactionBlockResponse } from '@mysten/sui.js/client'
+import { SuiClient, type SuiTransactionBlockResponse } from '@mysten/sui/client'
 
 import type { IAdaptor, WrappedTransaction } from '../types'
 

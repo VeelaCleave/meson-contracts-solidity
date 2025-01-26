@@ -2,7 +2,7 @@ import { providers } from 'ethers'
 import { AptosClient } from 'aptos'
 import { Connection as SolConnection } from '@solana/web3.js'
 import { RpcProvider as StarkProvider } from 'starknet'
-import { SuiClient } from '@mysten/sui.js/client'
+import { SuiClient } from '@mysten/sui/client'
 import TronWeb from 'tronweb'
 import { Provider as ZkProvider } from 'zksync-web3'
 
