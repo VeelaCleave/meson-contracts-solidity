@@ -3738,5 +3738,35 @@
         "tokenIndex": 2
       }
     ]
+  },
+  {
+    "id": "rsk",
+    "name": "Rootstock",
+    "alias": "RSK",
+    "chainId": "0x1e",
+    "slip44": "0x8000001e",
+    "shortSlip44": "0x001e",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rootstock-mainnet.public.blastapi.io",
+    "explorer": "https://explorer.rootstock.io",
+    "nativeCurrency": {
+      "name": "RBTC",
+      "symbol": "RBTC",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "RBTC",
+        "symbol": "RBTC",
+        "decimals": 8,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 243
+      }
+    ]
   }
 ]
