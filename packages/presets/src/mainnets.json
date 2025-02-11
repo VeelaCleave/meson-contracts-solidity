@@ -127,6 +127,14 @@
         "addr": "0x0F3A12b78FEE11Ee088E454a0547BdBC5A253a6d",
         "tokenIndex": 69,
         "partner": "free"
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568",
+        "tokenIndex": 114,
+        "partner": "free"
       }
     ]
   },
@@ -446,6 +454,14 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0x93919784C523f39CACaa98Ee0a9d96c3F32b593e",
+        "tokenIndex": 114,
+        "partner": "free"
       }
     ]
   },
@@ -3699,6 +3715,14 @@
         "decimals": 18,
         "addr": "0x97636cee1645db17a8e92168a4e0284088a29822",
         "tokenIndex": 241
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0x93919784C523f39CACaa98Ee0a9d96c3F32b593e",
+        "tokenIndex": 114,
+        "partner": "free"
       }
     ]
   },
@@ -3752,7 +3776,7 @@
     ],
     "addressFormat": "ethers",
     "url": "https://rootstock-mainnet.public.blastapi.io",
-    "explorer": "https://explorer.rootstock.io",
+    "explorer": "https://rootstock.blockscout.com",
     "nativeCurrency": {
       "name": "RBTC",
       "symbol": "RBTC",
