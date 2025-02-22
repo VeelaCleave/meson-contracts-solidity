@@ -2637,9 +2637,7 @@
     "shortSlip44": "0x6868",
     "extensions": [
       "metamask",
-      "walletconnect",
-      "particle",
-      "btc_aa_particle"
+      "walletconnect"
     ],
     "addressFormat": "ethers",
     "url": "https://rpc.merlinchain.io",
@@ -2841,7 +2839,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://rpc.gobob.xyz",
+    "url": "https://bob-mainnet.public.blastapi.io",
     "explorer": "https://explorer.gobob.xyz",
     "nativeCurrency": {
       "name": "ETH",
@@ -3745,7 +3743,7 @@
       "symbol": "TT",
       "decimals": 18
     },
-    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "mesonAddress": "0x7dCdB05275aF70a58272E746d3AFd43C7d91F41D",
     "tokens": [
       {
         "name": "TT-USDC",
