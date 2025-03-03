@@ -91,7 +91,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x7A56E1C57C7475CCf742a1832B028F0456652F97",
         "tokenIndex": 75,
@@ -215,7 +214,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x4aae823a6a0b376De6A78e74eCC5b079d38cBCf7",
         "tokenIndex": 75,
@@ -301,7 +299,6 @@
       {
         "name": "POL",
         "symbol": "POL",
-        "icon": "polygon",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 239
@@ -377,7 +374,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x3647c54c4c2C65bC7a2D63c0Da2809B399DBBDC0",
         "tokenIndex": 75,
@@ -523,7 +519,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0xbc78D84Ba0c46dFe32cf2895a19939c86b81a777",
         "tokenIndex": 75,
@@ -626,7 +621,6 @@
       {
         "name": "SOL",
         "symbol": "SOL",
-        "icon": "solana",
         "decimals": 9,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 247
@@ -755,6 +749,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x96155858A02c410c3C814BB32Fdc413b3241b62E",
         "tokenIndex": 75,
@@ -772,7 +767,6 @@
       {
         "name": "BBUSD",
         "symbol": "BBUSD",
-        "icon": "bbusd",
         "decimals": 18,
         "addr": "0x17E7332300F6a1B3b14eDce9Ef9Bf582E32a00f4",
         "tokenIndex": 41,
@@ -1028,7 +1022,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
@@ -1053,7 +1046,6 @@
       {
         "name": "BBUSD",
         "symbol": "BBUSD",
-        "icon": "bbusd",
         "decimals": 18,
         "addr": "0xeAa2b5F25a6DD61149B4bF37311209788394f9c4",
         "tokenIndex": 41,
@@ -1156,6 +1148,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
         "link": "address/0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
@@ -1175,7 +1168,6 @@
       {
         "name": "BBUSD",
         "symbol": "BBUSD",
-        "icon": "bbusd",
         "decimals": 18,
         "addr": "0x7F934E97101e2239b9cB438A4B07d9474AD51406",
         "link": "address/0x7F934E97101e2239b9cB438A4B07d9474AD51406",
@@ -1305,6 +1297,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x3Ba89d490AB1C0c9CC2313385b30710e838370a4",
         "tokenIndex": 75,
@@ -1424,7 +1417,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
@@ -1591,7 +1583,6 @@
       {
         "name": "CFX",
         "symbol": "CFX",
-        "icon": "cfx",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -1637,7 +1628,6 @@
       {
         "name": "EOS",
         "symbol": "EOS",
-        "icon": "eos",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2339,6 +2329,7 @@
       {
         "name": "ZBC",
         "symbol": "ZBC",
+        "icon": "zbc",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2532,6 +2523,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x5B1Fb849f1F76217246B8AAAC053b5C7b15b7dc3",
         "tokenIndex": 75,
@@ -2638,7 +2630,6 @@
       {
         "name": "INJ",
         "symbol": "INJ",
-        "icon": "inevm",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2799,7 +2790,6 @@
       {
         "name": "MATIC",
         "symbol": "MATIC",
-        "icon": "polygon",
         "decimals": 18,
         "addr": "0xc3ee2Df14B1Bc526c24ED802f1873d49664a0d5c",
         "tokenIndex": 238
@@ -2899,7 +2889,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
@@ -2956,7 +2945,6 @@
       {
         "name": "BBUSD",
         "symbol": "BBUSD",
-        "icon": "bbusd",
         "decimals": 18,
         "addr": "0x77776b40C3d75cb07ce54dEA4b2Fd1D07F865222",
         "tokenIndex": 41,
@@ -2965,7 +2953,6 @@
       {
         "name": "BB",
         "symbol": "BB",
-        "icon": "bb",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -3423,7 +3410,6 @@
       {
         "name": "SolvBTC",
         "symbol": "SolvBTC",
-        "icon": "solvbtc",
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
