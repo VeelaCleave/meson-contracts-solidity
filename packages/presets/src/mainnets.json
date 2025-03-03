@@ -749,6 +749,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x96155858A02c410c3C814BB32Fdc413b3241b62E",
         "tokenIndex": 75,
@@ -757,6 +758,7 @@
       {
         "name": "BBTC",
         "symbol": "BBTC",
+        "icon": "bbtc",
         "decimals": 18,
         "addr": "0x93C12084dCFC08c759ad96B94234D9C39705689f",
         "tokenIndex": 241,
@@ -1146,6 +1148,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
         "link": "address/0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
@@ -1155,6 +1158,7 @@
       {
         "name": "BBTC",
         "symbol": "BBTC",
+        "icon": "bbtc",
         "decimals": 18,
         "addr": "0x7118D8700B1b635CA37992294349Dc616fDC94Fe",
         "link": "address/0x7118D8700B1b635CA37992294349Dc616fDC94Fe",
@@ -1293,6 +1297,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x3Ba89d490AB1C0c9CC2313385b30710e838370a4",
         "tokenIndex": 75,
@@ -1352,6 +1357,7 @@
       {
         "name": "OKB",
         "symbol": "OKB",
+        "icon": "okb",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2323,6 +2329,7 @@
       {
         "name": "ZBC",
         "symbol": "ZBC",
+        "icon": "zbc",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2516,6 +2523,7 @@
       {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
+        "icon": "solvbtc-b",
         "decimals": 18,
         "addr": "0x5B1Fb849f1F76217246B8AAAC053b5C7b15b7dc3",
         "tokenIndex": 75,
@@ -2707,6 +2715,7 @@
       {
         "name": "Merlin's Seal STONE",
         "symbol": "M-STONE",
+        "icon": "stone-merlin",
         "decimals": 18,
         "addr": "0xB5d8b1e73c79483d7750C5b8DF8db45A0d24e2cf",
         "tokenIndex": 71,
@@ -2796,6 +2805,7 @@
       {
         "name": "STONE ETH on BSquared",
         "symbol": "BSTONE",
+        "icon": "stone-b2",
         "decimals": 18,
         "addr": "0x7537C1F80c9E157ED7AFD93a494be3e1f04f1462",
         "tokenIndex": 71,
@@ -2926,6 +2936,7 @@
       {
         "name": "BBTC",
         "symbol": "BBTC",
+        "icon": "bbtc",
         "decimals": 18,
         "addr": "0xF5e11df1ebCf78b6b6D26E04FF19cD786a1e81dC",
         "tokenIndex": 242,
@@ -3139,6 +3150,7 @@
       {
         "name": "BEV-STONE",
         "symbol": "BEV-STONE",
+        "icon": "stone-bevm",
         "decimals": 18,
         "addr": "0x44890e863427258048F9b3eC433F86aD2FfD1c28",
         "tokenIndex": 71,
