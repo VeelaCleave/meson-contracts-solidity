@@ -2084,16 +2084,18 @@
         "symbol": "USDC",
         "decimals": 6,
         "addr": "0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa::asset::USDC",
-        "link": "account/0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa/modules/code/asset?network=mainnet",
-        "tokenIndex": 1
+        "link": "coin/0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa::asset::USDC?network=mainnet",
+        "tokenIndex": 1,
+        "disabled": true
       },
       {
         "name": "Tether USD",
         "symbol": "USDT",
         "decimals": 6,
         "addr": "0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa::asset::USDT",
-        "link": "account/0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa/modules/code/asset?network=mainnet",
-        "tokenIndex": 2
+        "link": "coin/0xf22bede237a07e121b56d91a491eb7bcdfd1f5907926a9e58338f964a01b17fa::asset::USDT?network=mainnet",
+        "tokenIndex": 2,
+        "disabled": true
       }
     ]
   },
@@ -3800,6 +3802,66 @@
         "decimals": 8,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 243
+      }
+    ]
+  },
+  {
+    "id": "bera",
+    "name": "Berachain",
+    "alias": "BERA",
+    "chainId": "0x138de",
+    "slip44": "0x800138de",
+    "shortSlip44": "0x38de",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.berachain.com",
+    "explorer": "https://berascan.com",
+    "nativeCurrency": {
+      "name": "BERA",
+      "symbol": "BERA",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Bridged USDC (Stargate)",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0x549943e04f40284185054145c6E4e9568C1D3241",
+        "tokenIndex": 1
+      }
+    ]
+  },
+  {
+    "id": "hash",
+    "name": "Hashkey Chain",
+    "alias": "HASH",
+    "chainId": "0xb1",
+    "slip44": "0x800003ee",
+    "shortSlip44": "0x03ee",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://mainnet.hsk.xyz",
+    "explorer": "https://hashkey.blockscout.com",
+    "nativeCurrency": {
+      "name": "HSK",
+      "symbol": "HSK",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Tether USD",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029",
+        "tokenIndex": 2
       }
     ]
   }

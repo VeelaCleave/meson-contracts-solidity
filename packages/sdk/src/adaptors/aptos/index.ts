@@ -306,6 +306,10 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
               const [tokenAddr, tokenIndex] = args
               payload.type_arguments = [tokenAddr]
               payload.arguments = [tokenIndex]
+            } else if (prop === 'removeSupportToken') {
+              const [tokenIndex] = args
+              payload.type_arguments = [await getTokenAddr(tokenIndex)]
+              payload.arguments = [tokenIndex]
             } else if (['depositAndRegister', 'deposit', 'withdraw'].includes(prop)) {
               const poolTokenIndex = BigNumber.from(args[1])
               const tokenIndex = poolTokenIndex.div(2 ** 40).toNumber()
@@ -389,7 +393,7 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
 
 function _findMesonMethodModule(method) {
   const moduleMethods = {
-    MesonStates: ['addSupportToken'],
+    MesonStates: ['addSupportToken', 'removeSupportToken'],
     MesonPools: [
       'depositAndRegister',
       'deposit',

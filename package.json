@@ -106,7 +106,9 @@
     "deploy:lisk": "hardhat deploy --mainnet lisk --upgradable true",
     "deploy:taker": "hardhat deploy --mainnet taker --upgradable true",
     "deploy:thunder": "hardhat deploy --mainnet thunder --upgradable true",
-    "deploy:rsk": "hardhat deploy --mainnet rsk --upgradable true"
+    "deploy:rsk": "hardhat deploy --mainnet rsk --upgradable true",
+    "deploy:bera": "hardhat deploy --mainnet bera --upgradable true",
+    "deploy:hash": "hardhat deploy --mainnet hash --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",
