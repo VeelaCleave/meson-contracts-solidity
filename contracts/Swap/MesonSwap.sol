@@ -25,6 +25,8 @@ contract MesonSwap is IMesonSwapEvents, MesonStates {
   ///     salt & 0x02000000000000000000 == true => share some release amount to partner;
   ///         salt & 0xffff000000000000 + 65536 => pool index to share;
   ///         salt & 0x0000ffff00000000         => amount to share;
+  ///     salt & 0x01000000000000000000 == true => use points to waive service fee;
+  ///                                              in reality, the salt header would be 0x41
   ///     salt & 0x0000ffffffffffffffff: customized data that can be passed to integrated 3rd-party smart contract;
   ///   fee: The fee given to LPs (liquidity providers). An extra service fee maybe charged afterwards;
   ///   expireTs: The expiration time of this swap on the initial chain. The LP should `executeSwap` and receive his funds before `expireTs`;
