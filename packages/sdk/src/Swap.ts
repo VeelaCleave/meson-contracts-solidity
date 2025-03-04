@@ -126,13 +126,13 @@ export class Swap implements SwapData {
       }
       if (this.swapForCoreToken) {
         if (this._newFormat) {
-          const saltData1 = this._compressFixedPrecision((coreTokenPrice || 0) * 1e4)
+          const saltData1 = Swap.compressFixedPrecision((coreTokenPrice || 0) * 1e4)
           if (saltData1.length > 4) {
             throw new Error('Invalid coreTokenPrice; overflow')
           }
           const saltData2 = data.amountForCoreToken === 'all'
             ? 'ffff'
-            : this._compressFixedPrecision(BigNumber.from(data.amountForCoreToken || 0).div(1e3))
+            : Swap.compressFixedPrecision(BigNumber.from(data.amountForCoreToken || 0).div(1e3))
           if (saltData2.length > 4) {
             throw new Error('Invalid amountForCoreToken; overflow')
           }
@@ -156,7 +156,7 @@ export class Swap implements SwapData {
           throw new Error('Invalid poolIndexToShare')
         }
         const saltData1 = (poolIndexToShare - 65536).toString(16).padStart(4, '0')
-        const saltData2 = this._compressFixedPrecision(amountToShare)
+        const saltData2 = Swap.compressFixedPrecision(amountToShare)
         if (saltData2.length > 4) {
           throw new Error('Invalid amountToShare; overflow')
         }
@@ -218,6 +218,10 @@ export class Swap implements SwapData {
     if (this.deprecatedEncoding || this.willWaiveFee) {
       return BigNumber.from(0)
     }
+    return this._serviceFee
+  }
+
+  get _serviceFee(): BigNumber {
     const minFee = BigNumber.from(Swap.minServiceFee(this.inToken))
     const fee = this.amount.div(2000)
     return fee.gt(minFee) ? fee : minFee
@@ -244,6 +248,22 @@ export class Swap implements SwapData {
     return this.amount.sub(this.totalFee).sub(this.amountForCoreToken).sub(this.amountToShare)
   }
 
+  get usePoints(): boolean {
+    return this.willWaiveFee && (this.inToken < 64 || this.inToken > 191) && (parseInt(this.salt[3], 16) & 1) === 1
+  }
+
+  get pointsUsed(): BigNumber {
+    if (!this.usePoints) {
+      return BigNumber.from(0)
+    } else if (this.inToken < 64) {
+      return this._serviceFee.div(1e4)
+    } else if (this.inToken > 191) {
+      const tokenPrice = this.swapForCoreToken ? this.coreTokenPrice : this._coreTokenPrice
+      return this._serviceFee.mul(Math.round(tokenPrice * 1e6)).div(1e6).div(1e4)
+    }
+    return BigNumber.from(0)
+  }
+
   get swapForCoreToken(): boolean {
     return !this.willTransferToContract && ((parseInt(this.salt[3], 16) & 4) === 4)
   }
@@ -267,7 +287,7 @@ export class Swap implements SwapData {
       if (d === '0xffff') {
         return this.amount.sub(this.totalFee)
       }
-      return BigNumber.from(this._decompressFixedPrecision(d)).mul(1e3)
+      return BigNumber.from(Swap.decompressFixedPrecision(d)).mul(1e3)
     }
     return BigNumber.from(parseInt(this.salt.slice(this._splitPos, 14), 16)).mul(1e5)
   }
@@ -276,9 +296,13 @@ export class Swap implements SwapData {
     if (!this.swapForCoreToken) {
       return
     } else if (this._newFormat) {
-      return Number(this._decompressFixedPrecision('0x' + this.salt.slice(6, 10))) / 1e4
+      return this._coreTokenPrice
     }
     return parseInt(this.salt.slice(6, this._splitPos), 16) / this._pFactor
+  }
+
+  get _coreTokenPrice(): number {
+    return Number(Swap.decompressFixedPrecision('0x' + this.salt.slice(6, 10))) / 1e4
   }
 
   get coreTokenAmount(): BigNumber {
@@ -312,10 +336,10 @@ export class Swap implements SwapData {
     if (!this.poolIndexToShare) {
       return BigNumber.from(0)
     }
-    return BigNumber.from(this._decompressFixedPrecision('0x' + this.salt.slice(10, 14)))
+    return BigNumber.from(Swap.decompressFixedPrecision('0x' + this.salt.slice(10, 14)))
   }
 
-  _compressFixedPrecision(value: BigNumberish, precision = 3): string {
+  static compressFixedPrecision(value: BigNumberish, precision = 3): string {
     const mod = 9n * 10n ** BigInt(precision)
     const d = BigNumber.from(value).toBigInt()
     const pow = Math.ceil(Math.log10(Number(d)))
@@ -325,7 +349,7 @@ export class Swap implements SwapData {
     return compressed.toString(16).padStart(4, '0')
   }
 
-  _decompressFixedPrecision(hex: string, precision = 3): BigInt {
+  static decompressFixedPrecision(hex: string, precision = 3): BigInt {
     const factor = 10n ** BigInt(precision)
     const mod = 9n * factor
     const d = BigInt(hex)
