@@ -796,6 +796,10 @@
     "addressFormat": "ethers",
     "url": "https://mainnet.era.zksync.io",
     "explorer": "https://explorer.zksync.io",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/zksync",
+      "https://explorer.zksync.io"
+    ],
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
@@ -913,7 +917,11 @@
     ],
     "addressFormat": "ethers",
     "url": "https://manta-pacific.calderachain.xyz/http",
-    "explorer": "https://manta-pacific.calderaexplorer.xyz",
+    "explorer": "https://pacific-explorer.manta.network/",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/manta",
+      "https://pacific-explorer.manta.network"
+    ],
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
@@ -1250,6 +1258,10 @@
     "addressFormat": "ethers",
     "url": "https://rpc.scroll.io",
     "explorer": "https://blockscout.scroll.io",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/scroll",
+      "https://blockscout.scroll.io"
+    ],
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
@@ -1454,6 +1466,10 @@
     "addressFormat": "ethers",
     "url": "https://zkevm-rpc.com",
     "explorer": "https://zkevm.polygonscan.com",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/polygon-zkevm",
+      "https://zkevm.polygonscan.com"
+    ],
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
@@ -1506,6 +1522,10 @@
     "addressFormat": "ethers",
     "url": "https://opbnb-mainnet-rpc.bnbchain.org",
     "explorer": "https://opbnbscan.com",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/opbnb",
+      "https://opbnbscan.com"
+    ],
     "nativeCurrency": {
       "name": "BNB",
       "symbol": "BNB",
@@ -1966,6 +1986,10 @@
     "addressFormat": "ethers",
     "url": "https://evm.kava.io",
     "explorer": "https://kavascan.com",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/kava",
+      "https://kavascan.com"
+    ],
     "nativeCurrency": {
       "name": "KAVA",
       "symbol": "KAVA",
@@ -2042,6 +2066,10 @@
     "addressFormat": "ethers",
     "url": "https://public-en.node.kaia.io",
     "explorer": "https://kaiascope.com",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/kaia",
+      "https://kaiascope.com"
+    ],
     "nativeCurrency": {
       "name": "KAIA",
       "symbol": "KAIA",
@@ -3121,6 +3149,10 @@
     "addressFormat": "ethers",
     "url": "https://rpc-mainnet-1.bevm.io",
     "explorer": "https://scan-mainnet.bevm.io",
+    "explorers": [
+      "https://www.okx.com/web3/explorer/bevm",
+      "https://scan-mainnet.bevm.io"
+    ],
     "nativeCurrency": {
       "name": "BTC",
       "symbol": "BTC",
