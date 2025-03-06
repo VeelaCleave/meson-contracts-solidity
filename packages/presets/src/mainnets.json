@@ -2093,12 +2093,51 @@
     "alias": "APT",
     "chainId": "aptos:0x1",
     "slip44": "0x8000027d",
+    "shortSlip44": "0xf27d",
+    "extensions": [
+      "aptos"
+    ],
+    "addressFormat": "aptos",
+    "url": "https://api.mainnet.aptoslabs.com/v1",
+    "explorer": "https://explorer.aptoslabs.com",
+    "nativeCurrency": {
+      "name": "Aptos",
+      "symbol": "APT",
+      "decimals": 8
+    },
+    "mesonAddress": "0x521ac831177db52270301c7e4f068f8ee4231e47ba571fab86de718dc181f4cf",
+    "tokens": [
+      {
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0xbae207659db88bea0cbead6da0ed00aac12edcdda169e591cd41c94180b46f3b",
+        "link": "fungible_asset/0xbae207659db88bea0cbead6da0ed00aac12edcdda169e591cd41c94180b46f3b?network=mainnet",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Tether USD",
+        "symbol": "USDt",
+        "decimals": 6,
+        "addr": "0x357b0b74bc833e95a115ad22604854d6b0fca151cecd94111770e5d6ffc9dc2b",
+        "link": "fungible_asset/0x357b0b74bc833e95a115ad22604854d6b0fca151cecd94111770e5d6ffc9dc2b?network=mainnet",
+        "tokenIndex": 2
+      }
+    ]
+  },
+  {
+    "id": "aptos0",
+    "disabled": true,
+    "name": "Aptos",
+    "alias": "APT",
+    "chainId": "aptos:0x1",
+    "slip44": "0x8000027d",
     "shortSlip44": "0x027d",
     "extensions": [
       "aptos"
     ],
     "addressFormat": "aptos",
-    "url": "https://fullnode.mainnet.aptoslabs.com",
+    "url": "https://api.mainnet.aptoslabs.com/v1",
     "explorer": "https://explorer.aptoslabs.com",
     "nativeCurrency": {
       "name": "Aptos",

@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/sdk",
-  "version": "1.23.0-beta.1",
+  "version": "1.24.0-beta.1",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -19,6 +19,7 @@
     "prepare": "yarn build"
   },
   "dependencies": {
+    "@aptos-labs/ts-sdk": "1.35.0",
     "@bitcoinerlab/secp256k1": "^1.1.1",
     "@ckb-lumos/lumos": "^0.22.2",
     "@mesonfi/contract-abis": "^1.16.0",
@@ -29,7 +30,6 @@
     "@ton/core": "0.56.3",
     "@ton/crypto": "3.3.0",
     "@ton/ton": "14.0.0",
-    "aptos": "1.3.16",
     "bitcoinjs-lib": "^6.1.6",
     "bs58": "^4.0.1",
     "cross-fetch": "^3.1.5",

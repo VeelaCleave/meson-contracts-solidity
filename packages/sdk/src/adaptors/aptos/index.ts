@@ -1,5 +1,5 @@
 import { BigNumber, BigNumberish, utils } from 'ethers'
-import { AptosAccount } from 'aptos'
+import { Account as AptosAccount, Ed25519PrivateKey } from '@aptos-labs/ts-sdk'
 import memoize from 'lodash/memoize'
 
 import { getSwapId } from '../../utils'
@@ -11,7 +11,8 @@ export function getWallet(privateKey: string = '', adaptor: AptosAdaptor, Wallet
   if (privateKey && !privateKey.startsWith('0x')) {
     privateKey = '0x' + privateKey
   }
-  const signer = new AptosAccount(privateKey && utils.arrayify(privateKey))
+  const key = new Ed25519PrivateKey(privateKey)
+  const signer = AptosAccount.fromPrivateKey({ privateKey: key })
   return new Wallet(adaptor, signer)
 }
 
@@ -20,15 +21,29 @@ export function getWalletFromExtension(ext, adaptor: AptosAdaptor): AptosExtWall
 }
 
 export function getContract(address: string, abi, adaptor: AptosAdaptor) {
-  const getResource = async (addr: string, type: string) => {
+  const memoizedGetStoreAddress = memoize(async () => {
+    const payload = {
+      function: `${address}::MesonStates::get_store_address` as `${string}::${string}::${string}`,
+      typeArguments: [],
+      functionArguments: [],
+    }
+    const result = await adaptor.client.view({ payload })
+    return result[0] as string
+  })
+
+  const memoizedGetGeneralStore = memoize(async () => {
+    const storeAddress = await memoizedGetStoreAddress()
+    return await memoizedGetResource(storeAddress, `${address}::MesonStates::GeneralStore`) as any
+  })
+
+  const getResource = async (accountAddress: string, resourceType: `${string}::${string}::${string}`) => {
     try {
-      const result = await adaptor.client.getAccountResource(addr, type)
-      return result.data as any
+      return await adaptor.client.getAccountResource({ accountAddress, resourceType })
     } catch (e) {
       if (e.errors) {
         e = e.errors[0]
       }
-      if (e.errorCode === 'resource_not_found') {
+      if (e.data?.error_code === 'resource_not_found') {
         return
       }
       throw e
@@ -38,12 +53,12 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
 
   const readTable = async (handle: string, data: { key_type: string, value_type: string, key: any }) => {
     try {
-      return await adaptor.client.getTableItem(handle, data)
+      return await adaptor.client.getTableItem({ handle, data })
     } catch (e) {
       if (e.errors) {
         e = e.errors[0]
       }
-      if (e.errorCode === 'table_item_not_found') {
+      if (e.data?.error_code === 'table_item_not_found') {
         return
       }
       throw e
@@ -51,28 +66,32 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
   }
 
   const getSupportedTokens = memoize(async () => {
-    const data = await memoizedGetResource(address, `${address}::MesonStates::GeneralStore`)
+    const generalStore = await memoizedGetGeneralStore()
     const indexes: number[] = []
     const tokens: string[] = []
-    for (const i of [1, 2, 255]) {
-      const result = await readTable(data.supported_coins.handle, {
+    for (const i of [1, 2]) {
+      const result = await readTable(generalStore.supported_assets.handle, {
         key_type: 'u8',
-        value_type: '0x1::type_info::TypeInfo',
+        value_type: '0x1::object::Object<0x1::fungible_asset::Metadata>',
         key: i
-      })
+      }) as any
       if (!result) {
         continue
       }
-      const { account_address, module_name, struct_name } = result
       indexes.push(i)
-      tokens.push([
-        utils.hexZeroPad(account_address, 32),
-        utils.toUtf8String(module_name),
-        utils.toUtf8String(struct_name)
-      ].join('::'))
+      tokens.push(formatAddress(result.inner))
     }
     return { tokens, indexes }
   })
+
+  const getTokenIndex = async (tokenAddr: string) => {
+    const { tokens, indexes } = await getSupportedTokens()
+    const i = tokens.findIndex(addr => addr === tokenAddr)
+    if (i === -1) {
+      throw new Error(`Token ${tokenAddr} not found.`)
+    }
+    return indexes[i]
+  }
 
   const getTokenAddr = async (tokenIndex: number) => {
     const { tokens, indexes } = await getSupportedTokens()
@@ -85,8 +104,8 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
 
   // TODO: What if owner of pool is transferred?
   const ownerOfPool = async (poolIndex: BigNumberish) => {
-    const data = await memoizedGetResource(address, `${address}::MesonStates::GeneralStore`)
-    return await readTable(data.pool_owners.handle, {
+    const generalStore = await memoizedGetGeneralStore()
+    return await readTable(generalStore.pool_owners.handle, {
       key_type: 'u64',
       value_type: 'address',
       key: BigNumber.from(poolIndex).toString()
@@ -94,8 +113,8 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
   }
 
   const poolOfAuthorizedAddr = async (addr: string) => {
-    const data = await memoizedGetResource(address, `${address}::MesonStates::GeneralStore`)
-    return +await readTable(data.pool_of_authorized_addr.handle, {
+    const generalStore = await memoizedGetGeneralStore()
+    return +await readTable(generalStore.pool_of_authorized_addr.handle, {
       key_type: 'address',
       value_type: 'u64',
       key: addr
@@ -184,13 +203,14 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
       } else if (prop === 'pendingTokenBalance') {
         return async tokenIndex => {
           const tokenAddr = await getTokenAddr(tokenIndex)
-          const data = await memoizedGetResource(address, `${address}::MesonStates::StoreForCoin<${tokenAddr}>`)
-          const result = await readTable(data.pending_coins.handle, {
-            key_type: 'u64',
-            value_type: `0x1::coin::Coin<${tokenAddr}>`,
-            key: '0'
-          })
-          return BigNumber.from(0)
+          const storeAddress = await memoizedGetStoreAddress()
+          const payload = {
+            function: '0x1::primary_fungible_store::balance' as `${string}::${string}::${string}`,
+            typeArguments: ['0x1::fungible_asset::Metadata'],
+            functionArguments: [storeAddress, tokenAddr],
+          }
+          const data = await adaptor.client.view({ payload })
+          return BigNumber.from(data?.[0] || 0)
         }
       }
 
@@ -205,55 +225,60 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
 
             // ERC20 like
             if (['name', 'symbol', 'decimals'].includes(prop)) {
-              const account = address.split('::')[0]
-              const data = await memoizedGetResource(account, `0x1::coin::CoinInfo<${address}>`)
-              return data?.[prop]
+              const metadata = await getResource(address, `0x1::fungible_asset::Metadata`)
+              return metadata[prop]
             } else if (prop === 'balanceOf') {
-              const data = await getResource(args[0], `0x1::coin::CoinStore<${address}>`)
-              return BigNumber.from(data?.coin.value || 0)
+              const payload = {
+                function: '0x1::primary_fungible_store::balance' as `${string}::${string}::${string}`,
+                typeArguments: ['0x1::fungible_asset::Metadata'],
+                functionArguments: [args[0], address],
+              }
+              const data = await adaptor.client.view({ payload })
+              return BigNumber.from(data?.[0] || 0)
             } else if (prop === 'allowance') {
               return BigNumber.from(2).pow(128).sub(1)
             }
 
             // Meson
             if (prop === 'getShortCoinType') {
-              return '0x027d'
+              return '0xf27d'
             } else if (prop === 'getSupportedTokens') {
               return await getSupportedTokens()
             } else if (prop === 'ownerOfPool') {
-              return await ownerOfPool(args[0])
+              return formatAddress(await ownerOfPool(args[0]) as string)
             } else if (prop === 'poolOfAuthorizedAddr') {
               return await poolOfAuthorizedAddr(args[0])
             } else if (prop === 'poolTokenBalance') {
-              const [token, poolOwner] = args
+              const [tokenAddr, poolOwner] = args
               const poolIndex = await poolOfAuthorizedAddr(poolOwner)
               if (!poolIndex) {
                 return BigNumber.from(0)
               }
-              const data = await memoizedGetResource(address, `${address}::MesonStates::StoreForCoin<${token}>`)
-              const result = await readTable(data.in_pool_coins.handle, {
+              const poolTokenIndex = utils.solidityPack(['uint8', 'uint40'], [await getTokenIndex(tokenAddr), poolIndex])
+              const generalStore = await memoizedGetGeneralStore()
+              const result = await readTable(generalStore.balance_of_pool.handle, {
                 key_type: 'u64',
-                value_type: `0x1::coin::Coin<${token}>`,
-                key: poolIndex.toString()
+                value_type: 'u64',
+                key: BigNumber.from(poolTokenIndex).toString()
               })
-              return BigNumber.from(result?.value || 0)
+              return BigNumber.from(result || 0)
             } else if (prop === 'serviceFeeCollected') {
               const [tokenIndex] = args
-              const tokenAddr = await getTokenAddr(tokenIndex)
-              const data = await memoizedGetResource(address, `${address}::MesonStates::StoreForCoin<${tokenAddr}>`)
-              const result = await readTable(data.in_pool_coins.handle, {
+              const poolTokenIndex = utils.solidityPack(['uint8', 'uint40'], [tokenIndex, 0])
+              const generalStore = await memoizedGetGeneralStore()
+              const result = await readTable(generalStore.in_pool_coins.handle, {
                 key_type: 'u64',
-                value_type: `0x1::coin::Coin<${tokenAddr}>`,
-                key: '0'
+                value_type: 'u64',
+                key: BigNumber.from(poolTokenIndex).toString()
               })
-              return BigNumber.from(result?.value || 0)
+              return BigNumber.from(result || 0)
             } else if (prop === 'getPostedSwap') {
-              const data = await memoizedGetResource(address, `${address}::MesonStates::GeneralStore`)
-              const result = await readTable(data.posted_swaps.handle, {
+              const generalStore = await memoizedGetGeneralStore()
+              const result = await readTable(generalStore.posted_swaps.handle, {
                 key_type: 'vector<u8>',
                 value_type: `${address}::MesonStates::PostedSwap`,
                 key: `${Swap.decode(args[0]).encoded}ff`
-              })
+              }) as any
               if (!result) {
                 return { exist: false }
               }
@@ -264,12 +289,12 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 exist: true
               }
             } else if (prop === 'getLockedSwap') {
-              const data = await memoizedGetResource(address, `${address}::MesonStates::GeneralStore`)
-              const result = await readTable(data.locked_swaps.handle, {
+              const generalStore = await memoizedGetGeneralStore()
+              const result = await readTable(generalStore.locked_swaps.handle, {
                 key_type: 'vector<u8>',
                 value_type: `${address}::MesonStates::LockedSwap`,
                 key: getSwapId(Swap.decode(args[0]).encoded, args[1])
-              })
+              }) as any
               if (!result) {
                 return { until: 0 } // never locked
               } else if (!Number(result.until)) {
@@ -299,48 +324,40 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
 
             if (prop === 'transfer') {
               const [to, amount] = args
-              payload.function = '0x1::coin::transfer'
-              payload.type_arguments = [address]
-              payload.arguments = [to, BigNumber.from(amount).toString()]
+              payload.function = '0x1::primary_fungible_store::transfer'
+              payload.type_arguments = ['0x1::fungible_asset::Metadata']
+              payload.arguments = [address, to, BigNumber.from(amount).toString()]
             } else if (prop === 'addSupportToken') {
               const [tokenAddr, tokenIndex] = args
-              payload.type_arguments = [tokenAddr]
-              payload.arguments = [tokenIndex]
+              payload.arguments = [tokenIndex, tokenAddr]
             } else if (prop === 'removeSupportToken') {
               const [tokenIndex] = args
-              payload.type_arguments = [await getTokenAddr(tokenIndex)]
               payload.arguments = [tokenIndex]
             } else if (['depositAndRegister', 'deposit', 'withdraw'].includes(prop)) {
               const poolTokenIndex = BigNumber.from(args[1])
               const tokenIndex = poolTokenIndex.div(2 ** 40).toNumber()
               const poolIndex = poolTokenIndex.mod(BigNumber.from(2).pow(40)).toHexString()
-              payload.type_arguments = [await getTokenAddr(tokenIndex)]
-              payload.arguments = [BigNumber.from(args[0]).toHexString(), poolIndex]
+              payload.arguments = [BigNumber.from(args[0]).toHexString(), poolIndex, tokenIndex]
             } else if (['addAuthorizedAddr', 'removeAuthorizedAddr', 'transferPoolOwner'].includes(prop)) {
               payload.arguments = [args[0]]
             } else if (prop === 'withdrawServiceFee') {
               const [tokenIndex, amount, toPoolIndex] = args
-              payload.type_arguments = [await getTokenAddr(tokenIndex)]
-              payload.arguments = [BigNumber.from(amount).toHexString(), toPoolIndex]
+              payload.arguments = [BigNumber.from(amount).toHexString(), toPoolIndex, tokenIndex]
             } else {
               const swap = Swap.decode(args[0])
               if (prop === 'postSwapFromInitiator') {
                 const [_, postingValue] = args
-                payload.type_arguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _vectorize(postingValue.substring(0, 42)), // initiator
                   `0x${postingValue.substring(42)}` // pool_index
                 ]
               } else if (prop === 'bondSwap') {
-                payload.type_arguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [_vectorize(swap.encoded), args[1].toString()]
               } else if (prop === 'cancelSwap') {
-                payload.type_arguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [_vectorize(swap.encoded)]
               } else if (prop === 'executeSwap') {
                 const [_, r, yParityAndS, recipient, depositToPool] = args
-                payload.type_arguments = [await getTokenAddr(swap.inToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _getCompactSignature(r, yParityAndS),
@@ -349,7 +366,6 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 ]
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
-                payload.type_arguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _vectorize(initiator),
@@ -357,14 +373,12 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 ]
               } else if (prop === 'unlock') {
                 const [_, initiator] = args
-                payload.type_arguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _vectorize(initiator)
                 ]
               } else if (prop === 'release') {
                 const [_, r, yParityAndS, initiator] = args
-                payload.type_arguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _getCompactSignature(r, yParityAndS),
@@ -372,7 +386,6 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 ]
               } else if (prop === 'directRelease') {
                 const [_, r, yParityAndS, initiator, recipient] = args
-                payload.type_arguments = [await getTokenAddr(swap.outToken)]
                 payload.arguments = [
                   _vectorize(swap.encoded),
                   _getCompactSignature(r, yParityAndS),

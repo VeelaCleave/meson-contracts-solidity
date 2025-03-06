@@ -1,10 +1,10 @@
 import { BigNumber, utils } from 'ethers'
-import { AptosClient, HexString } from 'aptos'
+import { Aptos as AptosClient } from '@aptos-labs/ts-sdk'
 
 import { IAdaptor } from '../types'
 
 export default class AptosAdaptor implements IAdaptor {
-  #client: AptosClient | any
+  #client: AptosClient
 
   constructor(client: AptosClient) {
     this.#client = client
@@ -19,7 +19,7 @@ export default class AptosAdaptor implements IAdaptor {
   }
 
   get nodeUrl() {
-    return this.client.nodeUrl
+    return this.client.config.fullnode
   }
 
   async detectNetwork(): Promise<any> {
@@ -41,13 +41,13 @@ export default class AptosAdaptor implements IAdaptor {
   async getBalance(addr) {
     const type = `0x1::coin::CoinStore<0x1::aptos_coin::AptosCoin>`
     try {
-      const result = await this.client.getAccountResource(new HexString(addr), type)
-      return BigNumber.from((result.data as any).coin.value)
+      const result = await this.client.getAccountResource({ accountAddress: addr, resourceType: type })
+      return BigNumber.from(result.coin.value)
     } catch (e) {
       if (e.errors) {
         e = e.errors[0]
       }
-      if (e.errorCode === 'resource_not_found') {
+      if (e.data?.error_code === 'resource_not_found') {
         return BigNumber.from(0)
       }
       throw e
@@ -69,11 +69,11 @@ export default class AptosAdaptor implements IAdaptor {
     if (method === 'eth_getBlockByNumber') {
       if (params[0] === 'latest') {
         const number = await this.getBlockNumber()
-        const block = await this.client.getBlockByHeight(number, false)
+        const block = await this.client.getBlockByHeight({ blockHeight: number, options: { withTransactions: false } })
         return _wrapAptosBlock(block)
       } else {
         const number = parseInt(params[0])
-        const block = await this.client.getBlockByHeight(number, params[1])
+        const block = await this.client.getBlockByHeight({ blockHeight: number, options: { withTransactions: params[1] } })
         return _wrapAptosBlock(block)
       }
     } else if (method === 'eth_getBlockByHash') {
@@ -81,25 +81,28 @@ export default class AptosAdaptor implements IAdaptor {
         return {}
       }
       const number = parseInt(params[0])
-      const block = await this.client.getBlockByHeight(number, params[1])
+      const block = await this.client.getBlockByHeight({ blockHeight: number, options: { withTransactions: params[1] } })
       return _wrapAptosBlock(block)
     } else if (method === 'eth_getTransactionByHash') {
       if (params[0].startsWith('0x')) {
-        return _wrapAptosTx(await this.client.getTransactionByHash(params[0]))
+        return _wrapAptosTx(await this.client.getTransactionByHash({ transactionHash: params[0] }))
       }
-      return _wrapAptosTx(await this.client.getTransactionByVersion(params[0]))
+      return _wrapAptosTx(await this.client.getTransactionByVersion({ ledgerVersion: params[0] }))
     } else if (method === 'eth_getTransactionReceipt') {
       if (params[0].startsWith('0x')) {
-        return _wrapAptosTx(await this.client.getTransactionByHash(params[0]))
+        return _wrapAptosTx(await this.client.getTransactionByHash({ transactionHash: params[0] }))
       }
-      return _wrapAptosTx(await this.client.getTransactionByVersion(params[0]))
+      return _wrapAptosTx(await this.client.getTransactionByVersion({ ledgerVersion: params[0] }))
     }
   }
 
   async waitForTransaction(hash: string, confirmations?: number, timeout?: number) {
-    const result = await this.client.waitForTransactionWithResult(hash, {
-      checkSuccess: !!confirmations,
-      timeoutSecs: timeout || 20
+    const result = await this.client.waitForTransaction({
+      transactionHash: hash,
+      options: {
+        checkSuccess: !!confirmations,
+        timeoutSecs: timeout || 20
+      }
     })
     return _wrapAptosTx(result)
   }

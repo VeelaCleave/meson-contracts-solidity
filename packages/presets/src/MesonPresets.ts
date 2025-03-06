@@ -1,5 +1,4 @@
 import { providers } from 'ethers'
-import { AptosClient } from 'aptos'
 import { Connection as SolConnection } from '@solana/web3.js'
 import { RpcProvider as StarkProvider } from 'starknet'
 import { SuiClient } from '@mysten/sui/client'
@@ -29,7 +28,7 @@ import TronAdaptor from '@mesonfi/sdk/lib/adaptors/tron/TronAdaptor'
 
 import { Meson } from '@mesonfi/contract-abis'
 
-import { ExtendedCkbClient, ExtendedTonClient } from './providers'
+import { ExtendedAptosClient, ExtendedCkbClient, ExtendedTonClient } from './providers'
 
 import testnets from './testnets.json'
 import mainnets from './mainnets.json'
@@ -209,7 +208,7 @@ export class MesonPresets {
     }
 
     if (id.startsWith('aptos')) {
-      return [AptosClient, [url], AptosAdaptor]
+      return [ExtendedAptosClient, [url], AptosAdaptor]
     } else if (network.id.startsWith('bitcoin')) {
       return [BtcClient, [url, id === 'bitcoin-signet', network.mesonAddress], BtcAdaptor]
     } else if (id.startsWith('ckb')) {

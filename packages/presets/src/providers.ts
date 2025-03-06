@@ -1,5 +1,12 @@
 import { RPC as CkbRPC } from '@ckb-lumos/lumos'
 import { TonClient, type TonClientParameters } from '@ton/ton'
+import { Aptos as AptosClient, AptosConfig } from '@aptos-labs/ts-sdk'
+
+export class ExtendedAptosClient extends AptosClient {
+  constructor(url: string) {
+    super(new AptosConfig({ fullnode: url }))
+  }
+}
 
 export class ExtendedCkbClient extends CkbRPC {
   readonly metadata: any

@@ -1,5 +1,5 @@
 import { utils } from 'ethers'
-import { AptosAccount, TxnBuilderTypes, HexString } from 'aptos'
+import { Account as AptosAccount } from '@aptos-labs/ts-sdk'
 import AptosAdaptor from './AptosAdaptor'
 
 export default class AptosWallet extends AptosAdaptor {
@@ -10,37 +10,43 @@ export default class AptosWallet extends AptosAdaptor {
     this.account = account
   }
 
-  get address() {
-    return this.account.address().toString()
+  get address(): string {
+    return this.account.accountAddress.toString()
   }
 
   signMessage (msg: string) {
-    return this.account.signBuffer(utils.toUtf8Bytes(msg)).hex()
+    return this.account.sign(utils.toUtf8Bytes(msg)).toString()
   }
 
   async sendTransaction(payload, options) {
-    const tx = await this.client.generateTransaction(this.account.address(), payload, options)
-    const signed = await this.client.signTransaction(this.account, tx)
-    const pending = await this.client.submitTransaction(signed)
+    const transaction = await this.client.transaction.build.simple({
+      sender: this.address,
+      data: {
+        function: payload.function,
+        functionArguments: payload.arguments,
+        typeArguments: payload.type_arguments,
+      }
+    })
+    const tx = await this.client.signAndSubmitTransaction({ signer: this.account, transaction })
 
     return {
-      hash: utils.hexZeroPad(pending.hash, 32),
-      wait: () => this.waitForTransaction(pending.hash)
+      hash: utils.hexZeroPad(tx.hash, 32),
+      wait: () => this.waitForTransaction(tx.hash)
     }
   }
 
   async deploy(module: string, metadata: string) {
-    let hash = await this.client.publishPackage(
-      this.account,
-      new HexString(metadata).toUint8Array(),
-      [new TxnBuilderTypes.Module(new HexString(module).toUint8Array())]
-    )
-    hash = utils.hexZeroPad(hash, 32)
+    // let hash = await this.client.publishPackage(
+    //   this.account,
+    //   new HexString(metadata).toUint8Array(),
+    //   [new TxnBuilderTypes.Module(new HexString(module).toUint8Array())]
+    // )
+    // hash = utils.hexZeroPad(hash, 32)
 
-    return {
-      hash,
-      wait: () => this.waitForTransaction(hash)
-    }
+    // return {
+    //   hash,
+    //   wait: () => this.waitForTransaction(hash)
+    // }
   }
 }
 
