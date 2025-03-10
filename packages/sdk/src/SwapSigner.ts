@@ -44,7 +44,7 @@ export const clipRecipient = (recipient: string, encoded: string) => {
       return recipient
     }
     return utils.hexlify(bs58.decode(recipient)).substring(0, 42)
-  } else if (['027d', '0310', '232c'].includes(chain)) {
+  } else if (['027d', 'f27d', '0310', '232c'].includes(chain)) {
     // to aptos, sui, starknet
     if (utils.isAddress(recipient)) {
       return recipient
