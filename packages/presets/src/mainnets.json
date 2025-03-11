@@ -3599,15 +3599,37 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://7e57304f.rpc.hemi.network/rpc",
-    "explorer": "https://explorer-b81c3bd8.hemi.xyz",
+    "url": "https://rpc.hemi.network/rpc",
+    "explorer": "https://explorer.hemi.xyz",
     "nativeCurrency": {
       "name": "ETH",
       "symbol": "ETH",
       "decimals": 18
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
-    "tokens": []
+    "tokens": [
+      {
+        "name": "Bridged USDC (Stargate)",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0xad11a8BEb98bbf61dbb1aa0F6d6F2ECD87b35afA",
+        "tokenIndex": 1
+      },
+      {
+        "name": "USDT",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xbB0D083fb1be0A9f6157ec484b6C79E0A4e31C2e",
+        "tokenIndex": 2
+      },
+      {
+        "name": "ETH",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 255
+      }
+    ]
   },
   {
     "id": "morph",
@@ -3790,7 +3812,8 @@
         "symbol": "ETH",
         "decimals": 18,
         "addr": "0xe77525b7d47b67a51c9119d68e990d84b1b4eba9",
-        "tokenIndex": 254
+        "tokenIndex": 254,
+        "disabled": true
       },
       {
         "name": "Taker pegged BTCB",
