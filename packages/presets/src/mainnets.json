@@ -3958,5 +3958,42 @@
         "tokenIndex": 2
       }
     ]
+  },
+  {
+    "id": "soneium",
+    "name": "Soneium",
+    "alias": "SONEIUM",
+    "chainId": "0x74c",
+    "slip44": "0x8000074c",
+    "shortSlip44": "0x074c",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.soneium.org",
+    "explorer": "https://www.okx.com/web3/explorer/soneium",
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Bridged USDC (Soneium)",
+        "symbol": "USDC.e",
+        "decimals": 6,
+        "addr": "0xbA9986D2381edf1DA03B0B9c1f8b00dc4AacC369",
+        "tokenIndex": 1
+      },
+      {
+        "name": "ETH",
+        "symbol": "ETH",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 255
+      }
+    ]
   }
 ]
