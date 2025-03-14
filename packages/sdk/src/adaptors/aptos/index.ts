@@ -153,6 +153,9 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                   initiator = initiator.replace('0x14', '0x')
                 }
                 args.postingValue = BigNumber.from(utils.solidityPack(['address', 'uint40'], [initiator, poolIndex]))
+                if (payload.contractAddress) {
+                  args.contractAddress = payload.contractAddress
+                }
                 break
               }
               case 'bondSwap':
