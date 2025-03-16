@@ -3628,6 +3628,30 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "Merlin BTC",
+        "symbol": "M-BTC",
+        "decimals": 18,
+        "addr": "0x9BFA177621119e64CecbEabE184ab9993E2ef727",
+        "tokenIndex": 67,
+        "partner": "free"
+      },
+      {
+        "name": "pumpBTC",
+        "symbol": "pumpBTC",
+        "decimals": 8,
+        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
+        "tokenIndex": 113,
+        "partner": "free"
+      },
+      {
+        "name": "uniBTC",
+        "symbol": "uniBTC",
+        "decimals": 8,
+        "addr": "0xF9775085d726E782E83585033B58606f7731AB18",
+        "tokenIndex": 114,
+        "partner": "free"
       }
     ]
   },
