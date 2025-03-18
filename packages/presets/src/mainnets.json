@@ -242,6 +242,14 @@
         "addr": "0x2a3DC2D5daF9c8c46C954b8669F4643C6b1C081a",
         "tokenIndex": 79,
         "partner": "free"
+      },
+      {
+        "name": "MERL",
+        "symbol": "MERL",
+        "decimals": 18,
+        "addr": "0xa0c56a8c0692bD10B3fA8f8bA79Cf5332B7107F9",
+        "tokenIndex": 69,
+        "partner": "free"
       }
     ]
   },
