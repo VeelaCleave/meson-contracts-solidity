@@ -40,7 +40,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://rpc.ankr.com/eth",
+    "url": "https://eth-mainnet.public.blastapi.io",
     "explorer": "https://etherscan.io",
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
@@ -113,6 +113,14 @@
         "partner": "free"
       },
       {
+        "name": "PUMP",
+        "symbol": "PUMP",
+        "decimals": 18,
+        "addr": "0xB7C0003eF41d33289BA38A6Cf440518194D32B1f",
+        "tokenIndex": 87,
+        "partner": "free"
+      },
+      {
         "name": "Merlin BTC",
         "symbol": "M-BTC",
         "decimals": 18,
@@ -150,7 +158,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://bsc-dataseed1.bnbchain.org",
+    "url": "https://bsc-mainnet.public.blastapi.io",
     "explorer": "https://bscscan.com",
     "nativeCurrency": {
       "name": "Binance Chain Native Token",
@@ -236,11 +244,27 @@
         "partner": "free"
       },
       {
+        "name": "PUMP",
+        "symbol": "PUMP",
+        "decimals": 18,
+        "addr": "0xB7C0003eF41d33289BA38A6Cf440518194D32B1f",
+        "tokenIndex": 87,
+        "partner": "free"
+      },
+      {
         "name": "uBTC",
         "symbol": "uBTC",
         "decimals": 18,
         "addr": "0x2a3DC2D5daF9c8c46C954b8669F4643C6b1C081a",
         "tokenIndex": 79,
+        "partner": "free"
+      },
+      {
+        "name": "Merlin BTC",
+        "symbol": "M-BTC",
+        "decimals": 18,
+        "addr": "0x33F2EfCcaaFAb04561F815B0059b0B1E9F7DB211",
+        "tokenIndex": 67,
         "partner": "free"
       },
       {
@@ -854,14 +878,6 @@
         "decimals": 18,
         "addr": "0xE757355edba7ced7B8c0271BBA4eFDa184aD75Ab",
         "tokenIndex": 67,
-        "partner": "free"
-      },
-      {
-        "name": "MERL",
-        "symbol": "MERL",
-        "decimals": 18,
-        "addr": "0x074be38e474F17ABC9B66D781CC2249C90F9bF63",
-        "tokenIndex": 69,
         "partner": "free"
       }
     ]
@@ -3494,6 +3510,14 @@
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
+        "partner": "free"
+      },
+      {
+        "name": "uBTC",
+        "symbol": "uBTC",
+        "decimals": 18,
+        "addr": "0x02F89d803D042De33C504B3919069C13531Ae904",
+        "tokenIndex": 79,
         "partner": "free"
       }
     ]
