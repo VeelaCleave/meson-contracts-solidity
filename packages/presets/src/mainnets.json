@@ -274,6 +274,14 @@
         "addr": "0xa0c56a8c0692bD10B3fA8f8bA79Cf5332B7107F9",
         "tokenIndex": 69,
         "partner": "free"
+      },
+      {
+        "name": "DUCK",
+        "symbol": "DUCK",
+        "decimals": 9,
+        "addr": "0xBC855f68bCe67CDC9EeA416211Dc7Edf05a72a57",
+        "tokenIndex": 124,
+        "partner": "free"
       }
     ]
   },
@@ -1745,6 +1753,14 @@
         "decimals": 6,
         "addr": "0x29219dd400f2Bf60E5a23d13Be72B486D4038894",
         "tokenIndex": 9
+      },
+      {
+        "name": "S",
+        "symbol": "S",
+        "icon": "s",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 191
       }
     ]
   },
