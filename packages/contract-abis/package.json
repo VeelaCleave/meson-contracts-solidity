@@ -1,10 +1,29 @@
 {
   "name": "@mesonfi/contract-abis",
-  "version": "1.16.0",
+  "version": "1.24.0",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
   "main": "abis/index.js",
+  "module": "abis/index.mjs",
+  "typings": "abis/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./abis/index.mjs",
+      "require": "./abis/index.js",
+      "types": "./abis/index.d.ts"
+    },
+    "./Meson": {
+      "import": "./abis/Meson.json",
+      "require": "./abis/Meson.json",
+      "types": "./abis/Meson.d.ts"
+    },
+    "./ERC20": {
+      "import": "./abis/ERC20.json",
+      "require": "./abis/ERC20.json",
+      "types": "./abis/ERC20.d.ts"
+    }
+  },
   "files": [
     "abis"
   ],

@@ -9,7 +9,7 @@
   "scripts": {
     "compile": "hardhat compile --config hardhat.config.ts",
     "build": "hardhat chain --testnet sepolia && hardhat clean && yarn compile",
-    "postbuild": "cp artifacts/contracts/Meson.sol/Meson.json packages/contract-abis/abis/Meson.json && cp artifacts/contracts/test/MockToken.sol/MockToken.json packages/contract-abis/abis/ERC20.json",
+    "postbuild": "node scripts/copy-abis.js",
     "test": "hardhat test",
     "build:packages": "yarn workspace @mesonfi/sdk build && yarn workspace @mesonfi/presets build",
     "estimate": "hardhat estimate --upgradable true",
@@ -126,6 +126,7 @@
     "@typechain/hardhat": "^6.1.2",
     "@types/chai": "^4.3.3",
     "@types/mocha": "^9.1.1",
+    "@types/node": "^22.13.11",
     "chai": "^4.3.6",
     "dotenv": "^16.0.1",
     "ethereum-waffle": "^4.0.4",
@@ -143,7 +144,8 @@
     "typescript": "^5.4.5"
   },
   "resolutions": {
-    "ethers": "5.7.2"
+    "ethers": "5.7.2",
+    "@types/node": "22.13.11"
   },
   "workspaces": [
     "packages/*"

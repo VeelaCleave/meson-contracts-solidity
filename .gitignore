@@ -15,3 +15,5 @@ node_modules
 
 /contracts/utils/MesonConfig.sol
 .npmrc
+.idea
+tsconfig.tsbuildinfo
