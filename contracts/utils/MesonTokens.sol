@@ -41,6 +41,7 @@ contract MesonTokens {
   ///       79:      uBTC
   ///       81:      SolvBTC.BBN
   ///       83:      SolvBTC.ENA
+  ///       85:      SolvBTC.JUP
   ///       87:      PUMP
   ///     113-123:  3rd party tokens (decimals 8)
   ///       113:     pumpBTC
