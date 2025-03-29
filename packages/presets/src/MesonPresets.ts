@@ -26,15 +26,9 @@ import SuiAdaptor from '@mesonfi/sdk/lib/adaptors/sui/SuiAdaptor'
 import TonAdaptor from '@mesonfi/sdk/lib/adaptors/ton/TonAdaptor'
 import TronAdaptor from '@mesonfi/sdk/lib/adaptors/tron/TronAdaptor'
 
-import { Meson } from '@mesonfi/contract-abis'
-
 import { ExtendedAptosClient, ExtendedCkbClient, ExtendedTonClient } from './providers'
 
-import testnets from './testnets.json'
-import mainnets from './mainnets.json'
-
-import v0_testnets from './v0/testnets.json'
-import v0_mainnets from './v0/mainnets.json'
+import { MesonAbi, testnets, mainnets, v0_testnets, v0_mainnets } from '@mesonfi/config'
 
 const v0_networks = [...v0_mainnets, ...v0_testnets] as PresetNetwork[]
 
@@ -195,7 +189,7 @@ export class MesonPresets {
       throw new Error(`Unsupported network: ${id}`)
     }
     this.disposeMesonClient(id)
-    const instance = adaptors.getContract(network.mesonAddress, Meson.abi, adaptor)
+    const instance = adaptors.getContract(network.mesonAddress, MesonAbi.abi, adaptor)
     const mesonClient = new MesonClient(instance, network.shortSlip44)
     this._cache.set(id, mesonClient)
     return mesonClient

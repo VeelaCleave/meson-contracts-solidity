@@ -1,7 +1,7 @@
 const { ethers } = require('hardhat')
 const TronWeb = require('tronweb')
 const { adaptors } = require('@mesonfi/sdk')
-const { Meson } = require('@mesonfi/contract-abis')
+const { MesonAbi } = require('@mesonfi/config')
 
 const { getAdaptor } = require('./lib/getAdaptor')
 const { deployContract } = require('./lib/deploy')
@@ -70,7 +70,7 @@ async function addUCT(network) {
   const wallet = adaptors.getWallet(PRIVATE_KEY, adaptor)
 
   console.log('ADD UCT to Meson...')
-  const meson = adaptors.getContract(network.mesonAddress, Meson.abi, wallet)
+  const meson = adaptors.getContract(network.mesonAddress, MesonAbi.abi, wallet)
   await meson.addSupportToken(network.uctAddress, 255)
 }
 

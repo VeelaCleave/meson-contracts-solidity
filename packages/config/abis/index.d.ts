@@ -29,6 +29,6 @@ export type ContractData = {
     abi: ContractInterface;
 }
 
-export declare const Meson: ContractData;
+export declare const MesonAbi: ContractData;
 
-export declare const ERC20: ContractData;
+export declare const ERC20Abi: ContractData;

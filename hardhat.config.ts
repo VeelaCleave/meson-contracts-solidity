@@ -9,9 +9,10 @@ import dotenv from 'dotenv'
 import { HardhatPluginError } from 'hardhat/plugins'
 
 import { task } from 'hardhat/config'
-import mainnets from '@mesonfi/presets/src/mainnets.json'
-import testnets from '@mesonfi/presets/src/testnets.json'
 import config from './config.json'
+
+import mainnets from './packages/config/networks/mainnets.json';
+import testnets from './packages/config/networks/testnets.json';
 
 dotenv.config()
 
@@ -154,6 +155,6 @@ export default {
     ...testnetConnections,
   },
   typechain: {
-    outDir: 'packages/contract-types/types',
+    outDir: 'packages/config/types',
   }
 }

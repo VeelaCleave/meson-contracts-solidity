@@ -1,5 +1,5 @@
 import { ethers } from 'hardhat'
-import { MockToken, MesonPoolsTest, MesonSwapTest } from '@mesonfi/contract-types'
+import { MockToken, MesonPoolsTest, MesonSwapTest } from '@mesonfi/config'
 
 export const TOKEN_BALANCE = ethers.utils.parseUnits('3000', 6)
 export const TOKEN_TOTAL_SUPPLY = ethers.utils.parseUnits('10000', 6)

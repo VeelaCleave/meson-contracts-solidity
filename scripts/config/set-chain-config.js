@@ -1,7 +1,11 @@
 const path = require('path')
 const fs = require('fs')
-const testnets = require('@mesonfi/presets/src/testnets.json')
-const presets = require('@mesonfi/presets/src/mainnets.json')
+
+const mainnetsPath = path.join(__dirname, '../../packages/config/networks/mainnets.json')
+const testnetsPath = path.join(__dirname, '../../packages/config/networks/testnets.json')
+
+const testnets = require(testnetsPath);
+const presets = require(mainnetsPath);
 
 module.exports = async function setChainConfig(networkId, testnetMode) {
   if (!networkId) {
@@ -37,7 +41,7 @@ module.exports = async function setChainConfig(networkId, testnetMode) {
   } else {
     config = config.replace('CONFIG_LOCK_TIME', '20 minutes')
   }
-  
+
   config = config.replace(/CONFIG_TESTNET_MODE/g, testnetMode ? ' (Testnet)' : '')
 
   await fs.promises.writeFile(

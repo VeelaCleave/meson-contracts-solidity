@@ -7,7 +7,6 @@
     "outDir": "dist",
     "resolveJsonModule": true,
     "typeRoots": ["./typechain", "./node_modules/@types"],
-    "types": ["@nomiclabs/hardhat-ethers", "@nomiclabs/hardhat-waffle"]
   },
   "include": ["./scripts", "./test", "./typechain"],
   "files": ["./hardhat.config.ts"],

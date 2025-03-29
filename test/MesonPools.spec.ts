@@ -7,7 +7,7 @@ import {
   SignedSwapRequest,
   SignedSwapRelease,
 } from '@mesonfi/sdk/src'
-import { MockToken, MesonPoolsTest } from '@mesonfi/contract-types'
+import { MockToken, MesonPoolsTest } from '@mesonfi/config'
 
 import { expect } from './shared/expect'
 import { initiator, poolOwner } from './shared/wallet'
@@ -253,7 +253,7 @@ describe('MesonPools', () => {
       await mesonClientForPoolOwner.depositAndRegister(tokenIndex, amount, '1')
 
       await mesonClientForPoolOwner.lockSwap(swap.encoded, initiator.address)
-      
+
       const poolBalance = amount.sub(swap.amount.sub(swap.fee))
       expect(await mesonInstance.poolTokenBalance(mesonClientForPoolOwner.tokenAddr(1), poolOwner.address)).to.equal(poolBalance)
       const locked = await mesonClientForInitiator.getLockedSwap(swap.encoded, initiator.address)

@@ -1,6 +1,6 @@
 import { ethers, waffle } from 'hardhat'
 import { EthersWalletSwapSigner, SwapWithSigner } from '@mesonfi/sdk'
-import { MesonStatesTest } from '@mesonfi/contract-types'
+import { MesonStatesTest } from '@mesonfi/config'
 
 import { expect } from './shared/expect'
 import { initiator } from './shared/wallet'
@@ -8,7 +8,7 @@ import { getSwap, TestAddress, TestAddress2, AddressOne } from './shared/meson'
 
 describe('MesonStates', () => {
   const testnetMode = true
-  
+
   let mesonInstance: MesonStatesTest
   let swap: SwapWithSigner
 

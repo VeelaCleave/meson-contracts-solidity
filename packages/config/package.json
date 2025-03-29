@@ -1,0 +1,66 @@
+{
+  "name": "@mesonfi/config",
+  "version": "1.25.1",
+  "description": "",
+  "license": "MIT",
+  "repository": "https://github.com/MesonFi/meson-contracts-solidity",
+  "main": "config/index.js",
+  "module": "config/index.mjs",
+  "typings": "config/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./config/index.mjs",
+      "require": "./config/index.js",
+      "types": "./config/index.d.ts"
+    },
+    "./abis": {
+      "import": "./abis/index.mjs",
+      "require": "./abis/index.js",
+      "types": "./abis/index.d.ts"
+    },
+    "./MesonAbi": {
+      "import": "./abis/MesonAbi.json",
+      "require": "./abis/MesonAbi.json",
+      "types": "./abis/MesonAbi.d.ts"
+    },
+    "./ERC20Abi": {
+      "import": "./abis/ERC20Abi.json",
+      "require": "./abis/ERC20Abi.json",
+      "types": "./abis/ERC20Abi.d.ts"
+    },
+    "./networks": {
+      "import": "./networks/index.mjs",
+      "require": "./networks/index.js",
+      "types": "./networks/index.d.ts"
+    },
+    "./mainnets": {
+      "import": "./networks/mainnets.json",
+      "require": "./networks/mainnets.json",
+      "types": "./networks/config.d.ts"
+    },
+    "./testnets": {
+      "import": "./networks/testnets.json",
+      "require": "./networks/testnets.json",
+      "types": "./networks/config.d.ts"
+    },
+    "./v0/mainnets": {
+      "import": "./networks/v0/mainnets.json",
+      "require": "./networks/v0/mainnets.json",
+      "types": "./networks/config.d.ts"
+    },
+    "./v0/testnets": {
+      "import": "./networks/v0/testnets.json",
+      "require": "./networks/v0/testnets.json",
+      "types": "./networks/config.d.ts"
+    }
+  },
+  "files": [
+    "config",
+    "networks",
+    "types",
+    "abis"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  }
+}

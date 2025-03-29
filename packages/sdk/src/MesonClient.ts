@@ -10,8 +10,7 @@ import {
 } from 'ethers'
 import TronWeb from 'tronweb'
 
-import type { Meson, ERC20 as ERC20Contract } from '@mesonfi/contract-types'
-import { ERC20 } from '@mesonfi/contract-abis'
+import { MesonContract, ERC20Contract, ERC20Abi} from '@mesonfi/config'
 
 import { Rpc } from './Rpc'
 import { Swap } from './Swap'
@@ -64,7 +63,7 @@ export interface PartialSwapData {
 }
 
 export class MesonClient {
-  #mesonInstance: Meson
+  #mesonInstance: MesonContract
 
   readonly shortCoinType: string
   readonly addressFormat: adaptors.AddressFormat
@@ -73,7 +72,7 @@ export class MesonClient {
   protected _signer: SwapSigner | null = null
   protected _tokens = []
 
-  static async Create(mesonInstance: Meson, swapSigner?: SwapSigner) {
+  static async Create(mesonInstance: MesonContract, swapSigner?: SwapSigner) {
     const shortCoinType = await mesonInstance.getShortCoinType()
     const mesonClient = new MesonClient(mesonInstance, shortCoinType)
     if (swapSigner) {
@@ -116,7 +115,7 @@ export class MesonClient {
       this.addressFormat = 'tron'
     }
 
-    this.#mesonInstance = mesonInstance as Meson
+    this.#mesonInstance = mesonInstance as MesonContract
     this.shortCoinType = shortCoinType
     this.rpc = new Rpc(this.provider)
   }
@@ -223,7 +222,7 @@ export class MesonClient {
   }
 
   getTokenContract(tokenAddr: string, provider = this.provider) {
-    return this.getContractInstance(tokenAddr, ERC20.abi, provider) as ERC20Contract
+    return this.getContractInstance(tokenAddr, ERC20Abi.abi, provider) as ERC20Contract
   }
 
   /// Other utils

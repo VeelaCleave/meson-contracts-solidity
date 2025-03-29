@@ -6,7 +6,7 @@ import {
   SignedSwapRequest,
   SignedSwapRelease,
 } from '@mesonfi/sdk'
-import { MockToken, MesonSwapTest } from '@mesonfi/contract-types'
+import { MockToken, MesonSwapTest } from '@mesonfi/config'
 
 import { expect } from './shared/expect'
 import { initiator, poolOwner } from './shared/wallet'
@@ -15,7 +15,7 @@ import { getPartialSwap, TestAddress } from './shared/meson'
 
 describe('MesonSwap', () => {
   const outChain = '0x1234'
-  
+
   let token: MockToken
   let unsupportedToken: MockToken
 
@@ -38,7 +38,7 @@ describe('MesonSwap', () => {
     const swapSigner = new EthersWalletSwapSigner(initiator)
     mesonClientForInitiator = await MesonClient.Create((mesonInstance as any).connect(initiator), swapSigner) // user is default account
     mesonClientForPoolOwner = await MesonClient.Create((mesonInstance as any).connect(poolOwner))
-    
+
     await mesonInstance.connect(poolOwner).register(1)
 
     swap = mesonClientForInitiator.requestSwap(getPartialSwap(), outChain)
@@ -107,7 +107,7 @@ describe('MesonSwap', () => {
       expect(posted.initiator).to.equal(initiator.address)
       expect(posted.poolOwner).to.equal(poolOwner.address)
       expect(posted.exist).to.equal(true)
-      
+
       expect(await token.balanceOf(initiator.address)).to.equal(TOKEN_BALANCE.sub(amount))
       expect(await token.balanceOf(mesonInstance.address)).to.equal(amount)
     })
@@ -184,7 +184,7 @@ describe('MesonSwap', () => {
       expect(posted.initiator).to.equal(ethers.constants.AddressZero)
       expect(posted.poolOwner).to.equal(ethers.constants.AddressZero)
       expect(posted.exist).to.equal(false)
-      
+
       expect(await token.balanceOf(initiator.address)).to.equal(TOKEN_BALANCE)
       expect(await token.balanceOf(mesonInstance.address)).to.equal(0)
 
