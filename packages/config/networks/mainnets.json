@@ -42,6 +42,11 @@
     "addressFormat": "ethers",
     "url": "https://eth-mainnet.public.blastapi.io",
     "explorer": "https://etherscan.io",
+    "nativeCurrency": {
+      "name": "ETH",
+      "symbol": "ETH",
+      "decimals": 18
+    },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
       {
