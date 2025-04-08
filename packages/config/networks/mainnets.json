@@ -102,8 +102,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0xd9D920AA40f578ab794426F5C90F6C731D159DEf",
         "tokenIndex": 81,
@@ -233,8 +233,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0x1346b618dC92810EC74163e4c27004c921D446a5",
         "tokenIndex": 81,
@@ -425,8 +425,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0x346c574C56e1A4aAa8dc88Cda8F7EB12b39947aB",
         "tokenIndex": 81,
@@ -562,8 +562,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
         "tokenIndex": 81,
@@ -1472,8 +1472,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
         "tokenIndex": 81,
@@ -2818,8 +2818,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0x1760900aCA15B90Fa2ECa70CE4b4EC441c2CF6c5",
         "tokenIndex": 81,
@@ -3009,8 +3009,8 @@
         "partner": "free"
       },
       {
-        "name": "SolvBTC.BBN",
-        "symbol": "SolvBTC.BBN",
+        "name": "xSolvBTC",
+        "symbol": "xSolvBTC",
         "decimals": 18,
         "addr": "0xcc0966d8418d412c599a6421b760a847eb169a8c",
         "tokenIndex": 81,
