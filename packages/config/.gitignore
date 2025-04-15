@@ -1,2 +1,6 @@
 abis/*.json
 types
+config/
+abis/index.js
+config/index.js
+networks/index.js

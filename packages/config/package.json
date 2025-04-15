@@ -54,12 +54,25 @@
       "types": "./networks/config.d.ts"
     }
   },
+  "scripts": {
+    "build": "npm run build:abi && npm run build:config && npm run build:networks",
+    "build:abi": "babel abis/index.mjs  --out-file abis/index.js --extensions '.mjs,.json'",
+    "build:config": "babel config/index.mjs  --out-file config/index.js --extensions '.mjs,.json'",
+    "build:networks": "babel networks/index.mjs --out-file networks/index.js --extensions '.mjs,.json'"
+  },
   "files": [
     "config",
     "networks",
     "types",
     "abis"
   ],
+  "devDependencies": {
+    "@babel/cli": "^7.27.0",
+    "@babel/core": "^7.26.10",
+    "@babel/plugin-transform-modules-commonjs": "^7.26.3",
+    "@babel/plugin-syntax-import-attributes": "^7.26.0",
+    "@babel/plugin-syntax-import-assertions": "^7.26.0"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
   }

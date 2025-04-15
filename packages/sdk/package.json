@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/sdk",
-  "version": "1.25.0-alpha.1",
+  "version": "1.25.0-alpha.2",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -18,11 +18,13 @@
     "build": "tsc",
     "prepare": "yarn build"
   },
+  "peerDependencies": {
+    "@mesonfi/config": "^1.25.7"
+  },
   "dependencies": {
     "@aptos-labs/ts-sdk": "1.35.0",
     "@bitcoinerlab/secp256k1": "^1.1.1",
     "@ckb-lumos/lumos": "^0.22.2",
-    "@mesonfi/config": "^1.25.0",
     "@mysten/sui": "1.21.0",
     "@solana/spl-token": "0.3.8",
     "@solana/web3.js": "1.87.5",

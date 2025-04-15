@@ -1640,6 +1640,7 @@
       {
         "name": "CFX",
         "symbol": "CFX",
+        "icon": "cfx",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -1685,6 +1686,7 @@
       {
         "name": "EOS",
         "symbol": "EOS",
+        "icon": "eos",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -2744,6 +2746,7 @@
       {
         "name": "INJ",
         "symbol": "INJ",
+        "icon": "inj",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
@@ -3067,6 +3070,7 @@
       {
         "name": "BB",
         "symbol": "BB",
+        "icon": "bb",
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 191
