@@ -56,9 +56,10 @@
   },
   "scripts": {
     "build": "npm run build:abi && npm run build:config && npm run build:networks",
-    "build:abi": "babel abis/index.mjs  --out-file abis/index.js --extensions '.mjs,.json'",
-    "build:config": "babel config/index.mjs  --out-file config/index.js --extensions '.mjs,.json'",
-    "build:networks": "babel networks/index.mjs --out-file networks/index.js --extensions '.mjs,.json'"
+    "build:abi": "babel abis/index.mjs --out-file abis/index.js --extensions '.mjs,.json'",
+    "build:config": "babel config/index.mjs --out-file config/index.js --extensions '.mjs,.json'",
+    "build:networks": "babel networks/index.mjs --out-file networks/index.js --extensions '.mjs,.json'",
+    "prepare": "npm run build"
   },
   "files": [
     "config",
