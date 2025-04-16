@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/config",
-  "version": "1.25.9",
+  "version": "1.25.10",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -56,9 +56,7 @@
     }
   },
   "scripts": {
-    "build": "npm run build:abi && npm run build:config && npm run build:networks",
-    "build:abi": "babel abis/index.mjs --out-file abis/index.js --extensions '.mjs,.json'",
-    "build:config": "babel config/index.mjs --out-file config/index.js --extensions '.mjs,.json'",
+    "build": "npm run build:networks",
     "build:networks": "babel networks/index.mjs --out-file networks/index.js --extensions '.mjs,.json'",
     "prepare": "npm run build"
   },
