@@ -808,7 +808,8 @@
         "decimals": 18,
         "addr": "0x93C12084dCFC08c759ad96B94234D9C39705689f",
         "tokenIndex": 241,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "BBUSD",
@@ -816,15 +817,8 @@
         "decimals": 18,
         "addr": "0x17E7332300F6a1B3b14eDce9Ef9Bf582E32a00f4",
         "tokenIndex": 41,
-        "partner": "free"
-      },
-      {
-        "name": "pumpBTC",
-        "symbol": "pumpBTC",
-        "decimals": 8,
-        "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
-        "tokenIndex": 113,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -1096,7 +1090,8 @@
         "decimals": 18,
         "addr": "0xeAa2b5F25a6DD61149B4bF37311209788394f9c4",
         "tokenIndex": 41,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -1201,7 +1196,8 @@
         "addr": "0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
         "link": "address/0x586E593Ffa60c15Ed722342f3C08cc90410e4fEA",
         "tokenIndex": 75,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "BBTC",
@@ -1211,7 +1207,8 @@
         "addr": "0x7118D8700B1b635CA37992294349Dc616fDC94Fe",
         "link": "address/0x7118D8700B1b635CA37992294349Dc616fDC94Fe",
         "tokenIndex": 241,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "BBUSD",
@@ -1220,7 +1217,8 @@
         "addr": "0x7F934E97101e2239b9cB438A4B07d9474AD51406",
         "link": "address/0x7F934E97101e2239b9cB438A4B07d9474AD51406",
         "tokenIndex": 41,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "pumpBTC",
@@ -1228,7 +1226,8 @@
         "decimals": 8,
         "addr": "0xDAB5cD46A968aDb6911613896fC61b8B62Cf3B2C",
         "tokenIndex": 113,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -1481,7 +1480,8 @@
         "decimals": 18,
         "addr": "0xCC0966D8418d412c599A6421b760a847eB169A8c",
         "tokenIndex": 81,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "pumpBTC",
@@ -1489,7 +1489,8 @@
         "decimals": 8,
         "addr": "0xDBc80A09dE9b075f9380801De2030B3467e3B8FA",
         "tokenIndex": 113,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -3285,7 +3286,8 @@
         "decimals": 18,
         "addr": "0x44890e863427258048F9b3eC433F86aD2FfD1c28",
         "tokenIndex": 71,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -3421,14 +3423,6 @@
         "tokenIndex": 67,
         "partner": "free",
         "disabled": true
-      },
-      {
-        "name": "uniBTC",
-        "symbol": "uniBTC",
-        "decimals": 8,
-        "addr": "0x93919784C523f39CACaa98Ee0a9d96c3F32b593e",
-        "tokenIndex": 114,
-        "partner": "free"
       }
     ]
   },
@@ -3537,8 +3531,7 @@
         "decimals": 18,
         "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
         "tokenIndex": 67,
-        "partner": "free",
-        "disabled": true
+        "partner": "free"
       },
       {
         "name": "SolvBTC",
