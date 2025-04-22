@@ -1066,7 +1066,8 @@
         "decimals": 18,
         "addr": "0x541FD749419CA806a8bc7da8ac23D346f2dF8B77",
         "tokenIndex": 75,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "Merlin BTC",
@@ -1339,14 +1340,6 @@
         "disabled": true
       },
       {
-        "name": "SolvBTC.m",
-        "symbol": "SolvBTC.m",
-        "decimals": 18,
-        "addr": "0x2365649F604377bA6472579e8c19fACFED13C9DC",
-        "tokenIndex": 73,
-        "partner": "free"
-      },
-      {
         "name": "SolvBTC.b",
         "symbol": "SolvBTC.b",
         "icon": "solvbtc-b",
@@ -1354,6 +1347,15 @@
         "addr": "0x3Ba89d490AB1C0c9CC2313385b30710e838370a4",
         "tokenIndex": 75,
         "partner": "free"
+      },
+      {
+        "name": "SolvBTC.m",
+        "symbol": "SolvBTC.m",
+        "decimals": 18,
+        "addr": "0x2365649F604377bA6472579e8c19fACFED13C9DC",
+        "tokenIndex": 73,
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
@@ -1588,14 +1590,6 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 251
-      },
-      {
-        "name": "uBTC",
-        "symbol": "uBTC",
-        "decimals": 18,
-        "addr": "0xf7fB2DF9280eB0a76427Dc3b34761DB8b1441a49",
-        "tokenIndex": 79,
-        "partner": "free"
       }
     ]
   },
@@ -3832,7 +3826,8 @@
         "decimals": 8,
         "addr": "0xF469fBD2abcd6B9de8E169d128226C0Fc90a012e",
         "tokenIndex": 113,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       }
     ]
   },
