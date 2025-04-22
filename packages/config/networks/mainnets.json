@@ -241,6 +241,14 @@
         "partner": "free"
       },
       {
+        "name": "SolvBTC.JUP",
+        "symbol": "SolvBTC.JUP",
+        "decimals": 18,
+        "addr": "0x38a001e57430f781404ffF7a81DE4Bd67d1f6117",
+        "tokenIndex": 85,
+        "partner": "free"
+      },
+      {
         "name": "pumpBTC",
         "symbol": "pumpBTC",
         "decimals": 8,
@@ -2945,7 +2953,8 @@
         "decimals": 18,
         "addr": "0x2931a7dAb3dF4135823Ca9f36680fbbC741a2b3B",
         "tokenIndex": 73,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "uBTC",
@@ -4082,6 +4091,14 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      },
+      {
+        "name": "SolvBTC.JUP",
+        "symbol": "SolvBTC.JUP",
+        "decimals": 18,
+        "addr": "0xAffEb8576b927050f5a3B6fbA43F360D2883A118",
+        "tokenIndex": 85,
+        "partner": "free"
       }
     ]
   }
