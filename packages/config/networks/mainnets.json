@@ -2775,7 +2775,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://rpc.merlinchain.io",
+    "url": "https://merlin.blockpi.network/v1/rpc/public",
     "explorer": "https://scan.merlinchain.io",
     "nativeCurrency": {
       "name": "BTC",
@@ -3785,6 +3785,20 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0x893AfC357b656EdD4F0c028670516F846FE89CFb",
+        "tokenIndex": 1
+      },
+      {
+        "name": "Tether USD",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0xA7366BE06B2867a207c0C4F37481fF7B0cE62D87",
+        "tokenIndex": 2
+      },
       {
         "name": "BTC",
         "symbol": "BTC",
