@@ -70,7 +70,7 @@ export class MesonClient {
   readonly rpc: Rpc
 
   protected _signer: SwapSigner | null = null
-  protected _tokens = []
+  protected _tokens: { tokenIndex: number, addr: string }[] = []
 
   static async Create(mesonInstance: MesonContract, swapSigner?: SwapSigner) {
     const shortCoinType = await mesonInstance.getShortCoinType()
@@ -125,6 +125,7 @@ export class MesonClient {
       const { tokens, indexes } = await this.#mesonInstance.getSupportedTokens(...overrides)
       this._tokens = tokens.map((addr, i) => ({ tokenIndex: indexes[i], addr: this.formatAddress(addr) }))
     }
+    return this._tokens
   }
 
   dispose() {

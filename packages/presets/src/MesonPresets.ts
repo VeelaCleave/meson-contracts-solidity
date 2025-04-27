@@ -38,6 +38,7 @@ export interface PresetToken {
   addr: string
   name?: string
   symbol: string
+  icon?: string
   decimals: number
   tokenIndex: number
   disabled?: boolean
@@ -120,6 +121,7 @@ export class MesonPresets {
         addr: network.uctAddress,
         name: 'USD Coupon Token',
         symbol: 'UCT',
+        icon: 'uct',
         decimals: 4,
         tokenIndex: 255,
       }
@@ -136,6 +138,7 @@ export class MesonPresets {
         addr: network.uctAddress,
         name: 'USD Coupon Token',
         symbol: 'UCT',
+        icon: 'uct',
         decimals: 4,
         tokenIndex: 255,
       }
