@@ -265,6 +265,14 @@
         "partner": "free"
       },
       {
+        "name": "B2",
+        "symbol": "B2",
+        "decimals": 18,
+        "addr": "0x783c3f003f172c6Ac5AC700218a357d2D66Ee2a2",
+        "tokenIndex": 89,
+        "partner": "free"
+      },
+      {
         "name": "uBTC",
         "symbol": "uBTC",
         "decimals": 18,
@@ -470,7 +478,7 @@
       "walletconnect"
     ],
     "addressFormat": "ethers",
-    "url": "https://optimism.llamarpc.com",
+    "url": "https://optimism-mainnet.public.blastapi.io",
     "explorer": "https://optimistic.etherscan.io",
     "nativeCurrency": {
       "name": "ETH",
@@ -2955,6 +2963,14 @@
         "tokenIndex": 73,
         "partner": "free",
         "disabled": true
+      },
+      {
+        "name": "B2",
+        "symbol": "B2",
+        "decimals": 18,
+        "addr": "0x783c3f003f172c6Ac5AC700218a357d2D66Ee2a2",
+        "tokenIndex": 89,
+        "partner": "free"
       },
       {
         "name": "uBTC",
