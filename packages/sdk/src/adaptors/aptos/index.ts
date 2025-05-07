@@ -159,6 +159,7 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 break
               }
               case 'bondSwap':
+              case 'simpleExecuteSwap':
               case 'cancelSwap':
                 break
               case 'lockSwap':
@@ -367,6 +368,8 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                   _vectorize(recipient.substring(0, 42)),
                   depositToPool
                 ]
+              } else if (prop === 'simpleExecuteSwap') {
+                payload.arguments = [_vectorize(swap.encoded)]
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
                 payload.arguments = [
@@ -423,7 +426,13 @@ function _findMesonMethodModule(method) {
       'release',
       'directRelease',
     ],
-    MesonSwap: ['postSwapFromInitiator', 'bondSwap', 'cancelSwap', 'executeSwap'],
+    MesonSwap: [
+      'postSwapFromInitiator',
+      'bondSwap',
+      'cancelSwap',
+      'executeSwap',
+      'simpleExecuteSwap'
+    ],
   }
 
   for (const module of Object.keys(moduleMethods)) {
