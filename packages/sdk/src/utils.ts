@@ -41,4 +41,4 @@ export function initiatorFromAddress(address: string) {
     return `0x${TronWeb.address.toHex(address).substring(2)}`
 }
 
-export {tokenType, categoryFromSymbol} from '@mesonfi/config';
+export {tokenType, tokenCategory} from '@mesonfi/config';

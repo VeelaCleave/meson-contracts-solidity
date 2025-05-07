@@ -14,8 +14,4 @@ export declare function tokenType(tokenIndex: number, pod?: boolean): string;
 
 export declare function tokenCategory(tokenIndex: number): string;
 
-export declare function iconFromSymbol(symbol: string): string;
-
 export declare function iconFromToken(token: IMesonfiTokenData): string;
-
-export declare function categoryFromSymbol(symbol?: string): string;

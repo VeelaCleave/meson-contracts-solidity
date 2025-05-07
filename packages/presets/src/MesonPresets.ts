@@ -149,12 +149,11 @@ export class MesonPresets {
 
   getTokenByCategory (networkId: string, category = '') {
     const tokens = this.getTokensForNetwork(networkId)
-    return tokens?.find(t => MesonClient.categoryFromSymbol(t.symbol) === category.toLowerCase())
+    return tokens?.find(t => MesonClient.tokenCategory(t.tokenIndex) === category.toLowerCase())
   }
 
   getTokenCategory(networkId: string, tokenIndex: number) {
-    const token = this.getToken(networkId, tokenIndex)
-    return MesonClient.categoryFromSymbol(token?.symbol)
+    return MesonClient.tokenCategory(tokenIndex)
   }
 
   getCoreSymbol(networkId: string) {
