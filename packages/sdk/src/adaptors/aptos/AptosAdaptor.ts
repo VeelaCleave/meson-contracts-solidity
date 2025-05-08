@@ -63,6 +63,12 @@ export default class AptosAdaptor implements IAdaptor {
   }
 
   async getLogs(filter) {
+    const list = await this.client.getAccountEventsByEventType({
+      accountAddress: '0x0',
+      eventType: `${filter.address}::MesonSwap::SwapExecuted`,
+      options: { limit: 20, orderBy: [{ creation_number: 'desc' }] }
+    })
+    return list.map(raw => _wrapAptosEvent(raw, filter.address)).reverse()
   }
 
   on () {}
@@ -108,6 +114,15 @@ export default class AptosAdaptor implements IAdaptor {
       }
     })
     return _wrapAptosTx(result)
+  }
+}
+
+function _wrapAptosEvent(raw, address) {
+  const { transaction_block_height, transaction_version } = raw
+  return {
+    blockNumber: transaction_block_height,
+    address,
+    transactionHash: transaction_version.toString(),
   }
 }
 

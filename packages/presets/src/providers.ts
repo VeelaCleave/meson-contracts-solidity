@@ -1,10 +1,10 @@
 import { RPC as CkbRPC } from '@ckb-lumos/lumos'
 import { TonClient, type TonClientParameters } from '@ton/ton'
-import { Aptos as AptosClient, AptosConfig } from '@aptos-labs/ts-sdk'
+import { Aptos as AptosClient, Network, AptosConfig } from '@aptos-labs/ts-sdk'
 
 export class ExtendedAptosClient extends AptosClient {
   constructor(url: string) {
-    super(new AptosConfig({ fullnode: url }))
+    super(new AptosConfig({ fullnode: url, indexer: `${url}/graphql`, network: Network.CUSTOM }))
   }
 }
 
