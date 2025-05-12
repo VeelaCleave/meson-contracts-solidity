@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/sdk",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -19,7 +19,7 @@
     "prepare": "yarn build"
   },
   "peerDependencies": {
-    "@mesonfi/config": "^1.25.8"
+    "@mesonfi/config": "^1.26.0"
   },
   "dependencies": {
     "@aptos-labs/ts-sdk": "1.35.0",
