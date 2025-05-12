@@ -26,7 +26,7 @@ import SolanaAdaptor from './adaptors/solana/SolanaAdaptor'
 import StarkAdaptor from './adaptors/starknet/StarkAdaptor'
 import SuiAdaptor from './adaptors/sui/SuiAdaptor'
 import TonAdaptor from './adaptors/ton/TonAdaptor'
-import {categoryFromSymbol, fromSwapValue, initiatorFromAddress, subValue, toSwapValue, tokenType} from './utils';
+import {tokenCategory, fromSwapValue, initiatorFromAddress, subValue, toSwapValue, tokenType} from './utils';
 
 const Zero = constants.AddressZero.substring(2)
 const AddressOne = '0x0000000000000000000000000000000000000001'
@@ -92,7 +92,7 @@ export class MesonClient {
 
   static tokenType = tokenType;
 
-  static categoryFromSymbol = categoryFromSymbol;
+  static tokenCategory = tokenCategory;
 
   constructor(mesonInstance: any, shortCoinType: string) {
     if (mesonInstance instanceof Contract) {

@@ -7,8 +7,6 @@ const {
     tokenCategory,
     tokenType,
     iconFromToken,
-    iconFromSymbol,
-    categoryFromSymbol
 } = require('../networks');
 
 module.exports = {
@@ -21,6 +19,4 @@ module.exports = {
     tokenCategory,
     tokenType,
     iconFromToken,
-    iconFromSymbol,
-    categoryFromSymbol
 };
