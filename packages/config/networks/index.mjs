@@ -68,7 +68,7 @@ function iconFromToken(token) {
 }
 
 const TOKEN_CATEGORY_TYPE_MAP = Object.entries(category).reduce((acc, [key, value]) => {
-    acc[value] = acc[value] == null ? tokenType(+key) : acc[value];
+    acc[value] = acc[value] || tokenType(+key);
     return acc;
 }, []);
 
