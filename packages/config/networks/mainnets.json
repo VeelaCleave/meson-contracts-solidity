@@ -72,6 +72,13 @@
         "disabled": true
       },
       {
+        "name": "World Liberty Financial USD",
+        "symbol": "USD1",
+        "decimals": 18,
+        "addr": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+        "tokenIndex": 48
+      },
+      {
         "name": "ETH",
         "symbol": "ETH",
         "decimals": 18,
@@ -200,6 +207,13 @@
         "decimals": 18,
         "addr": "0xc5f0f7b66764F6ec8C8Dff7BA683102295E16409",
         "tokenIndex": 40
+      },
+      {
+        "name": "World Liberty Financial USD",
+        "symbol": "USD1",
+        "decimals": 18,
+        "addr": "0x8d0D000Ee44948FC98c9B98A4FA4921476f08B0d",
+        "tokenIndex": 48
       },
       {
         "name": "iZUMi Bond USD",
@@ -3544,6 +3558,13 @@
     },
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
+      {
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0x3894085Ef7Ff0f0aeDf52E2A2704928d1Ec074F1",
+        "tokenIndex": 1
+      },
       {
         "name": "Merlin BTC",
         "symbol": "M-BTC",
