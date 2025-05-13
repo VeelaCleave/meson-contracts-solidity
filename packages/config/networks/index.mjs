@@ -67,6 +67,14 @@ function iconFromToken(token) {
     return tokenCategory(token.tokenIndex);
 }
 
+const TOKEN_CATEGORY_TYPE_MAP = Object.entries(category).reduce((acc, [key, value]) => {
+    acc[value] = acc[value] == null ? tokenType(+key) : acc[value];
+    return acc;
+}, []);
+
+function getTokenTypeFromCategory(tokenCategory) {
+    return TOKEN_CATEGORY_TYPE_MAP[tokenCategory] || 'unknown';
+}
 
 export {
     mainnets,
@@ -76,4 +84,5 @@ export {
     tokenCategory,
     tokenType,
     iconFromToken,
+    getTokenTypeFromCategory
 };
