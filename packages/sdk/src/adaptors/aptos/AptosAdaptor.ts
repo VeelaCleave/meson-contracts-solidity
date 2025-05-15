@@ -63,12 +63,19 @@ export default class AptosAdaptor implements IAdaptor {
   }
 
   async getLogs(filter) {
-    const list = await this.client.getAccountEventsByEventType({
+    const list1 = await this.client.getAccountEventsByEventType({
       accountAddress: '0x0',
       eventType: `${filter.address}::MesonSwap::SwapExecuted`,
-      options: { limit: 20, orderBy: [{ creation_number: 'desc' }] }
+      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] }
     })
-    return list.map(raw => _wrapAptosEvent(raw, filter.address)).reverse()
+    const list2 = await this.client.getAccountEventsByEventType({
+      accountAddress: '0x0',
+      eventType: `${filter.address}::MesonSwap::SwapPosted`,
+      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] }
+    })
+    return [...list1, ...list2]
+      .map(raw => _wrapAptosEvent(raw, filter.address))
+      .sort((e1, e2) => e2.blockNumber - e1.blockNumber)
   }
 
   on () {}
