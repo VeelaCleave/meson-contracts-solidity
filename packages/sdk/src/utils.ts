@@ -40,5 +40,3 @@ export function subValue(v1 = '0', v2 = '0') {
 export function initiatorFromAddress(address: string) {
     return `0x${TronWeb.address.toHex(address).substring(2)}`
 }
-
-export {tokenType, tokenCategory} from '@mesonfi/config';

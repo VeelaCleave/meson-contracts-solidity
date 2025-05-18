@@ -1,0 +1,95 @@
+/**
+ * @file MesonNetwork
+ */
+
+import {IMesonToken, IMesonTokenData, IMesonTokenDataWithPartner, MesonAddressFormat} from './MesonToken';
+
+export interface IMesonNetworkNativeCurrency {
+
+  symbol: string;
+
+  decimals: number;
+
+  name?: string;
+
+  icon?: string;
+}
+
+export interface IMesonNetworkMetadata {
+  tx_hash_siglock?: string;
+  tx_hash_refcell?: string;
+  tx_hash_joyid?: string;
+  tx_hash_xudt?: string;
+  code_hash_refcell?: string;
+  code_hash_xudt?: string;
+  pools?: Array<Array<number | string>>;
+}
+
+export interface IMesonNetworkData {
+
+  id: string;
+
+  name: string;
+
+  alias: string;
+
+  chainId: string;
+
+  explorer?: string;
+
+  slip44: string;
+
+  shortSlip44: string;
+
+  addressFormat: MesonAddressFormat;
+
+  url: string;
+
+  mesonAddress: string;
+
+  nativeCurrency?: IMesonNetworkNativeCurrency;
+
+  extensions: string[];
+
+  metadata?: IMesonNetworkMetadata;
+
+  tokens: IMesonTokenData[];
+}
+
+
+export interface IMesonNetwork extends Omit<IMesonNetworkData, 'tokens'> {
+
+  readonly networkId: string;
+  readonly tokens: IMesonToken[];
+
+  getData(): IMesonNetworkData;
+
+  supportExtension(extensionType: string): boolean;
+
+  getAddressLink(): string;
+
+  getTokens(): IMesonToken[];
+
+  hasToken(tokenIndex: number): boolean;
+
+  getTokenByTokenIndex(tokenIndex: number): IMesonToken;
+
+  getTokensByCategory(category: string): IMesonToken[];
+
+  getTokenByCategory(category: string): IMesonToken | undefined;
+
+  getCoreToken(): IMesonToken | undefined;
+
+  getCoreSymbol(): string | undefined;
+}
+
+export interface IMesonNetworkDataWithPartner extends Omit<IMesonNetworkData, 'tokens' | 'addressFormat'> {
+
+  disabled?: boolean;
+
+  addressFormat: string;
+
+  uctAddress?: string;
+
+  tokens: IMesonTokenDataWithPartner[];
+}

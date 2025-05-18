@@ -1,0 +1,136 @@
+/**
+ * @file MesonNetwork
+ * @author Zong Yu<liuxuanzy@vip.qq.com>
+ */
+
+import {
+  IMesonNetwork,
+  IMesonNetworkData,
+  IMesonNetworkNativeCurrency,
+  MesonAddressFormat
+} from '../types';
+
+import {MesonToken} from './MesonToken';
+
+export class MesonNetwork implements IMesonNetwork {
+
+  public static create(data: IMesonNetworkData): MesonNetwork {
+    return new MesonNetwork(data);
+  }
+
+  public readonly tokens: MesonToken[] = [];
+
+  private readonly data: IMesonNetworkData;
+
+  private readonly tokenMap: Record<string, MesonToken> = {};
+
+  private constructor(data: IMesonNetworkData) {
+    this.data = data;
+    this.initTokens();
+  }
+
+  public get id() {
+    return this.data.id;
+  }
+
+  public get networkId() {
+    return this.data.id;
+  }
+
+  public get name() {
+    return this.data.name;
+  }
+
+  public get alias() {
+    return this.data.alias;
+  }
+
+  public get chainId() {
+    return this.data.chainId;
+  }
+
+  public get slip44() {
+    return this.data.slip44;
+  }
+
+  public get shortSlip44() {
+    return this.data.shortSlip44;
+  }
+
+  public get addressFormat(): MesonAddressFormat {
+    return this.data.addressFormat;
+  }
+
+  public get url() {
+    return this.data.url;
+  }
+
+  public get mesonAddress() {
+    return this.data.mesonAddress;
+  }
+
+  public get explorer() {
+    return this.data.explorer;
+  }
+
+  public get nativeCurrency(): IMesonNetworkNativeCurrency | undefined {
+    return this.data.nativeCurrency;
+  }
+
+  public get metadata() {
+    return this.data.metadata;
+  }
+
+  public get extensions() {
+    return this.data.extensions;
+  }
+
+  public getData() {
+    return this.data;
+  }
+
+  public supportExtension(extensionType: string) {
+    return this.extensions.includes(extensionType);
+  }
+
+  public getAddressLink() {
+    return `${this.explorer}/address/${this.mesonAddress}`;
+  }
+
+  public getTokens() {
+    return this.tokens;
+  }
+
+  public hasToken(tokenIndex: number): boolean {
+    return this.tokens.some(t => t.tokenIndex === tokenIndex);
+  }
+
+  public getTokenByTokenIndex(tokenIndex: number): MesonToken {
+    return this.tokenMap[tokenIndex];
+  }
+
+  public getTokensByCategory(category: string): MesonToken[] {
+    return this.tokens.filter(t => t.tokenCategory === category.toLowerCase());
+  }
+
+  public getTokenByCategory(category: string): MesonToken | undefined {
+    return this.getTokensByCategory(category)[0];
+  }
+
+  public getCoreToken() {
+    return this.tokens.find(t => t.isCoreToken);
+  }
+
+  public getCoreSymbol() {
+    return this.getCoreToken()?.symbol;
+  }
+
+  private initTokens() {
+
+    this.data.tokens.forEach(tokenData => {
+      const token = MesonToken.create(this, tokenData);
+      this.tokenMap[token.tokenIndex] = token;
+      this.tokens.push(token);
+    });
+  }
+}

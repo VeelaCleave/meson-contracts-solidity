@@ -1,3 +1,6 @@
 abis/*.json
 /types
 networks/index.js
+/lib
+/es
+tsconfig.tsbuildinfo

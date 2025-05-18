@@ -1,5 +1,5 @@
 const { adaptors } = require('@mesonfi/sdk')
-const { MesonAbi } = require('@mesonfi/config')
+const { MesonConfig } = require('@mesonfi/config')
 const { getAdaptor } = require('./lib/getAdaptor')
 const { addSupportedTokens, deposit, withdraw, send, authorize, transferOwner, withdrawServiceFee } = require('./lib/pool')
 
@@ -17,7 +17,7 @@ module.exports = async function pool(network) {
   const wallet = adaptors.getWallet(LP_PRIVATE_KEY, adaptor)
   console.log(`⬜️ LP address: ${wallet.address}`)
 
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonAbi.abi, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
   console.log(`🟩 Status: ${JSON.stringify(await mesonInstance.provider.detectNetwork())}`)
   console.log(`🟩 Block height: ${await mesonInstance.provider.getBlockNumber()}`)
   console.log(`🟩 LP balance: ${await mesonInstance.provider.getBalance(wallet.address)}`)

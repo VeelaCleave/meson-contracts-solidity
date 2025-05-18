@@ -4,74 +4,26 @@
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
-  "main": "config/index.js",
-  "module": "config/index.mjs",
-  "typings": "config/index.d.ts",
-  "exports": {
-    ".": {
-      "import": "./config/index.mjs",
-      "require": "./config/index.js",
-      "types": "./config/index.d.ts"
-    },
-    "./abis": {
-      "import": "./abis/index.mjs",
-      "require": "./abis/index.js",
-      "types": "./abis/index.d.ts"
-    },
-    "./MesonAbi": {
-      "import": "./abis/MesonAbi.json",
-      "require": "./abis/MesonAbi.json",
-      "types": "./abis/MesonAbi.d.ts"
-    },
-    "./ERC20Abi": {
-      "import": "./abis/ERC20Abi.json",
-      "require": "./abis/ERC20Abi.json",
-      "types": "./abis/ERC20Abi.d.ts"
-    },
-    "./networks": {
-      "import": "./networks/index.mjs",
-      "require": "./networks/index.js",
-      "types": "./networks/index.d.ts"
-    },
-    "./mainnets": {
-      "import": "./networks/mainnets.json",
-      "require": "./networks/mainnets.json",
-      "types": "./networks/config.d.ts"
-    },
-    "./testnets": {
-      "import": "./networks/testnets.json",
-      "require": "./networks/testnets.json",
-      "types": "./networks/config.d.ts"
-    },
-    "./v0/mainnets": {
-      "import": "./networks/v0/mainnets.json",
-      "require": "./networks/v0/mainnets.json",
-      "types": "./networks/config.d.ts"
-    },
-    "./v0/testnets": {
-      "import": "./networks/v0/testnets.json",
-      "require": "./networks/v0/testnets.json",
-      "types": "./networks/config.d.ts"
-    }
-  },
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "typings": "lib/index.d.ts",
   "scripts": {
-    "build": "npm run build:networks",
-    "build:networks": "babel networks/index.mjs --out-file networks/index.js --extensions '.mjs,.json'",
+    "build": "npm run build:clean-dest && npm run build:clean && npm run build:run && npm run build:clean",
+    "build:run": "npm run build:lib && npm run build:es",
+    "build:clean-dest": "rm -rf lib && rm -rf es",
+    "build:clean": "rm -rf lib-dist && rm -rf es-dist",
+    "build:lib": "tsc --outDir lib-dist && mv lib-dist/src lib",
+    "build:es": "tsc -m esnext --outDir es-dist && mv es-dist/src es",
     "prepare": "npm run build"
   },
   "files": [
     "config",
     "networks",
     "types",
+    "lib",
+    "es",
     "abis"
   ],
-  "devDependencies": {
-    "@babel/cli": "^7.27.0",
-    "@babel/core": "^7.26.10",
-    "@babel/plugin-transform-modules-commonjs": "^7.26.3",
-    "@babel/plugin-syntax-import-attributes": "^7.26.0",
-    "@babel/plugin-syntax-import-assertions": "^7.26.0"
-  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"
   }

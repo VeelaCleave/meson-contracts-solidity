@@ -10,7 +10,7 @@ import {
 } from 'ethers'
 import TronWeb from 'tronweb'
 
-import { MesonContract, ERC20Contract, ERC20Abi} from '@mesonfi/config'
+import { MesonConfig, MesonContract, ERC20Contract} from '@mesonfi/config'
 
 import { Rpc } from './Rpc'
 import { Swap } from './Swap'
@@ -26,7 +26,7 @@ import SolanaAdaptor from './adaptors/solana/SolanaAdaptor'
 import StarkAdaptor from './adaptors/starknet/StarkAdaptor'
 import SuiAdaptor from './adaptors/sui/SuiAdaptor'
 import TonAdaptor from './adaptors/ton/TonAdaptor'
-import {tokenCategory, fromSwapValue, initiatorFromAddress, subValue, toSwapValue, tokenType} from './utils';
+import { fromSwapValue, initiatorFromAddress, subValue, toSwapValue} from './utils';
 
 const Zero = constants.AddressZero.substring(2)
 const AddressOne = '0x0000000000000000000000000000000000000001'
@@ -89,10 +89,6 @@ export class MesonClient {
   static subValue = subValue;
 
   static initiatorFromAddress = initiatorFromAddress;
-
-  static tokenType = tokenType;
-
-  static tokenCategory = tokenCategory;
 
   constructor(mesonInstance: any, shortCoinType: string) {
     if (mesonInstance instanceof Contract) {
@@ -223,7 +219,7 @@ export class MesonClient {
   }
 
   getTokenContract(tokenAddr: string, provider = this.provider) {
-    return this.getContractInstance(tokenAddr, ERC20Abi.abi, provider) as ERC20Contract
+    return this.getContractInstance(tokenAddr, MesonConfig.ABI.ERC20, provider) as ERC20Contract
   }
 
   /// Other utils
