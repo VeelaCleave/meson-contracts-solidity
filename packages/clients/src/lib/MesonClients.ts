@@ -127,5 +127,3 @@ export class MesonClientManager {
     return this.presets.createMesonClient(networkId, adaptor);
   }
 }
-
-export const MesonClients = new MesonClientManager();
