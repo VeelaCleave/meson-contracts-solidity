@@ -41,6 +41,15 @@ export class MesonClientManager {
     return client;
   }
 
+  public getRpcs(): MesonRpcs {
+
+    if (!this.rpcs) {
+      throw new Error('call init method first');
+    }
+
+    return this.rpcs;
+  }
+
   public async init(options: MesonClientManagerOptions) {
 
     const {rpcManagerURL, WebSocket} = options;
