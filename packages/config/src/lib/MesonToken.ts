@@ -4,12 +4,11 @@
  */
 
 
+import {ADDRESS_ONE} from '../const';
 import {IMesonToken, IMesonTokenData} from '../types';
-import {tokenCategory, tokenType} from '../utils';
+import {getTokenCategory, getTokenType} from '../utils';
 
 import type {MesonNetwork} from './MesonNetwork';
-
-export const ADDRESS_ONE = '0x0000000000000000000000000000000000000001';
 
 export class MesonToken implements IMesonToken {
 
@@ -26,19 +25,19 @@ export class MesonToken implements IMesonToken {
     this.network = network;
   }
 
-  public get tokenIndex() {
+  public get tokenIndex(): number {
     return this.data.tokenIndex;
   }
 
-  public get symbol() {
+  public get symbol(): string {
     return this.data.symbol;
   }
 
-  public get name() {
+  public get name(): string {
     return this.data.name;
   }
 
-  public get icon() {
+  public get icon(): string {
 
     if (this.data.icon) {
       return this.data.icon;
@@ -48,35 +47,35 @@ export class MesonToken implements IMesonToken {
       return this.network.networkId;
     }
 
-    return this.tokenCategory;
+    return this.category;
   }
 
-  public get addr() {
+  public get addr(): string {
     return this.data.addr;
   }
 
-  public get decimals() {
+  public get decimals(): number {
     return this.data.decimals;
   }
 
-  public get link() {
+  public get link(): string | undefined {
     return this.data.link;
   }
 
-  public get tokenType() {
-    return tokenType(this.tokenIndex);
+  public get type(): string {
+    return getTokenType(this.tokenIndex);
   }
 
-  public get tokenCategory() {
+  public get category(): string {
 
     if (this.tokenIndex === 191) {
       return `core-token-${this.network.networkId}`;
     }
 
-    return tokenCategory(this.tokenIndex);
+    return getTokenCategory(this.tokenIndex);
   }
 
-  public get isCoreToken() {
+  public get isCoreToken(): boolean {
     return this.addr === ADDRESS_ONE;
   }
 

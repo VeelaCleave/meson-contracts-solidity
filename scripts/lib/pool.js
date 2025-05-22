@@ -1,5 +1,5 @@
 const { MesonClient, adaptors } = require('@mesonfi/sdk')
-const { MesonConfig } = require('@mesonfi/config')
+const { mesonConfig } = require('@mesonfi/config')
 
 function getTokenIndex(network, symbol) {
   if (!symbol) {
@@ -13,7 +13,7 @@ function getTokenIndex(network, symbol) {
 }
 
 exports.addSupportedTokens = async function addSupportedTokens(tokens, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
 
   console.log('Adding supported tokens', tokens)
   let tx
@@ -27,7 +27,7 @@ exports.addSupportedTokens = async function addSupportedTokens(tokens, { network
 }
 
 exports.removeSupportToken = async function removeSupportToken(tokenIndex, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
 
   console.log('Removing supported token', tokenIndex)
   const tx = await mesonInstance.removeSupportToken(tokenIndex)
@@ -36,7 +36,7 @@ exports.removeSupportToken = async function removeSupportToken(tokenIndex, { net
 }
 
 exports.deposit = async function deposit(symbol, amount, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
   const mesonClient = await MesonClient.Create(mesonInstance)
   const tokenIndex = getTokenIndex(network, symbol)
 
@@ -64,7 +64,7 @@ exports.deposit = async function deposit(symbol, amount, { network, wallet }) {
 }
 
 exports.withdraw = async function withdraw(symbol, amount, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
   const tokenIndex = getTokenIndex(network, symbol)
 
   console.log(`Withdrawing ${amount} ${symbol}...`)
@@ -78,7 +78,7 @@ exports.withdraw = async function withdraw(symbol, amount, { network, wallet }) 
 }
 
 exports.withdrawServiceFee = async function withdrawServiceFee(symbol, amount, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
   const tokenIndex = getTokenIndex(network, symbol)
 
   console.log(`Withdrawing Service Fee ${amount} ${symbol}...`)
@@ -89,7 +89,7 @@ exports.withdrawServiceFee = async function withdrawServiceFee(symbol, amount, {
 }
 
 exports.send = async function send(symbol, amount, recipient, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
   const mesonClient = await MesonClient.Create(mesonInstance)
   const tokenIndex = getTokenIndex(network, symbol)
 
@@ -100,7 +100,7 @@ exports.send = async function send(symbol, amount, recipient, { network, wallet 
 }
 
 exports.authorize = async function authorize(addr, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
 
   const poolIndex = await mesonInstance.poolOfAuthorizedAddr(wallet.address)
 
@@ -111,7 +111,7 @@ exports.authorize = async function authorize(addr, { network, wallet }) {
 }
 
 exports.transferOwner = async function transferOwner(addr, { network, wallet }) {
-  const mesonInstance = adaptors.getContract(network.mesonAddress, MesonConfig.ABI.Meson, wallet)
+  const mesonInstance = adaptors.getContract(network.mesonAddress, mesonConfig.ABI.Meson, wallet)
 
   const poolIndex = await mesonInstance.poolOfAuthorizedAddr(wallet.address)
 

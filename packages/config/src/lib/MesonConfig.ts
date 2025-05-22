@@ -9,22 +9,24 @@ import Testnets from '../../networks/testnets.json';
 import Mainnets from '../../networks/mainnets.json';
 import V0Mainnets from '../../networks/v0/mainnets.json';
 import V0Testnets from '../../networks/v0/mainnets.json';
+
 import {
   IMesonNetworkData,
   IMesonConfig,
   IMesonNetworkDataWithPartner,
-  IMesonTokenData, ContractData, ContractInterface
+  IMesonTokenData,
+  ContractInterface
 } from '../types';
-import {AddressFormat} from '../const';
+import * as CONSTANTS from '../const';
 
-import {tokenType, getTokenTypeFromCategory, iconFromToken, isAddressFormat, tokenCategory} from '../utils';
+import {getTokenType, getTokenTypeFromCategory, getIconFromToken, isAddressFormat, getTokenCategory} from '../utils';
 
 import {MesonNetwork} from './MesonNetwork';
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;
 
 export interface IMesonConfigOptions {
-  useTestNet?: boolean;
+  useTestnet?: boolean;
   v0?: boolean;
   withDisabled?: boolean;
   disabledChains?: string[];
@@ -34,7 +36,7 @@ export interface IMesonConfigOptions {
 
 function matchNetworks(options: IMesonConfigOptions): IMesonNetworkData[] {
   const {
-    useTestNet = false,
+    useTestnet = false,
     disabledChains = [],
     networkMatcher = () => true,
     allowEmptyTokens = false,
@@ -42,8 +44,8 @@ function matchNetworks(options: IMesonConfigOptions): IMesonNetworkData[] {
     v0
   } = options;
 
-  const v1Data: IMesonNetworkDataWithPartner[] = useTestNet ? Testnets : Mainnets;
-  const v0Data: IMesonNetworkDataWithPartner[] = useTestNet ? V0Testnets : V0Mainnets;
+  const v1Data: IMesonNetworkDataWithPartner[] = useTestnet ? Testnets : Mainnets;
+  const v0Data: IMesonNetworkDataWithPartner[] = useTestnet ? V0Testnets : V0Mainnets;
   const data = v0 ? v0Data : v1Data;
 
   const networks: IMesonNetworkData[] = [];
@@ -111,19 +113,19 @@ export class MesonConfigManager implements IMesonConfig {
     ERC20: ERC20Abi.abi
   };
 
-  public readonly AddressFormat = AddressFormat;
+  public readonly CONSTANTS = CONSTANTS;
 
-  public readonly tokenType = tokenType;
+  public readonly getTokenType = getTokenType;
 
-  public readonly tokenCategory = tokenCategory;
+  public readonly getTokenCategory = getTokenCategory;
 
-  public readonly iconFromToken = iconFromToken;
+  public readonly getIconFromToken = getIconFromToken;
 
   public readonly getTokenTypeFromCategory = getTokenTypeFromCategory;
 
   public readonly isAddressFormat = isAddressFormat;
 
-  private isTestNet = false;
+  private isTestnet = false;
 
   private networks: MesonNetwork[] = [];
 
@@ -133,42 +135,42 @@ export class MesonConfigManager implements IMesonConfig {
 
   private networkChainIdMap: Record<string, MesonNetwork> = {};
 
-  constructor(networks: IMesonNetworkData[] = [], useTestNet = false) {
-    this.isTestNet = useTestNet;
+  constructor(networks: IMesonNetworkData[] = [], useTestnet = false) {
+    this.isTestnet = useTestnet;
     this.initNetworks(networks);
   }
 
   public use(config: IMesonConfigOptions): void;
-  public use(networks?: IMesonNetworkData[], useTestNet?: boolean): void;
-  public use(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestNet?: boolean): void {
+  public use(networks?: IMesonNetworkData[], useTestnet?: boolean): void;
+  public use(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestnet?: boolean): void {
 
     if (Array.isArray(config)) {
       this.initNetworks(config);
-      this.isTestNet = useTestNet || false;
+      this.isTestnet = useTestnet || false;
       return;
     }
 
     const networks = matchNetworks(config);
 
     this.initNetworks(networks);
-    this.isTestNet = config.useTestNet || false;
+    this.isTestnet = config.useTestnet || false;
   }
 
   public useNetworks(config: IMesonConfigOptions): IMesonConfig;
-  public useNetworks(networks?: IMesonNetworkData[], useTestNet?: boolean): IMesonConfig;
-  public useNetworks(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestNet?: boolean): IMesonConfig {
+  public useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonConfig;
+  public useNetworks(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonConfig {
 
     if (Array.isArray(config)) {
-      return new MesonConfigManager(config, useTestNet);
+      return new MesonConfigManager(config, useTestnet);
     }
 
-    return new MesonConfigManager(matchNetworks(config), config.useTestNet);
+    return new MesonConfigManager(matchNetworks(config), config.useTestnet);
   }
 
   // region Public Methods
 
-  public get useTestNet(): boolean {
-    return this.isTestNet;
+  public get useTestnet(): boolean {
+    return this.isTestnet;
   }
 
   public getNetworks(): MesonNetwork[] {
@@ -235,6 +237,6 @@ export class MesonConfigManager implements IMesonConfig {
   }
 }
 
-export const MesonConfig = new MesonConfigManager(matchNetworks({
+export const mesonConfig = new MesonConfigManager(matchNetworks({
   networkMatcher: (partner?: string) => !partner || partner.startsWith('^')
 }));

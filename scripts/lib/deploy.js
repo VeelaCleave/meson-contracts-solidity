@@ -3,7 +3,7 @@ const { Wallet: ZkWallet } = require('zksync-web3')
 const { Deployer } = require('@matterlabs/hardhat-zksync-deploy')
 
 const { adaptors } = require('@mesonfi/sdk')
-const { MesonConfig } = require('@mesonfi/config')
+const { mesonConfig } = require('@mesonfi/config')
 
 exports.deployMeson = async function deployMeson(wallet, upgradable, premiumManager, tokens) {
   let mesonContract
@@ -11,11 +11,11 @@ exports.deployMeson = async function deployMeson(wallet, upgradable, premiumMana
     console.log('Deploying Proxy2ToMeson & UpgradableMeson...')
     const impl = await deployContract('UpgradableMeson', wallet, [])
     const proxy = await deployContract('Proxy2ToMeson', wallet, [impl.address, premiumManager])
-    mesonContract = adaptors.getContract(proxy.address, MesonConfig.ABI.Meson, wallet)
+    mesonContract = adaptors.getContract(proxy.address, mesonConfig.ABI.Meson, wallet)
   } else if (upgradable) {
     console.log('Deploying ProxyToMeson & UpgradableMeson...')
     const proxy = await deployContract('ProxyToMeson', wallet, [premiumManager])
-    mesonContract = adaptors.getContract(proxy.address, MesonConfig.ABI.Meson, wallet)
+    mesonContract = adaptors.getContract(proxy.address, mesonConfig.ABI.Meson, wallet)
   } else {
     console.log('Deploying Meson...')
     mesonContract = await deployContract('Meson', wallet, [premiumManager])

@@ -6,7 +6,7 @@ import { IMesonNetwork } from './MesonNetwork';
 
 export interface IMesonConfig {
 
-    readonly useTestNet: boolean;
+    readonly useTestnet: boolean;
 
     getNetworks(): IMesonNetwork[];
 

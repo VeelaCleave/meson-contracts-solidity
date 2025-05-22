@@ -5,7 +5,7 @@
 import {AddressFormat, CategoryTokenMap} from '../const';
 import {MesonAddressFormat} from '../types';
 
-function tokenCategory(i: number) {
+function getTokenCategory(i: number) {
 
   if (CategoryTokenMap[i]) {
     return CategoryTokenMap[i];
@@ -13,7 +13,7 @@ function tokenCategory(i: number) {
   return 'unsupported';
 }
 
-function tokenType(tokenIndex: number, pod = false) {
+function getTokenType(tokenIndex: number, pod = false) {
 
   if (tokenIndex >= 252) {
     return 'eth';
@@ -59,17 +59,17 @@ function tokenType(tokenIndex: number, pod = false) {
   return 'unknown';
 }
 
-function iconFromToken(token: {icon?: string; tokenIndex: number}) {
+function getIconFromToken(token: {icon?: string; tokenIndex: number}) {
 
   if (token.icon) {
     return token.icon;
   }
 
-  return tokenCategory(token.tokenIndex);
+  return getTokenCategory(token.tokenIndex);
 }
 
 const TOKEN_CATEGORY_TYPE_MAP = Object.entries(CategoryTokenMap).reduce<Record<string, string>>((acc, [key, value]) => {
-  acc[value] = acc[value] || tokenType(+key);
+  acc[value] = acc[value] || getTokenType(+key);
   return acc;
 }, {});
 
@@ -82,9 +82,9 @@ function isAddressFormat(str: string): str is MesonAddressFormat {
 }
 
 export {
-  tokenCategory,
-  tokenType,
-  iconFromToken,
+  getTokenCategory,
+  getTokenType,
+  getIconFromToken,
   getTokenTypeFromCategory,
   isAddressFormat
 };

@@ -60,15 +60,14 @@ export interface IMesonNetworkData {
 export interface IMesonNetwork extends Omit<IMesonNetworkData, 'tokens'> {
 
   readonly networkId: string;
+
   readonly tokens: IMesonToken[];
 
   getData(): IMesonNetworkData;
 
   supportExtension(extensionType: string): boolean;
 
-  getAddressLink(): string;
-
-  getTokens(): IMesonToken[];
+  getMesonAddressLink(): string;
 
   hasToken(tokenIndex: number): boolean;
 

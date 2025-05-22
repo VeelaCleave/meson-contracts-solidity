@@ -10,7 +10,7 @@ import {
 } from 'ethers'
 import TronWeb from 'tronweb'
 
-import { MesonConfig, MesonContract, ERC20Contract} from '@mesonfi/config'
+import { mesonConfig, MesonContract, ERC20Contract} from '@mesonfi/config'
 
 import { Rpc } from './Rpc'
 import { Swap } from './Swap'
@@ -219,7 +219,7 @@ export class MesonClient {
   }
 
   getTokenContract(tokenAddr: string, provider = this.provider) {
-    return this.getContractInstance(tokenAddr, MesonConfig.ABI.ERC20, provider) as ERC20Contract
+    return this.getContractInstance(tokenAddr, mesonConfig.ABI.ERC20, provider) as ERC20Contract
   }
 
   /// Other utils

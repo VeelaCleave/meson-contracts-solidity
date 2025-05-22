@@ -26,8 +26,8 @@ export interface IMesonTokenData {
 
 export interface IMesonToken extends IMesonTokenData {
 
-  readonly tokenType: string;
-  readonly tokenCategory: string;
+  readonly type: string;
+  readonly category: string;
   readonly isCoreToken: boolean;
 
   getNetwork(): IMesonNetwork;

@@ -1,6 +1,5 @@
 /**
  * @file MesonNetwork
- * @author Zong Yu<liuxuanzy@vip.qq.com>
  */
 
 import {
@@ -93,12 +92,8 @@ export class MesonNetwork implements IMesonNetwork {
     return this.extensions.includes(extensionType);
   }
 
-  public getAddressLink() {
+  public getMesonAddressLink() {
     return `${this.explorer}/address/${this.mesonAddress}`;
-  }
-
-  public getTokens() {
-    return this.tokens;
   }
 
   public hasToken(tokenIndex: number): boolean {
@@ -110,18 +105,18 @@ export class MesonNetwork implements IMesonNetwork {
   }
 
   public getTokensByCategory(category: string): MesonToken[] {
-    return this.tokens.filter(t => t.tokenCategory === category.toLowerCase());
+    return this.tokens.filter(t => t.category === category.toLowerCase());
   }
 
   public getTokenByCategory(category: string): MesonToken | undefined {
     return this.getTokensByCategory(category)[0];
   }
 
-  public getCoreToken() {
+  public getCoreToken(): MesonToken | undefined {
     return this.tokens.find(t => t.isCoreToken);
   }
 
-  public getCoreSymbol() {
+  public getCoreSymbol(): string | undefined {
     return this.getCoreToken()?.symbol;
   }
 
