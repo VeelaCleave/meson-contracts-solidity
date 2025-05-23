@@ -27,6 +27,7 @@ contract MesonTokens {
   ///       39:      USDB (Blast)
   ///       40:      FDUSD
   ///       41:      BBUSD
+  ///       48:      USD1
   ///     49-64:   stablecoins as core (decimals 18)
   ///       49:      USDC
   ///       52:      DAI
@@ -36,16 +37,18 @@ contract MesonTokens {
   ///       69:      MERL
   ///       71:      STONE
   ///       73:      SolvBTC.m
-  ///       75:      SolvBTC.b
+  ///       75:      SolvBTC
   ///       77:      SolvBTC.a
   ///       79:      uBTC
-  ///       81:      SolvBTC.BBN
+  ///       81:      xSolvBTC
   ///       83:      SolvBTC.ENA
   ///       85:      SolvBTC.JUP
   ///       87:      PUMP
+  ///       89:      B2
   ///     113-123:  3rd party tokens (decimals 8)
   ///       113:     pumpBTC
   ///       114:     uniBTC
+  ///       115:     cbBTC
   ///     124-128:  3rd party tokens (decimals 9)
   ///       124:     DUCK
   ///     129-190: (Unspecified)
