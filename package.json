@@ -109,7 +109,8 @@
     "deploy:rsk": "hardhat deploy --mainnet rsk --upgradable true",
     "deploy:bera": "hardhat deploy --mainnet bera --upgradable true",
     "deploy:hash": "hardhat deploy --mainnet hash --upgradable true",
-    "deploy:soneium": "hardhat deploy --mainnet soneium --upgradable true"
+    "deploy:soneium": "hardhat deploy --mainnet soneium --upgradable true",
+    "deploy:memecore": "hardhat deploy --mainnet memecore --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",
