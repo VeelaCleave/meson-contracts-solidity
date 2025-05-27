@@ -2946,8 +2946,8 @@
         "tokenIndex": 254
       },
       {
-        "name": "MATIC",
-        "symbol": "MATIC",
+        "name": "POL",
+        "symbol": "POL",
         "decimals": 18,
         "addr": "0xc3ee2Df14B1Bc526c24ED802f1873d49664a0d5c",
         "tokenIndex": 238
@@ -3578,7 +3578,7 @@
         "name": "Merlin BTC",
         "symbol": "M-BTC",
         "decimals": 18,
-        "addr": "0x0F921c39eFd98809FE6D20a88A4357454578987a",
+        "addr": "0x9BFA177621119e64CecbEabE184ab9993E2ef727",
         "tokenIndex": 67,
         "partner": "free"
       },
