@@ -220,6 +220,8 @@ contract MesonSwap is IMesonSwapEvents, MesonStates {
   function simpleExecuteSwap(uint256 encodedSwap)
     payable external matchProtocolVersion(encodedSwap) verifyEncodedSwap(encodedSwap)
   {
+    _postedSwaps[encodedSwap] = 1;
+
     uint256 amount = _amountFrom(encodedSwap);
     uint8 tokenIndex = _inTokenIndexFrom(encodedSwap);
     _balanceOfPoolToken[_poolTokenIndexFrom(tokenIndex, 1)] += amount;
