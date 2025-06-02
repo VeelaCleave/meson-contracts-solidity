@@ -9,7 +9,7 @@ import {
 } from '@solana/web3.js'
 import bs58 from 'bs58'
 
-import { timer } from '../../utils'
+import { mesonBase } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 export default class SolanaAdaptor implements IAdaptor {
@@ -108,7 +108,7 @@ export default class SolanaAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        timer(timeout * 1000).then(() => {
+        mesonBase.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

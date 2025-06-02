@@ -22,7 +22,8 @@
     "types",
     "lib",
     "es",
-    "abis"
+    "abis",
+    "Readme.md"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com/"

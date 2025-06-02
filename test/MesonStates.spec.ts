@@ -1,6 +1,6 @@
 import { ethers, waffle } from 'hardhat'
 import { EthersWalletSwapSigner, SwapWithSigner } from '@mesonfi/sdk'
-import { MesonStatesTest } from '@mesonfi/config'
+import { MesonStatesTest } from '@mesonfi/base'
 
 import { expect } from './shared/expect'
 import { initiator } from './shared/wallet'

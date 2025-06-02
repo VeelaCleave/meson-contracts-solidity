@@ -10,7 +10,7 @@ import {
 } from 'ethers'
 import TronWeb from 'tronweb'
 
-import { mesonConfig, MesonContract, ERC20Contract} from '@mesonfi/base'
+import { mesonBase, MesonContract, ERC20Contract} from '@mesonfi/base'
 
 import { Rpc } from './Rpc'
 import { Swap } from './Swap'
@@ -26,7 +26,6 @@ import SolanaAdaptor from './adaptors/solana/SolanaAdaptor'
 import StarkAdaptor from './adaptors/starknet/StarkAdaptor'
 import SuiAdaptor from './adaptors/sui/SuiAdaptor'
 import TonAdaptor from './adaptors/ton/TonAdaptor'
-import { fromSwapValue, initiatorFromAddress, subValue, toSwapValue} from './utils';
 
 const Zero = constants.AddressZero.substring(2)
 const AddressOne = '0x0000000000000000000000000000000000000001'
@@ -81,14 +80,6 @@ export class MesonClient {
     await mesonClient.ready()
     return mesonClient
   }
-
-  static fromSwapValue = fromSwapValue;
-
-  static toSwapValue = toSwapValue;
-
-  static subValue = subValue;
-
-  static initiatorFromAddress = initiatorFromAddress;
 
   constructor(mesonInstance: any, shortCoinType: string) {
     if (mesonInstance instanceof Contract) {
@@ -219,7 +210,7 @@ export class MesonClient {
   }
 
   getTokenContract(tokenAddr: string, provider = this.provider) {
-    return this.getContractInstance(tokenAddr, mesonConfig.ABI.ERC20, provider) as ERC20Contract
+    return this.getContractInstance(tokenAddr, mesonBase.ABI.ERC20, provider) as ERC20Contract
   }
 
   /// Other utils
@@ -275,17 +266,6 @@ export class MesonClient {
     return this.formatAddress(await this.#mesonInstance.ownerOfPool(poolIndex, ...overrides))
   }
 
-  #formatBalance(raw: BigNumberish, decimals = 6) {
-    let value = BigNumber.from(raw)
-    if (decimals > 6) {
-      value = value.div(10 ** (decimals - 6))
-    }
-    return {
-      value,
-      display: MesonClient.fromSwapValue(value)
-    }
-  }
-
   async #asyncGetTokenAddr(tokenIndex: number, ...overrides: [CallOverrides?]) {
     await this.ready(...overrides)
     const tokenAddr = this.tokenAddr(tokenIndex)
@@ -298,53 +278,53 @@ export class MesonClient {
   async getTokenBalance(addr: string, tokenIndex: number) {
     if (this.isCoreToken(tokenIndex)) {
       const rawValue = await this.getBalance(addr)
-      return this.#formatBalance(rawValue, this.coreDecimals)
+      return mesonBase.formatBalance(rawValue, this.coreDecimals)
     }
     const tokenAddr = await this.#asyncGetTokenAddr(tokenIndex, { from: addr })
     const tokenContract = this.getTokenContract(tokenAddr)
     const rawValue = await tokenContract.balanceOf(addr, { from: addr })
     const decimals = await tokenContract.decimals({ from: addr })
-    return this.#formatBalance(rawValue, decimals)
+    return mesonBase.formatBalance(rawValue, decimals)
   }
 
   async getAllowance (addr: string, tokenIndex: number) {
     if (this.isCoreToken(tokenIndex)) {
-      return this.#formatBalance(BigNumber.from(2).pow(128).sub(1))
+      return mesonBase.formatBalance(BigNumber.from(2).pow(128).sub(1))
     }
     const tokenAddr = await this.#asyncGetTokenAddr(tokenIndex, { from: addr })
     const tokenContract = this.getTokenContract(tokenAddr)
     const rawValue = await tokenContract.allowance(addr, this.address, { from: addr })
     const decimals = await tokenContract.decimals({ from: addr })
-    return this.#formatBalance(rawValue, decimals)
+    return mesonBase.formatBalance(rawValue, decimals)
   }
 
   async getBalanceInPool(owner: string, tokenIndex: number) {
     const tokenAddr = await this.#asyncGetTokenAddr(tokenIndex, { from: owner })
     const rawValue = await this.#mesonInstance.poolTokenBalance(tokenAddr, owner, { from: owner })
-    return this.#formatBalance(rawValue, 6)
+    return mesonBase.formatBalance(rawValue, 6)
   }
 
   async serviceFeeCollected(tokenIndex: number, ...overrides: [CallOverrides?]) {
     const rawValue = await this.#mesonInstance.serviceFeeCollected(tokenIndex, ...overrides)
-    return this.#formatBalance(rawValue, 6)
+    return mesonBase.formatBalance(rawValue, 6)
   }
 
   async inContractTokenBalance(tokenIndex: number, ...overrides: [CallOverrides?]) {
     if (this.isCoreToken(tokenIndex)) {
       const rawValue = await this.getBalance(this.address)
-      return this.#formatBalance(rawValue, 18)
+      return mesonBase.formatBalance(rawValue, 18)
     }
     const tokenAddr = await this.#asyncGetTokenAddr(tokenIndex, ...overrides)
     const tokenContract = this.getTokenContract(tokenAddr)
     const rawValue = await tokenContract.balanceOf(this.address, ...overrides)
     const decimals = await tokenContract.decimals(...overrides)
-    return this.#formatBalance(rawValue, decimals)
+    return mesonBase.formatBalance(rawValue, decimals)
   }
 
   // only for aptos & sui
   async pendingTokenBalance(tokenIndex: number) {
     const rawValue = await (this.#mesonInstance as any).pendingTokenBalance(tokenIndex)
-    return this.#formatBalance(rawValue, 6)
+    return mesonBase.formatBalance(rawValue, 6)
   }
 
 

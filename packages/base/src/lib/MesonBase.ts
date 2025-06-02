@@ -19,13 +19,27 @@ import {
 } from '../types';
 import * as CONSTANTS from '../const';
 
-import {getTokenType, getTokenTypeFromCategory, getIconFromToken, isAddressFormat, getTokenCategory} from '../utils';
+import {
+  getTokenType,
+  getTokenTypeFromCategory,
+  getIconFromToken,
+  isAddressFormat,
+  getTokenCategory,
+  fromSwapValue,
+  formatBalance,
+  initiatorFromAddress,
+  getSwapId,
+  toSwapValue,
+  timeout,
+  timer
+} from '../utils';
 
 import {MesonNetwork} from './MesonNetwork';
+import {MesonRpcs} from './MesonRpcs';
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;
 
-export interface IMesonConfigOptions {
+export interface IMesonBaseOptions {
   useTestnet?: boolean;
   v0?: boolean;
   withDisabled?: boolean;
@@ -34,7 +48,7 @@ export interface IMesonConfigOptions {
   networkMatcher?: MesonPartnerMatcher;
 }
 
-function matchNetworks(options: IMesonConfigOptions): IMesonNetworkData[] {
+function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
   const {
     useTestnet = false,
     disabledChains = [],
@@ -99,7 +113,7 @@ function matchNetworks(options: IMesonConfigOptions): IMesonNetworkData[] {
   return networks;
 }
 
-export class MesonConfigManager implements IMesonConfig {
+export class MesonBaseManager implements IMesonConfig {
 
   public readonly Networks: Record<'Mainnets' | 'Testnets' | 'V0Mainnets' | 'V0Testnets', IMesonNetworkDataWithPartner[]> = {
     Mainnets,
@@ -113,6 +127,8 @@ export class MesonConfigManager implements IMesonConfig {
     ERC20: ERC20Abi.abi
   };
 
+  public readonly Rpcs = MesonRpcs;
+
   public readonly CONSTANTS = CONSTANTS;
 
   public readonly getTokenType = getTokenType;
@@ -124,6 +140,20 @@ export class MesonConfigManager implements IMesonConfig {
   public readonly getTokenTypeFromCategory = getTokenTypeFromCategory;
 
   public readonly isAddressFormat = isAddressFormat;
+
+  public readonly fromSwapValue = fromSwapValue;
+
+  public readonly toSwapValue = toSwapValue;
+
+  public readonly formatBalance = formatBalance;
+
+  public readonly initiatorFromAddress = initiatorFromAddress;
+
+  public readonly getSwapId = getSwapId;
+
+  public readonly timer = timer;
+
+  public readonly timeout = timeout;
 
   private isTestnet = false;
 
@@ -140,9 +170,9 @@ export class MesonConfigManager implements IMesonConfig {
     this.initNetworks(networks);
   }
 
-  public use(config: IMesonConfigOptions): void;
+  public use(config: IMesonBaseOptions): void;
   public use(networks?: IMesonNetworkData[], useTestnet?: boolean): void;
-  public use(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestnet?: boolean): void {
+  public use(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): void {
 
     if (Array.isArray(config)) {
       this.initNetworks(config);
@@ -156,15 +186,15 @@ export class MesonConfigManager implements IMesonConfig {
     this.isTestnet = config.useTestnet || false;
   }
 
-  public useNetworks(config: IMesonConfigOptions): IMesonConfig;
+  public useNetworks(config: IMesonBaseOptions): IMesonConfig;
   public useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonConfig;
-  public useNetworks(config: IMesonConfigOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonConfig {
+  public useNetworks(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonConfig {
 
     if (Array.isArray(config)) {
-      return new MesonConfigManager(config, useTestnet);
+      return new MesonBaseManager(config, useTestnet);
     }
 
-    return new MesonConfigManager(matchNetworks(config), config.useTestnet);
+    return new MesonBaseManager(matchNetworks(config), config.useTestnet);
   }
 
   // region Public Methods
@@ -237,6 +267,4 @@ export class MesonConfigManager implements IMesonConfig {
   }
 }
 
-export const mesonConfig = new MesonConfigManager(matchNetworks({
-  networkMatcher: (partner?: string) => !partner || partner.startsWith('^')
-}));
+export const mesonBase = new MesonBaseManager([]);

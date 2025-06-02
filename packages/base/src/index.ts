@@ -4,7 +4,7 @@
 import {Meson, ERC20} from '../types';
 
 export * from './types';
-export * from './lib/MesonConfig';
+export * from './lib/MesonBase';
 export * from './lib/MesonNetwork';
 export * from './lib/MesonToken';
 

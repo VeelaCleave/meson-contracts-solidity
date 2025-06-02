@@ -3,7 +3,7 @@ import { Address } from '@ton/core'
 import { TonClient } from '@ton/ton'
 import { HttpClient, Api as TonApi, Trace } from 'tonapi-sdk-js'
 
-import { timer } from '../../utils'
+import { mesonBase } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 export default class TonAdaptor implements IAdaptor {
@@ -98,7 +98,7 @@ export default class TonAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        timer(timeout * 1000).then(() => {
+        mesonBase.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

@@ -2,8 +2,15 @@
  * @file index
  */
 
+import {BigNumber, BigNumberish} from '@ethersproject/bignumber';
+import {formatUnits, parseUnits} from '@ethersproject/units';
+import {keccak256} from '@ethersproject/keccak256';
+import {pack} from '@ethersproject/solidity';
+import {Base58} from '@ethersproject/basex';
+import {isHexString} from '@ethersproject/bytes';
+
 import {AddressFormat, CategoryTokenMap} from '../const';
-import {MesonAddressFormat} from '../types';
+import {MesonAddressFormat, MesonBalance} from '../types';
 
 function getTokenCategory(i: number) {
 
@@ -81,10 +88,99 @@ function isAddressFormat(str: string): str is MesonAddressFormat {
   return AddressFormat.includes(str as MesonAddressFormat);
 }
 
+function timer(ms: number): Promise<void> {
+  return new Promise(resolve => {
+    const h = setTimeout(() => {
+      clearTimeout(h);
+      resolve();
+    }, ms);
+  });
+}
+
+function timeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    timer(ms).then(() => {
+      throw new Error('Time out');
+    })
+  ]);
+}
+
+function fromSwapValue(value: BigNumberish) {
+  return formatUnits(value || '0', 6).replace(/\.0*$/, '');
+}
+
+function toSwapValue(amount: string) {
+  return parseUnits(amount || '0', 6);
+}
+
+function getSwapId(encoded: string, initiator: string) {
+  const packed = pack(['bytes32', 'address'], [encoded, initiator]);
+  return keccak256(packed);
+}
+
+function formatBalance(raw: BigNumberish, decimals = 6): MesonBalance {
+
+  let value = BigNumber.from(raw);
+
+  if (decimals > 6) {
+    value = value.div(10 ** (decimals - 6));
+  }
+
+  return {
+    value,
+    display: fromSwapValue(value)
+  };
+}
+
+function byte2hexStr(byte: number) {
+
+  if (byte < 0 || byte > 255) {
+    throw new Error('Input must be a byte');
+  }
+
+  const hexByteMap = '0123456789ABCDEF';
+
+  let str = '';
+  str += hexByteMap.charAt(byte >> 4);
+  str += hexByteMap.charAt(byte & 0x0f);
+
+  return str;
+}
+
+
+function byteArray2hexStr(byteArray: Uint8Array) {
+
+  let str = '';
+
+  Array.from(byteArray).forEach(byte => {
+    str += byte2hexStr(byte);
+  });
+
+  return str;
+}
+
+
+function initiatorFromAddress(address: string) {
+
+  if (isHexString(address)) {
+    return address.slice(2);
+  }
+
+  return byteArray2hexStr(Base58.decode(address));
+}
+
 export {
-  getTokenCategory,
   getTokenType,
-  getIconFromToken,
+  getTokenCategory,
   getTokenTypeFromCategory,
-  isAddressFormat
+  getIconFromToken,
+  isAddressFormat,
+  initiatorFromAddress,
+  formatBalance,
+  getSwapId,
+  toSwapValue,
+  fromSwapValue,
+  timer,
+  timeout
 };

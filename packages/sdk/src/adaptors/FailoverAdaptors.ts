@@ -1,5 +1,5 @@
 import type { IAdaptor, AdaptorConstructor } from './types'
-import { timeout } from '../utils'
+import { mesonBase } from '@mesonfi/base'
 
 import EthersAdaptor from './ethers/EthersAdaptor'
 import ZksyncAdaptor from './zksync/ZksyncAdaptor'
@@ -57,7 +57,7 @@ function extendToFailoverAdaptor<ClassAdaptor extends AdaptorConstructor>(Adapto
             const errors = []
             return new Promise(async (resolve, reject) => {
               try {
-                resolve(await timeout(result, that.#timeout))
+                resolve(await mesonBase.timeout(result, that.#timeout))
                 return
               } catch (e) {
                 errors.push(e)
@@ -66,7 +66,7 @@ function extendToFailoverAdaptor<ClassAdaptor extends AdaptorConstructor>(Adapto
               while (adaptors.length) {
                 const current = adaptors.pop()
                 try {
-                  resolve(await timeout(current.client[prop](...args), that.#timeout))
+                  resolve(await mesonBase.timeout(current.client[prop](...args), that.#timeout))
                   return
                 } catch (e) {
                   errors.push(e)
@@ -81,7 +81,7 @@ function extendToFailoverAdaptor<ClassAdaptor extends AdaptorConstructor>(Adapto
     }
 
     async send(method, params) {
-      return await timeout(this._send(method, params), 30_000)
+      return await mesonBase.timeout(this._send(method, params), 30_000)
     }
 
     private async _send(method, params) {
@@ -90,7 +90,7 @@ function extendToFailoverAdaptor<ClassAdaptor extends AdaptorConstructor>(Adapto
       while (adaptors.length) {
         const current = adaptors.pop()
         try {
-          return await timeout(current.send(method, params), this.#timeout)
+          return await mesonBase.timeout(current.send(method, params), this.#timeout)
         } catch (e) {
           errors.push(e)
         }

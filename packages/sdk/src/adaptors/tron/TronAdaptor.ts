@@ -1,7 +1,7 @@
 import { BigNumber, providers } from 'ethers'
 import TronWeb from 'tronweb'
 
-import { timer } from '../../utils'
+import { mesonBase } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 export default class TronAdaptor implements IAdaptor {
@@ -106,7 +106,7 @@ export default class TronAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        timer(timeout * 1000).then(() => {
+        mesonBase.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })
