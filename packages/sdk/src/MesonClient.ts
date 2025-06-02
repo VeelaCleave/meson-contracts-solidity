@@ -10,7 +10,7 @@ import {
 } from 'ethers'
 import TronWeb from 'tronweb'
 
-import { mesonConfig, MesonContract, ERC20Contract} from '@mesonfi/config'
+import { mesonConfig, MesonContract, ERC20Contract} from '@mesonfi/base'
 
 import { Rpc } from './Rpc'
 import { Swap } from './Swap'

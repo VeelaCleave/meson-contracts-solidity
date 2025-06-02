@@ -28,7 +28,7 @@ import TronAdaptor from '@mesonfi/sdk/lib/adaptors/tron/TronAdaptor'
 
 import { ExtendedAptosClient, ExtendedCkbClient, ExtendedTonClient } from './providers'
 
-import { mesonConfig, IMesonNetworkDataWithPartner, IMesonTokenDataWithPartner } from '@mesonfi/config'
+import { mesonConfig, IMesonNetworkDataWithPartner, IMesonTokenDataWithPartner } from '@mesonfi/base'
 
 const v0_networks = [...mesonConfig.Networks.V0Mainnets, ...mesonConfig.Networks.V0Testnets] as IMesonNetworkDataWithPartner[]
 

@@ -11,8 +11,8 @@ import { HardhatPluginError } from 'hardhat/plugins'
 import { task } from 'hardhat/config'
 import config from './config.json'
 
-import mainnets from './packages/config/networks/mainnets.json';
-import testnets from './packages/config/networks/testnets.json';
+import mainnets from './packages/base/networks/mainnets.json';
+import testnets from './packages/base/networks/testnets.json';
 
 dotenv.config()
 
@@ -155,6 +155,6 @@ export default {
     ...testnetConnections,
   },
   typechain: {
-    outDir: 'packages/config/types',
+    outDir: 'packages/base/types',
   }
 }
