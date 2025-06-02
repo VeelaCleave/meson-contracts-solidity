@@ -2,7 +2,7 @@ import { MesonNetworkStatus } from '../types';
 
 export class MesonRpcStatusCache {
 
-    private readonly cache = new Map<string, MesonNetworkStatus[]>();
+    protected readonly cache = new Map<string, MesonNetworkStatus[]>();
 
     public isUrlHealthy(networkId: string, url: string): boolean {
         const rpcStatusList = this.cache.get(networkId) || [];

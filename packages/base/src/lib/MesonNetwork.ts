@@ -6,26 +6,27 @@ import {
   IMesonNetwork,
   IMesonNetworkData,
   IMesonNetworkNativeCurrency,
-  MesonAddressFormat
+  MesonAddressFormat,
+  IMesonTokenData
 } from '../types';
 
 import {MesonToken} from './MesonToken';
 
-export class MesonNetwork implements IMesonNetwork {
+export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNetwork {
 
   public static create(data: IMesonNetworkData): MesonNetwork {
-    return new MesonNetwork(data);
+    return new MesonNetwork(data, MesonToken.create);
   }
 
-  public readonly tokens: MesonToken[] = [];
+  public readonly tokens: T[] = [];
 
-  private readonly data: IMesonNetworkData;
+  protected readonly data: IMesonNetworkData;
 
-  private readonly tokenMap: Record<string, MesonToken> = {};
+  protected readonly tokenMap: Record<string, T> = {};
 
-  private constructor(data: IMesonNetworkData) {
+  protected constructor(data: IMesonNetworkData, creator: (network: IMesonNetwork, data: IMesonTokenData) => T) {
     this.data = data;
-    this.initTokens();
+    this.initTokens(creator);
   }
 
   public get id() {
@@ -100,19 +101,19 @@ export class MesonNetwork implements IMesonNetwork {
     return this.tokens.some(t => t.tokenIndex === tokenIndex);
   }
 
-  public getTokenByTokenIndex(tokenIndex: number): MesonToken {
+  public getTokenByTokenIndex(tokenIndex: number): T {
     return this.tokenMap[tokenIndex];
   }
 
-  public getTokensByCategory(category: string): MesonToken[] {
+  public getTokensByCategory(category: string): T[] {
     return this.tokens.filter(t => t.category === category.toLowerCase());
   }
 
-  public getTokenByCategory(category: string): MesonToken | undefined {
+  public getTokenByCategory(category: string): T | undefined {
     return this.getTokensByCategory(category)[0];
   }
 
-  public getCoreToken(): MesonToken | undefined {
+  public getCoreToken(): T | undefined {
     return this.tokens.find(t => t.isCoreToken);
   }
 
@@ -120,10 +121,10 @@ export class MesonNetwork implements IMesonNetwork {
     return this.getCoreToken()?.symbol;
   }
 
-  private initTokens() {
+  protected initTokens(creator: (network: MesonNetwork, data: IMesonTokenData) => T) {
 
     this.data.tokens.forEach(tokenData => {
-      const token = MesonToken.create(this, tokenData);
+      const token = creator(this, tokenData);
       this.tokenMap[token.tokenIndex] = token;
       this.tokens.push(token);
     });

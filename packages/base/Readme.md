@@ -66,10 +66,12 @@ const demo = async () => {
 - mesonBase.getTokenCategory: function to get the token category which is defined in Meson Smart Contract.
 - mesonBase.getTokenTypeFromCategory: function to get the token type from the token category.
 - mesonBase.isAddressFormat: function to check if the provided address format is valid for Meson Smart Contract.
+- mesonBase.isCoreTokenIndex: function to check if the provided token index is a core token index in Meson Smart Contract.
 - mesonBase.initiatorFromAddress: function to get the initiator address from the provided address.
 - mesonBase.fromSwapValue and mesonBase.toSwapValue: functions to convert the swap value between Meson Smart Contract
   and the frontend.
 - mesonBase.getSwapId: function to get the swap ID by combining the initiator address and the encoded swap data.
+- mesonBase.formatSaltHeader and mesonBase.parseSaltHeader: functions to format and parse the salt header for swaps.
 - mesonBase.formatBalance: function to format the balance value to a human-readable string.
 - mesonBase.getIconFromToken: function to get the icon name from the token data, then you can get the token image from
   `https://static.meson.fi/icon/token/${name}.png`
@@ -147,4 +149,5 @@ const tokens = presets.tokens;
 const coreToken = presets.getCoreToken();
 ```
 
-`mesonBase.useNetworks` can be used when you want to create a new instance of `MesonBase`  which is different from the website.
+`mesonBase.useNetworks` can be used when you want to create a new instance of `MesonBase`  which is different from the
+website.

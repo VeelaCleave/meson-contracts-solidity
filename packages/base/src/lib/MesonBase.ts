@@ -1,6 +1,5 @@
 /**
  * @file MesonPresetsManager
- * @author Zong Yu<liuxuanzy@vip.qq.com>
  */
 import MesonAbi from '../../abis/MesonAbi.json';
 import ERC20Abi from '../../abis/ERC20Abi.json';
@@ -12,7 +11,7 @@ import V0Testnets from '../../networks/v0/mainnets.json';
 
 import {
   IMesonNetworkData,
-  IMesonConfig,
+  IMesonPresets,
   IMesonNetworkDataWithPartner,
   IMesonTokenData,
   ContractInterface
@@ -31,10 +30,14 @@ import {
   getSwapId,
   toSwapValue,
   timeout,
-  timer
+  timer,
+  formatSaltHeader,
+  parseSaltHeader,
+  isCoreTokenIndex
 } from '../utils';
 
 import {MesonNetwork} from './MesonNetwork';
+import {MesonPresets} from './MesonPresets';
 import {MesonRpcs} from './MesonRpcs';
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;
@@ -49,6 +52,7 @@ export interface IMesonBaseOptions {
 }
 
 function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
+
   const {
     useTestnet = false,
     disabledChains = [],
@@ -113,8 +117,9 @@ function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
   return networks;
 }
 
-export class MesonBaseManager implements IMesonConfig {
+export class MesonBaseManager extends MesonPresets {
 
+  // region Public Properties
   public readonly Networks: Record<'Mainnets' | 'Testnets' | 'V0Mainnets' | 'V0Testnets', IMesonNetworkDataWithPartner[]> = {
     Mainnets,
     Testnets,
@@ -151,23 +156,20 @@ export class MesonBaseManager implements IMesonConfig {
 
   public readonly getSwapId = getSwapId;
 
+  public readonly formatSaltHeader = formatSaltHeader;
+
+  public readonly parseSaltHeader = parseSaltHeader;
+
+  public readonly isCoreTokenIndex = isCoreTokenIndex;
+
   public readonly timer = timer;
 
   public readonly timeout = timeout;
 
-  private isTestnet = false;
-
-  private networks: MesonNetwork[] = [];
-
-  private networkIdMap: Record<string, MesonNetwork> = {};
-
-  private networkShortCoinTypeMap: Record<string, MesonNetwork> = {};
-
-  private networkChainIdMap: Record<string, MesonNetwork> = {};
+  // endregion Public Properties
 
   constructor(networks: IMesonNetworkData[] = [], useTestnet = false) {
-    this.isTestnet = useTestnet;
-    this.initNetworks(networks);
+    super(networks, MesonNetwork.create, useTestnet);
   }
 
   public use(config: IMesonBaseOptions): void;
@@ -175,20 +177,20 @@ export class MesonBaseManager implements IMesonConfig {
   public use(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): void {
 
     if (Array.isArray(config)) {
-      this.initNetworks(config);
+      this.initNetworks(config, MesonNetwork.create);
       this.isTestnet = useTestnet || false;
       return;
     }
 
     const networks = matchNetworks(config);
 
-    this.initNetworks(networks);
+    this.initNetworks(networks, MesonNetwork.create);
     this.isTestnet = config.useTestnet || false;
   }
 
-  public useNetworks(config: IMesonBaseOptions): IMesonConfig;
-  public useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonConfig;
-  public useNetworks(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonConfig {
+  public useNetworks(config: IMesonBaseOptions): IMesonPresets;
+  public useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonPresets;
+  public useNetworks(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonPresets {
 
     if (Array.isArray(config)) {
       return new MesonBaseManager(config, useTestnet);
@@ -197,74 +199,6 @@ export class MesonBaseManager implements IMesonConfig {
     return new MesonBaseManager(matchNetworks(config), config.useTestnet);
   }
 
-  // region Public Methods
-
-  public get useTestnet(): boolean {
-    return this.isTestnet;
-  }
-
-  public getNetworks(): MesonNetwork[] {
-    return this.networks;
-  }
-
-  public hasNetwork(networkId: string): boolean {
-    return Boolean(this.networkIdMap[networkId]);
-  }
-
-  public hasNetworkByChain(chainId: string): boolean {
-    return Boolean(this.networkChainIdMap[chainId]);
-  }
-
-  public hasNetworkByShortCoinType(shortSlip44: string): boolean {
-    return Boolean(this.networkShortCoinTypeMap[shortSlip44]);
-  }
-
-  public getNetworkByNetworkId(networkId: string): MesonNetwork {
-
-    if (!this.networkIdMap[networkId]) {
-      throw new Error(`Network id = '${networkId}' not found`);
-    }
-
-    return this.networkIdMap[networkId];
-  }
-
-  public getNetworkFromShortCoinType(shortCoinType: string): MesonNetwork {
-
-    if (!this.networkShortCoinTypeMap[shortCoinType]) {
-      throw new Error(`Network shortCoinType = '${shortCoinType}' not found`);
-    }
-
-    return this.networkShortCoinTypeMap[shortCoinType];
-  }
-
-  public getNetworkFromChainId(chainId: string): MesonNetwork {
-
-    if (!this.networkChainIdMap[chainId]) {
-      throw new Error(`Network chainId = '${chainId}' not found`);
-    }
-
-    return this.networkChainIdMap[chainId];
-  }
-
-  // endregion
-
-  private initNetworks(data: IMesonNetworkData[]) {
-
-    this.networks = [];
-    this.networkIdMap = {};
-    this.networkShortCoinTypeMap = {};
-    this.networkChainIdMap = {};
-
-    data.forEach(config => {
-
-      const network = MesonNetwork.create(config);
-
-      this.networkIdMap[network.networkId] = network;
-      this.networkShortCoinTypeMap[network.shortSlip44] = network;
-      this.networkChainIdMap[network.chainId] = network;
-      this.networks.push(network);
-    });
-  }
 }
 
 export const mesonBase = new MesonBaseManager([]);

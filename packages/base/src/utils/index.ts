@@ -10,7 +10,7 @@ import {Base58} from '@ethersproject/basex';
 import {isHexString} from '@ethersproject/bytes';
 
 import {AddressFormat, CategoryTokenMap} from '../const';
-import {MesonAddressFormat, MesonBalance} from '../types';
+import {MesonAddressFormat, IMesonBalance} from '../types';
 
 function getTokenCategory(i: number) {
 
@@ -88,6 +88,15 @@ function isAddressFormat(str: string): str is MesonAddressFormat {
   return AddressFormat.includes(str as MesonAddressFormat);
 }
 
+function isCoreTokenIndex(tokenIndex: number): boolean {
+
+  if (tokenIndex === -1) {
+    return true;
+  }
+
+  return (tokenIndex >= 49 && tokenIndex <= 64) || ((tokenIndex > 190) && ((tokenIndex % 4) === 3));
+}
+
 function timer(ms: number): Promise<void> {
   return new Promise(resolve => {
     const h = setTimeout(() => {
@@ -119,7 +128,7 @@ function getSwapId(encoded: string, initiator: string) {
   return keccak256(packed);
 }
 
-function formatBalance(raw: BigNumberish, decimals = 6): MesonBalance {
+function formatBalance(raw: BigNumberish, decimals = 6): IMesonBalance {
 
   let value = BigNumber.from(raw);
 
@@ -160,7 +169,6 @@ function byteArray2hexStr(byteArray: Uint8Array) {
   return str;
 }
 
-
 function initiatorFromAddress(address: string) {
 
   if (isHexString(address)) {
@@ -181,6 +189,9 @@ export {
   getSwapId,
   toSwapValue,
   fromSwapValue,
+  isCoreTokenIndex,
   timer,
   timeout
 };
+
+export {formatSaltHeader, parseSaltHeader} from './salt';

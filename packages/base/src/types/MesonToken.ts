@@ -3,7 +3,6 @@
  */
 
 import type {AddressFormat} from '../const';
-import {IMesonNetwork} from './MesonNetwork';
 
 export type MesonAddressFormat = (typeof AddressFormat)[number];
 
@@ -29,8 +28,6 @@ export interface IMesonToken extends IMesonTokenData {
   readonly type: string;
   readonly category: string;
   readonly isCoreToken: boolean;
-
-  getNetwork(): IMesonNetwork;
 
   getTokenLink(): string;
 

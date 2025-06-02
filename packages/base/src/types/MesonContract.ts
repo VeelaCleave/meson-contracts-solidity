@@ -27,8 +27,3 @@ export interface JsonFragment {
 }
 
 export type ContractInterface = Array<JsonFragment>;
-
-export type ContractData = {
-  contractName: string;
-  abi: ContractInterface;
-}

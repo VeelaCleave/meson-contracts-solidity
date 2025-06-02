@@ -3,7 +3,7 @@
  */
 import type {BigNumber} from '@ethersproject/bignumber';
 
-export interface MesonBalance {
+export interface IMesonBalance {
   value: BigNumber;
   display: string;
 }

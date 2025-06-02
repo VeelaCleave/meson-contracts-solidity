@@ -1,26 +1,23 @@
 /**
  * @file MesonToken
- * @author Zong Yu<liuxuanzy@vip.qq.com>
  */
 
 
 import {ADDRESS_ONE} from '../const';
-import {IMesonToken, IMesonTokenData} from '../types';
+import {IMesonNetwork, IMesonToken, IMesonTokenData} from '../types';
 import {getTokenCategory, getTokenType} from '../utils';
 
-import type {MesonNetwork} from './MesonNetwork';
+export class MesonToken<T extends IMesonNetwork = IMesonNetwork> implements IMesonToken {
 
-export class MesonToken implements IMesonToken {
-
-  public static create(network: MesonNetwork, data: IMesonTokenData): MesonToken {
+  public static create(network: IMesonNetwork, data: IMesonTokenData): MesonToken {
     return new MesonToken(network, data);
   }
 
-  private readonly network: MesonNetwork;
+  protected readonly network: T;
 
-  private readonly data: IMesonTokenData;
+  protected readonly data: IMesonTokenData;
 
-  private constructor(network: MesonNetwork, data: IMesonTokenData) {
+  protected constructor(network: T, data: IMesonTokenData) {
     this.data = data;
     this.network = network;
   }
@@ -77,10 +74,6 @@ export class MesonToken implements IMesonToken {
 
   public get isCoreToken(): boolean {
     return this.addr === ADDRESS_ONE;
-  }
-
-  public getNetwork() {
-    return this.network;
   }
 
   public getTokenLink() {

@@ -57,11 +57,11 @@ export interface IMesonNetworkData {
 }
 
 
-export interface IMesonNetwork extends Omit<IMesonNetworkData, 'tokens'> {
+export interface IMesonNetwork<T extends IMesonToken = IMesonToken> extends Omit<IMesonNetworkData, 'tokens'> {
 
   readonly networkId: string;
 
-  readonly tokens: IMesonToken[];
+  readonly tokens: T[];
 
   getData(): IMesonNetworkData;
 
@@ -71,13 +71,13 @@ export interface IMesonNetwork extends Omit<IMesonNetworkData, 'tokens'> {
 
   hasToken(tokenIndex: number): boolean;
 
-  getTokenByTokenIndex(tokenIndex: number): IMesonToken;
+  getTokenByTokenIndex(tokenIndex: number): T;
 
-  getTokensByCategory(category: string): IMesonToken[];
+  getTokensByCategory(category: string): T[];
 
-  getTokenByCategory(category: string): IMesonToken | undefined;
+  getTokenByCategory(category: string): T | undefined;
 
-  getCoreToken(): IMesonToken | undefined;
+  getCoreToken(): T | undefined;
 
   getCoreSymbol(): string | undefined;
 }
