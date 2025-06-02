@@ -4,7 +4,7 @@
 
 export * from './MesonToken';
 export * from './MesonNetwork';
-export * from './MesonConfig';
+export * from './MesonPresets';
 export * from './MesonContract';
 export * from './MesonBalance';
 export * from './MesonSalt';
