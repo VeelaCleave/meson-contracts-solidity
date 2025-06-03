@@ -9,7 +9,7 @@
   "scripts": {
     "compile": "hardhat compile --config hardhat.config.ts",
     "build": "hardhat chain --testnet sepolia && hardhat clean && yarn compile",
-    "postbuild": "node scripts/copy-abis.js",
+    "postbuild": "node scripts/copy-abis.js && node scripts/copy-types.js",
     "test": "hardhat test",
     "build:packages": "yarn workspace @mesonfi/base build && yarn workspace @mesonfi/sdk build && yarn workspace @mesonfi/presets build && yarn workspace @mesonfi/clients build",
     "estimate": "hardhat estimate --upgradable true",

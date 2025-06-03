@@ -1,13 +1,16 @@
 const fs = require('fs');
 const path = require('path');
 
-const pairs = [[
-    'artifacts/contracts/Meson.sol/Meson.json',
-    'packages/base/abis/MesonAbi.json'
-], [
-    'artifacts/contracts/test/MockToken.sol/MockToken.json',
-    'packages/base/abis/ERC20Abi.json'
-]];
+const pairs = [
+    [
+        'artifacts/contracts/Meson.sol/Meson.json',
+        'packages/base/abis/MesonAbi.json'
+    ],
+    [
+        'artifacts/contracts/test/MockToken.sol/MockToken.json',
+        'packages/base/abis/ERC20Abi.json'
+    ]
+];
 
 pairs.forEach(([from, to]) => {
 

@@ -6,7 +6,7 @@ import {
   SignedSwapRequest,
   SignedSwapRelease,
 } from '@mesonfi/sdk'
-import { MockToken, MesonSwapTest } from '@mesonfi/base'
+import { MockToken, MesonSwapTest } from '../typechain-types'
 
 import { expect } from './shared/expect'
 import { initiator, poolOwner } from './shared/wallet'

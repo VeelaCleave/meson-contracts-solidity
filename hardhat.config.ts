@@ -153,8 +153,5 @@ export default {
     },
     ...mainnetConnections,
     ...testnetConnections,
-  },
-  typechain: {
-    outDir: 'packages/base/types',
   }
 }

@@ -7,8 +7,9 @@
     "outDir": "dist",
     "resolveJsonModule": true,
     "typeRoots": ["./typechain", "./node_modules/@types"],
+    "skipLibCheck": true
   },
-  "include": ["./scripts", "./test", "./typechain"],
+  "include": ["./scripts", "./test", "./typechain-types"],
   "files": ["./hardhat.config.ts"],
   "ts-node": {
     "transpileOnly": true,

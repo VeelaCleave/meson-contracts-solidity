@@ -1,17 +1,16 @@
 /**
  * @file index
  */
-import {Meson, ERC20} from '../types';
+
+import {type} from 'node:os';
 
 export * from './lib';
 export * from './lib/MesonNetwork';
 export * from './lib/MesonToken';
 export * from './lib/MesonPresets';
 
-export type * from './types';
-export type * from '../types';
+export type * from '../abis/MesonContract';
+export type * from '../abis/ERC20Contract';
+export type * from '../abis/ContractTypes';
 
-export type {
-  Meson as MesonContract,
-  ERC20 as ERC20Contract
-};
+export type * from './types';
