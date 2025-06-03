@@ -1,4 +1,4 @@
-import {  Wallet as ZkWallet, Contract as ZkContract } from 'zksync-web3'
+import { Wallet as ZkWallet, Contract as ZkContract } from 'zksync-web3'
 import ZksyncAdaptor from './ZksyncAdaptor'
 
 export function getWallet(privateKey: string, adaptor: ZksyncAdaptor, Wallet = ZkWallet): ZkWallet {
