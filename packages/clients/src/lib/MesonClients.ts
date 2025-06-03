@@ -2,9 +2,9 @@
  * @file MesonClients
  */
 
+import {IMesonRpcs, mesonBase} from '@mesonfi/base';
 import {MesonClient} from '@mesonfi/sdk';
 import presets, {MesonPresets} from '@mesonfi/presets';
-import {MesonRpcs} from './MesonRpcs';
 
 export type WebSocketConstructor = new (url: string) => WebSocket;
 
@@ -24,7 +24,7 @@ export class MesonClientManager {
 
   private WebSocketConstructor?: WebSocketConstructor;
 
-  private rpcs: MesonRpcs | null = null;
+  private rpcs: IMesonRpcs | null = null;
 
   public getClient(networkId: string, force = false): MesonClient {
 
@@ -41,7 +41,7 @@ export class MesonClientManager {
     return client;
   }
 
-  public getRpcs(): MesonRpcs {
+  public getRpcs(): IMesonRpcs {
 
     if (!this.rpcs) {
       throw new Error('call init method first');
@@ -60,7 +60,7 @@ export class MesonClientManager {
     if (rpcManagerURL !== this.rpcManagerURL) {
 
       this.rpcManagerURL = rpcManagerURL;
-      this.rpcs = new MesonRpcs(rpcManagerURL);
+      this.rpcs = new mesonBase.Rpcs(rpcManagerURL);
 
       await this.refreshAllRpcStatus();
     }
