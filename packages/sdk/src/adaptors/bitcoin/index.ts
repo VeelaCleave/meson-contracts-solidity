@@ -3,7 +3,7 @@ import { ECPairFactory } from 'ecpair'
 import * as btclib from 'bitcoinjs-lib'
 import ecc from '@bitcoinerlab/secp256k1'
 
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 
 import { Swap } from '../../Swap'
 import BtcAdaptor from './BtcAdaptor'
@@ -99,7 +99,7 @@ export function getContract(address: string, abi, adaptor: BtcAdaptor) {
             const swap = Swap.decode(args[0])
             if (prop === 'directRelease') {
               const [_encoded, _r, _yParityAndS, _initiator, recipient] = args
-              const swapId = mesonBase.getSwapId(_encoded, _initiator)
+              const swapId = meson.getSwapId(_encoded, _initiator)
               return await (adaptor as BtcWallet).sendTransaction({
                 swapId,
                 to: recipient,

@@ -3,7 +3,7 @@
  */
 import {Meson, ERC20} from '../types';
 
-export * from './lib/MesonBase';
+export * from './lib';
 export * from './lib/MesonNetwork';
 export * from './lib/MesonToken';
 export * from './lib/MesonPresets';

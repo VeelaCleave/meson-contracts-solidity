@@ -7,7 +7,7 @@ import {
 } from '@ckb-lumos/lumos'
 import { blockchain, hexify, Uint128LE } from '@ckb-lumos/lumos/codec'
 
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 
 import { Swap } from '../../Swap'
 import CkbAdaptor from './CkbAdaptor'
@@ -113,7 +113,7 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
     }
 
     if (!cells.length) {
-      const swapId = mesonBase.getSwapId(encoded, initiator)
+      const swapId = meson.getSwapId(encoded, initiator)
       const refCell = await _findRefCell(swapId)
       if (!refCell) {
         return { locked: { until: 0 } }
@@ -162,7 +162,7 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
 
   const _buildRefCells = async (encoded: string, initiator: string) => {
     const swap = Swap.decode(encoded)
-    const swapId = mesonBase.getSwapId(encoded, initiator)
+    const swapId = meson.getSwapId(encoded, initiator)
     const shardId = swapId.substring(0, 4)
     const sig = swapId.substring(4, 6)
     const startTs = Math.floor(Date.now() / 30000) * 30 - 300

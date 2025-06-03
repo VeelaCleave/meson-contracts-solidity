@@ -6,7 +6,7 @@ import {
   config,
 } from '@ckb-lumos/lumos'
 
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 const JOYID_CODE_HASH = {
@@ -157,7 +157,7 @@ export default class CkbAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        mesonBase.timer(timeout * 1000).then(() => {
+        meson.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

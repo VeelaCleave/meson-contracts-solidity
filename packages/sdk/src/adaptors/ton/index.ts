@@ -6,7 +6,7 @@ import TonAdaptor from './TonAdaptor'
 import TonWallet, { TonExtWallet } from './TonWallet'
 import { Swap } from '../../Swap'
 import { storeTokenTransfer } from './types'
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 
 export function getWallet(_key: string = '', adaptor: TonAdaptor, Wallet = TonWallet): TonWallet {
   if (!_key) {
@@ -157,7 +157,7 @@ export function getContract(address: string, abi, adaptor: TonAdaptor) {
             const swap = Swap.decode(args[0])
             if (prop === 'directRelease') {
               const [_encoded, _r, _yParityAndS, _initiator, recipient] = args
-              const swapId = mesonBase.getSwapId(_encoded, _initiator)
+              const swapId = meson.getSwapId(_encoded, _initiator)
               const outTokenAddress = await _getTokenAddress(swap.outToken)
               const txData = await _buildTransfer(outTokenAddress, adaptor.address, recipient, swap.receive)
               return await adaptor.sendTransaction({ swapId, ...txData })

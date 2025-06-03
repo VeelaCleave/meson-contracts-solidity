@@ -2,7 +2,7 @@
  * @file MesonClients
  */
 
-import {IMesonRpcs, mesonBase} from '@mesonfi/base';
+import { IMesonRpcs, meson } from '@mesonfi/base';
 import {MesonClient} from '@mesonfi/sdk';
 import presets, {MesonPresets} from '@mesonfi/presets';
 
@@ -60,7 +60,7 @@ export class MesonClientManager {
     if (rpcManagerURL !== this.rpcManagerURL) {
 
       this.rpcManagerURL = rpcManagerURL;
-      this.rpcs = new mesonBase.Rpcs(rpcManagerURL);
+      this.rpcs = new meson.Rpcs(rpcManagerURL);
 
       await this.refreshAllRpcStatus();
     }

@@ -201,4 +201,4 @@ export class MesonBaseManager extends MesonPresets {
 
 }
 
-export const mesonBase = new MesonBaseManager([]);
+export const meson = new MesonBaseManager([]);

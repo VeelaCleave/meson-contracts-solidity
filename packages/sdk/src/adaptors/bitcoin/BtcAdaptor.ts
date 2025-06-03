@@ -2,7 +2,7 @@ import fetch from 'cross-fetch'
 import { BigNumber } from 'ethers'
 import * as btclib from 'bitcoinjs-lib'
 
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 import type BtcClient from './BtcClient'
 
@@ -154,7 +154,7 @@ export default class BtcAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        mesonBase.timer(timeout * 1000).then(() => {
+        meson.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

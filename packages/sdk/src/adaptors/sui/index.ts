@@ -4,7 +4,7 @@ import { Transaction as SuiTransaction } from '@mysten/sui/transactions'
 
 import memoize from 'lodash/memoize'
 
-import { mesonBase } from '@mesonfi/base'
+import { meson } from '@mesonfi/base'
 import { Swap } from '../../Swap'
 import SuiAdaptor from './SuiAdaptor'
 import SuiWallet, { SuiExtWallet } from './SuiWallet'
@@ -326,7 +326,7 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
             } else if (prop === 'getLockedSwap') {
               const storeG = await getStoreG()
               const swap = Swap.decode(args[0])
-              const swapId = mesonBase.getSwapId(swap.encoded, args[1])
+              const swapId = meson.getSwapId(swap.encoded, args[1])
               const result = await getDynamicFieldValue(storeG.locked_swaps, { type: 'vector<u8>', value: _arrayify(swapId) })
               if (!result) {
                 return { until: 0 } // never locked

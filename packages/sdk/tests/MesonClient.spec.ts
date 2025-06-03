@@ -3,7 +3,7 @@ import chaiAsPromised from 'chai-as-promised'
 
 import { solidity, MockProvider } from 'ethereum-waffle';
 import { Wallet, ContractFactory, utils, constants } from 'ethers'
-import { Meson, MockToken} from '@mesonfi/base'
+import { Meson, MockToken } from '@mesonfi/base'
 import MesonAbi from '../../../artifacts/contracts/Meson.sol/Meson.json';
 import ERC20Abi from '../../../artifacts/contracts/test/MockToken.sol/MockToken.json'
 
