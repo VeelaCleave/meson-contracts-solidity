@@ -1,43 +1,42 @@
 /**
  * @file MesonPresetsManager
  */
-import MesonAbi from '../../abis/MesonAbi.json';
 import ERC20Abi from '../../abis/ERC20Abi.json';
+import MesonAbi from '../../abis/MesonAbi.json';
+import Mainnets from '../../networks/mainnets.json';
 
 import Testnets from '../../networks/testnets.json';
-import Mainnets from '../../networks/mainnets.json';
 import V0Mainnets from '../../networks/v0/mainnets.json';
 import V0Testnets from '../../networks/v0/mainnets.json';
-
-import {
-  IMesonNetworkData,
-  IMesonPresets,
-  IMesonNetworkDataWithPartner,
-  IMesonTokenData,
-  ContractInterface
-} from '../types';
 import * as CONSTANTS from '../const';
 
 import {
+  ContractInterface,
+  IMesonNetworkData,
+  IMesonNetworkDataWithPartner,
+  IMesonPresets,
+  IMesonTokenData
+} from '../types';
+
+import {
+  formatBalance,
+  formatSaltHeader,
+  fromSwapValue,
+  getIconFromToken,
+  getSwapId,
+  getTokenCategory,
   getTokenType,
   getTokenTypeFromCategory,
-  getIconFromToken,
-  isAddressFormat,
-  getTokenCategory,
-  fromSwapValue,
-  formatBalance,
   initiatorFromAddress,
-  getSwapId,
-  toSwapValue,
+  isAddressFormat,
+  isCoreTokenIndex,
+  parseSaltHeader,
   timeout,
   timer,
-  formatSaltHeader,
-  parseSaltHeader,
-  isCoreTokenIndex
+  toSwapValue
 } from '../utils';
-
-import {MesonNetwork} from './MesonNetwork';
 import {MesonPresets} from './MesonPresets';
+
 import {MesonRpcs} from './MesonRpcs';
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;
@@ -117,7 +116,8 @@ function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
   return networks;
 }
 
-export class MesonBaseManager extends MesonPresets {
+
+export class MesonBaseManager {
 
   // region Public Properties
   public readonly Networks: Record<'Mainnets' | 'Testnets' | 'V0Mainnets' | 'V0Testnets', IMesonNetworkDataWithPartner[]> = {
@@ -168,37 +168,16 @@ export class MesonBaseManager extends MesonPresets {
 
   // endregion Public Properties
 
-  constructor(networks: IMesonNetworkData[] = [], useTestnet = false) {
-    super(networks, MesonNetwork.create, useTestnet);
-  }
-
-  public use(config: IMesonBaseOptions): void;
-  public use(networks?: IMesonNetworkData[], useTestnet?: boolean): void;
-  public use(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): void {
-
-    if (Array.isArray(config)) {
-      this.initNetworks(config, MesonNetwork.create);
-      this.isTestnet = useTestnet || false;
-      return;
-    }
-
-    const networks = matchNetworks(config);
-
-    this.initNetworks(networks, MesonNetwork.create);
-    this.isTestnet = config.useTestnet || false;
-  }
-
   public useNetworks(config: IMesonBaseOptions): IMesonPresets;
   public useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonPresets;
   public useNetworks(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonPresets {
 
     if (Array.isArray(config)) {
-      return new MesonBaseManager(config, useTestnet);
+      return MesonPresets.create(config, useTestnet);
     }
 
-    return new MesonBaseManager(matchNetworks(config), config.useTestnet);
+    return MesonPresets.create(matchNetworks(config), config.useTestnet);
   }
-
 }
 
-export const meson = new MesonBaseManager([]);
+export const meson = new MesonBaseManager();

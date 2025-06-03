@@ -12,6 +12,10 @@ import {MesonNetwork} from './MesonNetwork';
 
 export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMesonPresets {
 
+  public static create(networks: IMesonNetworkData[], useTestnet = false): MesonPresets {
+    return new MesonPresets(networks, MesonNetwork.create, useTestnet);
+  }
+
   protected isTestnet = false;
 
   protected networks: T[] = [];

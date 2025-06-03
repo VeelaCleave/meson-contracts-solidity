@@ -23,23 +23,9 @@ yarn add @mesonfi/base
 Notice: the minimum version of `@mesonfi/base` is `1.27.1`, you must use other meson packages with the same version or
 higher.
 
-## Base Usage
+## Usage
 
-If you only want to use `@mesonfi/base` in your project without custom network or token configuration, you can use it
-like this:
-
-```javascript
-import { meson } from '@mesonfi/base';
-
-meson.timer(10 * 1000).then(async () => {
-    const type = meson.getTokenType(33);
-    const category = meson.getTokenCategory(33);
-    const MeonAbi = meson.ABI.Meson;
-})
-
-```
-
-below are all the available classes and functions in `@mesonfi/base`:
+you can use all the available classes and functions in `@mesonfi/base` directly:
 
 ### Presets (ABI & Networks)
 
@@ -59,6 +45,26 @@ below are all the available classes and functions in `@mesonfi/base`:
 
 ### Helper Functions
 
+- meson.useNetworks: this function will create a new MesonBase instance with your custom networks and tokens.
+
+```javascript
+import {meson} from '@mesonfi/base';
+
+// this is the default config for explorer and backend.
+const presets = meson.useNetworks({
+    useTestnet: false,
+    v0: false,
+    withDisabled: true,
+    disabledChains: [],
+    allowEmptyTokens: true,
+});
+
+// After you can
+const networks = presets.getNetworks();
+const network = presets.getNetworkByNetworkId('eth');
+const tokens = presets.tokens;
+const coreToken = presets.getCoreToken();
+```
 - meson.getTokenType: function to get the token type which is defined in Meson Smart Contract.
 - meson.getTokenCategory: function to get the token category which is defined in Meson Smart Contract.
 - meson.getTokenTypeFromCategory: function to get the token type from the token category.
@@ -81,7 +87,7 @@ below are all the available classes and functions in `@mesonfi/base`:
 
 ```javascript
 
-import { meson } from '@mesonfi/base';
+import {meson} from '@mesonfi/base';
 
 const demo = async () => {
 
@@ -92,62 +98,3 @@ const demo = async () => {
     console.log(rpcs.getAllHealthyRpcStatus());
 }
 ```
-
-## Advanced Usage
-
-`@mesonfi/base` also provides a toolkit for manage networks and tokens, which provides more flexibility for your project
-including: helper functions, network or token maps and TypeScript support.
-
-### Customize your Networks and Tokens
-
-To customize your networks and tokens, you have 2 ways:
-
-- use `meson.use`: this function will replace the default networks and tokens with your custom ones.
-
-```javascript
-
-import { meson } from '@mesonfi/base';
-
-// this is the default config for meson website
-meson.use({
-    useTestnet: false,
-    v0: false,
-    withDisabled: false,
-    disabledChains: [],
-    allowEmptyTokens: false,
-    networkMatcher: (partner) => {
-        return !partner || partner.startsWith('^');
-    }
-});
-
-// After you can
-const networks = meson.getNetworks();
-const network = meson.getNetworkByNetworkId('eth');
-const tokens = network.tokens;
-const coreToken = network.getCoreToken();
-```
-
-- use `meson.useNetworks`: this function will create a new MesonBase instance with your custom networks and tokens.
-
-```javascript
-
-import { meson } from '@mesonfi/base';
-
-// this is the default config for explorer and backend.
-const presets = meson.useNetworks({
-    useTestnet: false,
-    v0: false,
-    withDisabled: true,
-    disabledChains: [],
-    allowEmptyTokens: true,
-});
-
-// After you can
-const networks = presets.getNetworks();
-const network = presets.getNetworkByNetworkId('eth');
-const tokens = presets.tokens;
-const coreToken = presets.getCoreToken();
-```
-
-`meson.useNetworks` can be used when you want to create a new instance of `MesonBase`  which is different from the
-website.
