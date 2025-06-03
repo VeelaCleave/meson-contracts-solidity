@@ -1,4 +1,5 @@
 const fs = require('fs');
+const path = require('path');
 
 const pairs = [[
     'artifacts/contracts/Meson.sol/Meson.json',
@@ -14,6 +15,12 @@ pairs.forEach(([from, to]) => {
     const json = JSON.parse(content);
 
     const result = JSON.stringify({contractName: json.contractName, abi: json.abi}, null, 2);
+
+    const dirName = path.dirname(to);
+
+    if(!fs.existsSync(dirName)) {
+        fs.mkdirSync(dirName, {recursive: true});
+    }
 
     fs.writeFileSync(to, result, 'utf-8');
 });
