@@ -19,10 +19,6 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "baseUrl": "./",
-    "typeRoots": [
-      "../node_modules/@types",
-      "../types"
-    ],
     "skipLibCheck": true,
     "incremental": true,
     "isolatedModules": true
