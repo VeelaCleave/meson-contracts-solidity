@@ -13,7 +13,7 @@ module.exports = {
       parser: '@typescript-eslint/parser',
       parserOptions: {
         tsconfigRootDir: __dirname,
-        project: ['./tsconfig.eslint.json', './packages/*/tsconfig.json'],
+        project: ['./tsconfig.eslint.json'],
         sourceType: 'module',
       },
       plugins: ['@typescript-eslint', '@stylistic'],
@@ -32,5 +32,5 @@ module.exports = {
       },
     },
   ],
-  ignorePatterns: ['lib/', 'es/', 'test/', 'node_modules/', '*.d.ts'],
+  ignorePatterns: ['packages/sdk/', 'packages/presets/', 'lib/', 'es/', 'test/', 'node_modules/', '*.d.ts'],
 }

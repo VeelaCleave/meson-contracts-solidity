@@ -6,6 +6,8 @@ export interface JsonFragmentType {
   readonly name?: string
   readonly indexed?: boolean
   readonly type?: string
+  // must use any to match ethers.js types
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly internalType?: any
   readonly components?: readonly JsonFragmentType[]
 }

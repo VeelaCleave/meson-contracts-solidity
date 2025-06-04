@@ -7,7 +7,7 @@ import Mainnets from '../../networks/mainnets.json'
 
 import Testnets from '../../networks/testnets.json'
 import V0Mainnets from '../../networks/v0/mainnets.json'
-import V0Testnets from '../../networks/v0/mainnets.json'
+import V0Testnets from '../../networks/v0/testnets.json'
 
 import {
   ContractInterface,
@@ -61,8 +61,6 @@ function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
       disabled,
       addressFormat,
       tokens: list,
-      metadata,
-      nativeCurrency,
       ...extra
     } = network
 
