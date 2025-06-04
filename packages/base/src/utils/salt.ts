@@ -2,9 +2,9 @@
  * @file formatSaltHeader
  */
 
-import {IMesonSaltHeader} from '../types';
+import { IMesonSaltHeader } from '../types'
 
-const getKeys = Object.keys as <T>(obj: T) => Array<keyof T>;
+const getKeys = Object.keys as <T>(obj: T) => (keyof T)[]
 
 const MESONFI_SALT_HEADER_DATA: Record<Exclude<keyof IMesonSaltHeader, 'trackId'>, number> = {
   notToContract: 0x8000,
@@ -16,29 +16,27 @@ const MESONFI_SALT_HEADER_DATA: Record<Exclude<keyof IMesonSaltHeader, 'trackId'
   amountToShare: 0x0200,
   usePointsToWaiveServiceFee: 0x0100,
   withReward: 0x0080,
-  newFormatCoreToken: 0x0010
-};
+  newFormatCoreToken: 0x0010,
+}
 
-export function formatSaltHeader(data: IMesonSaltHeader): string {
+export function formatSaltHeader (data: IMesonSaltHeader): string {
+  const { trackId } = data
 
-  const {trackId} = data;
-
-  let salt = 0;
+  let salt = 0
 
   getKeys(MESONFI_SALT_HEADER_DATA).forEach(key => {
     if (data[key]) {
-      salt |= MESONFI_SALT_HEADER_DATA[key];
+      salt |= MESONFI_SALT_HEADER_DATA[key]
     }
-  });
+  })
 
-  salt |= trackId;
+  salt |= trackId
 
-  return '0x' + salt.toString(16).padStart(4, '0');
+  return '0x' + salt.toString(16).padStart(4, '0')
 }
 
-export function parseSaltHeader(saltHeader: string): IMesonSaltHeader {
-
-  const saltNumber = parseInt(saltHeader.slice(2, 6), 16);
+export function parseSaltHeader (saltHeader: string): IMesonSaltHeader {
+  const saltNumber = parseInt(saltHeader.slice(2, 6), 16)
 
   return {
     notToContract: !!(saltNumber & MESONFI_SALT_HEADER_DATA.notToContract),
@@ -51,6 +49,6 @@ export function parseSaltHeader(saltHeader: string): IMesonSaltHeader {
     usePointsToWaiveServiceFee: !!(saltNumber & MESONFI_SALT_HEADER_DATA.usePointsToWaiveServiceFee),
     withReward: !!(saltNumber & MESONFI_SALT_HEADER_DATA.withReward),
     newFormatCoreToken: !!(saltNumber & MESONFI_SALT_HEADER_DATA.newFormatCoreToken),
-    trackId: saltNumber & 0x000f
-  };
+    trackId: saltNumber & 0x000f,
+  }
 }

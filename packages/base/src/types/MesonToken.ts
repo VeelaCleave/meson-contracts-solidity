@@ -2,42 +2,41 @@
  * @file MesonToken
  */
 
-import type {AddressFormat} from '../const';
+import type { AddressFormat } from '../const'
 
 export type MesonAddressFormat = (typeof AddressFormat)[number];
 
 export interface IMesonTokenData {
 
-  tokenIndex: number;
+  tokenIndex: number
 
-  symbol: string;
+  symbol: string
 
-  name: string;
+  name: string
 
-  icon?: string;
+  icon?: string
 
-  addr: string;
+  addr: string
 
-  decimals: number;
+  decimals: number
 
-  link?: string;
+  link?: string
 }
 
 export interface IMesonToken extends IMesonTokenData {
 
-  readonly type: string;
-  readonly category: string;
-  readonly isCoreToken: boolean;
+  readonly type: string
+  readonly category: string
+  readonly isCoreToken: boolean
 
-  getTokenLink(): string;
+  getTokenLink(): string
 
-  getAddressLink(): string;
+  getAddressLink(): string
 }
 
 export interface IMesonTokenDataWithPartner extends IMesonTokenData {
 
-  disabled?: boolean;
+  disabled?: boolean
 
-  partner?: string;
+  partner?: string
 }
-

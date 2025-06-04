@@ -1,64 +1,61 @@
 /**
  * @file MesonPresetsManager
  */
-import ERC20Abi from '../../abis/ERC20Abi.json';
-import MesonAbi from '../../abis/MesonAbi.json';
-import Mainnets from '../../networks/mainnets.json';
+import ERC20Abi from '../../abis/ERC20Abi.json'
+import MesonAbi from '../../abis/MesonAbi.json'
+import Mainnets from '../../networks/mainnets.json'
 
-import Testnets from '../../networks/testnets.json';
-import V0Mainnets from '../../networks/v0/mainnets.json';
-import V0Testnets from '../../networks/v0/mainnets.json';
-
+import Testnets from '../../networks/testnets.json'
+import V0Mainnets from '../../networks/v0/mainnets.json'
+import V0Testnets from '../../networks/v0/mainnets.json'
 
 import {
   ContractInterface,
   IMesonNetworkData,
   IMesonNetworkDataWithPartner,
   IMesonPresets,
-  IMesonTokenData
-} from '../types';
+  IMesonTokenData,
+} from '../types'
 
-import {isAddressFormat} from '../utils';
-import {MesonPresets} from './MesonPresets';
+import { isAddressFormat } from '../utils'
+import { MesonPresets } from './MesonPresets'
 
-export * as CONSTANTS from '../const';
+export * as CONSTANTS from '../const'
 
-export * from '../utils';
+export * from '../utils'
 
-export {MesonPresets} from './MesonPresets';
+export { MesonPresets } from './MesonPresets'
 
-export {MesonRpcs as Rpcs} from './MesonRpcs';
+export { MesonRpcs as Rpcs } from './MesonRpcs'
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;
 
 export interface IMesonBaseOptions {
-  useTestnet?: boolean;
-  v0?: boolean;
-  withDisabled?: boolean;
-  disabledChains?: string[];
-  allowEmptyTokens?: boolean;
-  networkMatcher?: MesonPartnerMatcher;
+  useTestnet?: boolean
+  v0?: boolean
+  withDisabled?: boolean
+  disabledChains?: string[]
+  allowEmptyTokens?: boolean
+  networkMatcher?: MesonPartnerMatcher
 }
 
-function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
-
+function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
   const {
     useTestnet = false,
     disabledChains = [],
     networkMatcher = () => true,
     allowEmptyTokens = false,
     withDisabled = false,
-    v0
-  } = options;
+    v0,
+  } = options
 
-  const v1Data: IMesonNetworkDataWithPartner[] = useTestnet ? Testnets : Mainnets;
-  const v0Data: IMesonNetworkDataWithPartner[] = useTestnet ? V0Testnets : V0Mainnets;
-  const data = v0 ? v0Data : v1Data;
+  const v1Data: IMesonNetworkDataWithPartner[] = useTestnet ? Testnets : Mainnets
+  const v0Data: IMesonNetworkDataWithPartner[] = useTestnet ? V0Testnets : V0Mainnets
+  const data = v0 ? v0Data : v1Data
 
-  const networks: IMesonNetworkData[] = [];
+  const networks: IMesonNetworkData[] = []
 
   data.forEach(network => {
-
     const {
       id,
       disabled,
@@ -67,64 +64,61 @@ function matchNetworks(options: IMesonBaseOptions): IMesonNetworkData[] {
       metadata,
       nativeCurrency,
       ...extra
-    } = network;
+    } = network
 
     if ((disabled && !withDisabled) || !isAddressFormat(addressFormat) || disabledChains.includes(id)) {
-      return;
+      return
     }
 
-    const tokens: IMesonTokenData[] = [];
+    const tokens: IMesonTokenData[] = []
 
     list.forEach(token => {
-
       const {
         disabled: tokenDisabled,
         partner,
         ...tokenData
-      } = token;
+      } = token
 
       if ((tokenDisabled && !withDisabled) || !networkMatcher(partner)) {
-        return;
+        return
       }
 
-      tokens.push(tokenData);
-    });
-
+      tokens.push(tokenData)
+    })
 
     if (!tokens.length && !allowEmptyTokens) {
-      return;
+      return
     }
 
     networks.push({
       ...extra,
       id,
       addressFormat,
-      tokens
-    });
-  });
+      tokens,
+    })
+  })
 
-  return networks;
+  return networks
 }
 
 export const Networks: Record<'Mainnets' | 'Testnets' | 'V0Mainnets' | 'V0Testnets', IMesonNetworkDataWithPartner[]> = {
   Mainnets,
   Testnets,
   V0Mainnets,
-  V0Testnets
-};
+  V0Testnets,
+}
 
 export const ABI: Record<'Meson' | 'ERC20', ContractInterface> = {
   Meson: MesonAbi.abi,
-  ERC20: ERC20Abi.abi
-};
+  ERC20: ERC20Abi.abi,
+}
 
 export function useNetworks(config: IMesonBaseOptions): IMesonPresets;
 export function useNetworks(networks?: IMesonNetworkData[], useTestnet?: boolean): IMesonPresets;
-export function useNetworks(config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonPresets {
-
+export function useNetworks (config: IMesonBaseOptions | IMesonNetworkData[] = [], useTestnet?: boolean): IMesonPresets {
   if (Array.isArray(config)) {
-    return MesonPresets.create(config, useTestnet);
+    return MesonPresets.create(config, useTestnet)
   }
 
-  return MesonPresets.create(matchNetworks(config), config.useTestnet);
+  return MesonPresets.create(matchNetworks(config), config.useTestnet)
 }

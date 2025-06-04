@@ -1,9 +1,9 @@
 /**
  * @file MesonBalance
  */
-import type {BigNumber} from '@ethersproject/bignumber';
+import type { BigNumber } from '@ethersproject/bignumber'
 
 export interface IMesonBalance {
-  value: BigNumber;
-  display: string;
+  value: BigNumber
+  display: string
 }

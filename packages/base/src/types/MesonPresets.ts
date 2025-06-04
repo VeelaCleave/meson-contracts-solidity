@@ -2,23 +2,23 @@
  * @file MesonConfig
  */
 
-import {IMesonNetwork} from './MesonNetwork';
+import { IMesonNetwork } from './MesonNetwork'
 
 export interface IMesonPresets<T extends IMesonNetwork = IMesonNetwork> {
 
-  readonly useTestnet: boolean;
+  readonly useTestnet: boolean
 
-  getNetworks(): T[];
+  getNetworks(): T[]
 
-  hasNetwork(networkId: string): boolean;
+  hasNetwork(networkId: string): boolean
 
-  hasNetworkByChain(chainId: string): boolean;
+  hasNetworkByChain(chainId: string): boolean
 
-  hasNetworkByShortCoinType(shortSlip44: string): boolean;
+  hasNetworkByShortCoinType(shortSlip44: string): boolean
 
-  getNetworkByNetworkId(networkId: string): T;
+  getNetworkByNetworkId(networkId: string): T
 
-  getNetworkFromShortCoinType(shortCoinType: string): T;
+  getNetworkFromShortCoinType(shortCoinType: string): T
 
-  getNetworkFromChainId(chainId: string): T;
+  getNetworkFromChainId(chainId: string): T
 }

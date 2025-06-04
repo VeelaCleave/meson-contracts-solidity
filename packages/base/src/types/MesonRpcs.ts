@@ -1,19 +1,19 @@
 /**
  * @file MesonBalance
  */
-import {MesonNetworkStatus} from './MesonNetwork';
+import { MesonNetworkStatus } from './MesonNetwork'
 
 export interface IMesonRpcs {
 
-  isUrlHealthy(networkId: string, url: string): boolean;
+  isUrlHealthy(networkId: string, url: string): boolean
 
-  hasHealthyRpc(networkId: string): boolean;
+  hasHealthyRpc(networkId: string): boolean
 
-  getHealthyRpcStatus(networkId: string): MesonNetworkStatus[];
+  getHealthyRpcStatus(networkId: string): MesonNetworkStatus[]
 
-  getAllHealthyRpcStatus(): Record<string, MesonNetworkStatus[]>;
+  getAllHealthyRpcStatus(): Record<string, MesonNetworkStatus[]>
 
-  refreshAllRpcStatus(): Promise<void>;
+  refreshAllRpcStatus(): Promise<void>
 
-  fetchRpcs(): Promise<Record<string, MesonNetworkStatus[]>>;
+  fetchRpcs(): Promise<Record<string, MesonNetworkStatus[]>>
 }

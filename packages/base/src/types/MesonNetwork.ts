@@ -2,105 +2,104 @@
  * @file MesonNetwork
  */
 
-import {IMesonToken, IMesonTokenData, IMesonTokenDataWithPartner, MesonAddressFormat} from './MesonToken';
+import { IMesonToken, IMesonTokenData, IMesonTokenDataWithPartner, MesonAddressFormat } from './MesonToken'
 
 export interface IMesonNetworkNativeCurrency {
 
-  symbol: string;
+  symbol: string
 
-  decimals: number;
+  decimals: number
 
-  name?: string;
+  name?: string
 
-  icon?: string;
+  icon?: string
 }
 
 export interface IMesonNetworkMetadata {
-  tx_hash_siglock?: string;
-  tx_hash_refcell?: string;
-  tx_hash_joyid?: string;
-  tx_hash_xudt?: string;
-  code_hash_refcell?: string;
-  code_hash_xudt?: string;
-  pools?: Array<Array<number | string>>;
+  tx_hash_siglock?: string
+  tx_hash_refcell?: string
+  tx_hash_joyid?: string
+  tx_hash_xudt?: string
+  code_hash_refcell?: string
+  code_hash_xudt?: string
+  pools?: (number | string)[][]
 }
 
 export interface IMesonNetworkData {
 
-  id: string;
+  id: string
 
-  name: string;
+  name: string
 
-  alias: string;
+  alias: string
 
-  chainId: string;
+  chainId: string
 
-  explorer?: string;
+  explorer?: string
 
-  slip44: string;
+  slip44: string
 
-  shortSlip44: string;
+  shortSlip44: string
 
-  addressFormat: MesonAddressFormat;
+  addressFormat: MesonAddressFormat
 
-  url: string;
+  url: string
 
-  mesonAddress: string;
+  mesonAddress: string
 
-  nativeCurrency?: IMesonNetworkNativeCurrency;
+  nativeCurrency?: IMesonNetworkNativeCurrency
 
-  extensions: string[];
+  extensions: string[]
 
-  metadata?: IMesonNetworkMetadata;
+  metadata?: IMesonNetworkMetadata
 
-  tokens: IMesonTokenData[];
+  tokens: IMesonTokenData[]
 }
-
 
 export interface IMesonNetwork<T extends IMesonToken = IMesonToken> extends Omit<IMesonNetworkData, 'tokens'> {
 
-  readonly networkId: string;
+  readonly networkId: string
 
-  readonly tokens: T[];
+  readonly tokens: T[]
 
-  getData(): IMesonNetworkData;
+  getData(): IMesonNetworkData
 
-  supportExtension(extensionType: string): boolean;
+  supportExtension(extensionType: string): boolean
 
-  getMesonAddressLink(): string;
+  getMesonAddressLink(): string
 
-  hasToken(tokenIndex: number): boolean;
+  hasToken(tokenIndex: number): boolean
 
-  getTokenByTokenIndex(tokenIndex: number): T;
+  getTokenByTokenIndex(tokenIndex: number): T
 
-  getTokensByCategory(category: string): T[];
+  getTokensByCategory(category: string): T[]
 
-  getTokenByCategory(category: string): T | undefined;
+  getTokenByCategory(category: string): T | undefined
 
-  getCoreToken(): T | undefined;
+  getCoreToken(): T | undefined
 
-  getCoreSymbol(): string | undefined;
+  getCoreSymbol(): string | undefined
 }
 
 export interface IMesonNetworkDataWithPartner extends Omit<IMesonNetworkData, 'tokens' | 'addressFormat'> {
 
-  disabled?: boolean;
+  disabled?: boolean
 
-  addressFormat: string;
+  addressFormat: string
 
-  uctAddress?: string;
+  uctAddress?: string
 
-  tokens: IMesonTokenDataWithPartner[];
+  tokens: IMesonTokenDataWithPartner[]
 }
 
 export interface MesonNetworkStatus {
-  networkId: string;
-  current?: boolean;
-  url: string;
-  healthy: boolean;
-  latency?: number;
-  error?: string;
-  lastBlockNumber?: string;
-  lastBlockTimestamp?: string;
-  gasPrice?: string;
+  networkId: string
+  current?: boolean
+  url: string
+  healthy: boolean
+  latency?: number
+  error?: string
+  lastBlockNumber?: string
+  lastBlockTimestamp?: string
+  gasPrice?: string
 }

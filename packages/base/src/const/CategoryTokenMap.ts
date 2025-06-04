@@ -57,5 +57,5 @@ export const CategoryTokenMap: Record<number, string> = {
   251: 'bnb',
   252: 'eth',
   254: 'eth',
-  255: 'eth'
-};
+  255: 'eth',
+}

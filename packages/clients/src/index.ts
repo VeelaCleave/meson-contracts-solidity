@@ -2,8 +2,8 @@
  * @file index
  */
 
-import {MesonClientManager} from './lib/MesonClients';
+import { MesonClientManager } from './lib/MesonClients'
 
-export * from './lib/MesonClients';
+export * from './lib/MesonClients'
 
-export const mesonClientManager = new MesonClientManager();
+export const mesonClientManager = new MesonClientManager()
