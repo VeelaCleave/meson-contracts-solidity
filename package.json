@@ -121,6 +121,7 @@
     "@openzeppelin/contracts": "^4.7.2",
     "@openzeppelin/contracts-upgradeable": "^4.7.2",
     "@openzeppelin/hardhat-upgrades": "^1.20.0",
+    "@stylistic/eslint-plugin": "^4.4.0",
     "@swc/core": "^1.2.224",
     "@swc/helpers": "^0.4.3",
     "@typechain/ethers-v5": "^10.1.0",
@@ -128,8 +129,15 @@
     "@types/chai": "^4.3.3",
     "@types/mocha": "^9.1.1",
     "@types/node": "^22.13.11",
+    "@typescript-eslint/eslint-plugin": "^8.33.1",
+    "@typescript-eslint/parser": "^8.33.1",
     "chai": "^4.3.6",
     "dotenv": "^16.0.1",
+    "eslint": "^8.57.1",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-promise": "^6.6.0",
     "ethereum-waffle": "^4.0.4",
     "ethers": "^5.7.2",
     "got": "^11.8.5",
@@ -150,5 +158,6 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }
