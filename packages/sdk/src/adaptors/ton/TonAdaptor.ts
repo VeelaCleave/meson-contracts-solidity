@@ -111,7 +111,7 @@ export default class TonAdaptor implements IAdaptor {
     const { decoded_op_name, decoded_body } = transaction.in_msg
 
     let messageList
-    if (decoded_op_name === 'wallet_signed_v4') {
+    if (decoded_op_name === 'wallet_signed_v3' || decoded_op_name === 'wallet_signed_v4') {
       messageList = decoded_body.payload.map(a => a.message)
     } else if (decoded_op_name === 'wallet_signed_external_v5_r1') {
       messageList = decoded_body.actions.map(a => a.msg)
