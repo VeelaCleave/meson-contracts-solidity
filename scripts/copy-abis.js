@@ -1,19 +1,28 @@
-const fs = require('fs');
+const fs = require('fs')
+const path = require('path')
 
-const pairs = [[
+const pairs = [
+  [
     'artifacts/contracts/Meson.sol/Meson.json',
-    'packages/config/abis/MesonAbi.json'
-], [
+    'packages/base/abis/MesonAbi.json',
+  ],
+  [
     'artifacts/contracts/test/MockToken.sol/MockToken.json',
-    'packages/config/abis/ERC20Abi.json'
-]];
+    'packages/base/abis/ERC20Abi.json',
+  ],
+]
 
 pairs.forEach(([from, to]) => {
+  const content = fs.readFileSync(from, 'utf-8')
+  const json = JSON.parse(content)
 
-    const content = fs.readFileSync(from, 'utf-8');
-    const json = JSON.parse(content);
+  const result = JSON.stringify({ contractName: json.contractName, abi: json.abi }, null, 2)
 
-    const result = JSON.stringify({contractName: json.contractName, abi: json.abi}, null, 2);
+  const dirName = path.dirname(to)
 
-    fs.writeFileSync(to, result, 'utf-8');
-});
+  if (!fs.existsSync(dirName)) {
+    fs.mkdirSync(dirName, { recursive: true })
+  }
+
+  fs.writeFileSync(to, result, 'utf-8')
+})

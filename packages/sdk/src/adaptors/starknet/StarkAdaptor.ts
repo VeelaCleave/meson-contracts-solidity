@@ -5,7 +5,7 @@ import {
   type RPC,
 } from 'starknet'
 
-import { timer } from '../../utils'
+import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 import AbiERC20 from './abi/ERC20.json'
@@ -110,7 +110,7 @@ export default class StarkAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        timer(timeout * 1000).then(() => {
+        meson.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

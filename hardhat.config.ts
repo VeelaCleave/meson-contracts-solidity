@@ -1,3 +1,4 @@
+/* eslint-disable no-template-curly-in-string, @typescript-eslint/no-require-imports */
 import '@typechain/hardhat'
 import '@nomiclabs/hardhat-waffle'
 import '@nomiclabs/hardhat-ethers'
@@ -11,13 +12,13 @@ import { HardhatPluginError } from 'hardhat/plugins'
 import { task } from 'hardhat/config'
 import config from './config.json'
 
-import mainnets from './packages/config/networks/mainnets.json';
-import testnets from './packages/config/networks/testnets.json';
+import mainnets from './packages/base/networks/mainnets.json'
+import testnets from './packages/base/networks/testnets.json'
 
 dotenv.config()
 
 const {
-  INFURA_API_KEY = ''
+  INFURA_API_KEY = '',
 } = process.env
 
 const mainnetConnections = Object.fromEntries(
@@ -30,7 +31,7 @@ const mainnetConnections = Object.fromEntries(
       timeout: 0,
       gas: 'auto',
       gasMultiplier: 1.1,
-    }])
+    }]),
 )
 const testnetConnections = Object.fromEntries(
   testnets
@@ -40,7 +41,7 @@ const testnetConnections = Object.fromEntries(
       zksync: item.id.startsWith('zksync'),
       ethNetwork: 'goerli',
       timeout: 0,
-    }])
+    }]),
 )
 
 task('chain', 'Switch chain-specific config for Meson')
@@ -57,16 +58,17 @@ task('estimate', 'Estimate gas usage for Meson')
   .addParam('upgradable', 'If using MesonUpgradable', 'false')
   .setAction(async taskArgs => {
     if (!['true', 'false'].includes(taskArgs.upgradable)) {
-      throw new HardhatPluginError(`The '--upgradable' parameter can only be 'true' or 'false'`)
+      throw new HardhatPluginError('The \'--upgradable\' parameter can only be \'true\' or \'false\'')
     }
     const estimateGas = require('./scripts/estimate-gas')
     await estimateGas(taskArgs.upgradable === 'true')
   })
 
-async function _switchNetwork(taskArgs: any) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function _switchNetwork (taskArgs: any) {
   const networkId = taskArgs.mainnet || taskArgs.testnet
   if (networkId === 'local') {
-    throw new HardhatPluginError(`Network id cannot be 'local'`)
+    throw new HardhatPluginError('Network id cannot be \'local\'')
   }
   const testnetMode = !taskArgs.mainnet
   const setChainConfig = require('./scripts/config/set-chain-config')
@@ -80,7 +82,7 @@ task('deploy', 'Deploy Meson contract')
   .addParam('upgradable', 'If using MesonUpgradable', 'false')
   .setAction(async taskArgs => {
     if (!['true', 'false'].includes(taskArgs.upgradable)) {
-      throw new HardhatPluginError(`The '--upgradable' parameter can only be 'true' or 'false'`)
+      throw new HardhatPluginError('The \'--upgradable\' parameter can only be \'true\' or \'false\'')
     }
 
     const { network, testnetMode } = await _switchNetwork(taskArgs)
@@ -91,7 +93,7 @@ task('deploy', 'Deploy Meson contract')
 task('upgrade', 'Upgrade Meson contract')
   .addParam('mainnet', 'Mainnet network id', '')
   .addParam('testnet', 'Testnet network id', '')
-  .setAction(async (taskArgs, hre) => {
+  .setAction(async (taskArgs) => {
     const { network } = await _switchNetwork(taskArgs)
     const upgrade = require('./scripts/upgrade')
     await upgrade(network)
@@ -109,7 +111,7 @@ task('pool', 'Perform pool operation')
 task('uct', 'Run UCT script')
   .addParam('mainnet', 'Mainnet network id', '')
   .addParam('testnet', 'Testnet network id', '')
-  .setAction(async (taskArgs, hre) => {
+  .setAction(async (taskArgs) => {
     const { network } = await _switchNetwork(taskArgs)
     const uct = require('./scripts/uct')
     await uct(network)
@@ -154,7 +156,4 @@ export default {
     ...mainnetConnections,
     ...testnetConnections,
   },
-  typechain: {
-    outDir: 'packages/config/types',
-  }
 }

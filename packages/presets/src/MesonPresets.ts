@@ -28,77 +28,43 @@ import TronAdaptor from '@mesonfi/sdk/lib/adaptors/tron/TronAdaptor'
 
 import { ExtendedAptosClient, ExtendedCkbClient, ExtendedTonClient } from './providers'
 
-import { MesonAbi, testnets, mainnets, v0_testnets, v0_mainnets } from '@mesonfi/config'
+import { meson, IMesonNetworkDataWithPartner, IMesonTokenDataWithPartner } from '@mesonfi/base'
 
-const v0_networks = [...v0_mainnets, ...v0_testnets] as PresetNetwork[]
-
-const ADDRESS_ONE = '0x0000000000000000000000000000000000000001'
-
-export interface PresetToken {
-  addr: string
-  name?: string
-  symbol: string
-  icon?: string
-  decimals: number
-  tokenIndex: number
-  disabled?: boolean
-}
-
-export interface PresetNetwork {
-  id: string
-  disabled?: boolean
-  name: string
-  chainId: string,
-  slip44: string
-  shortSlip44: string
-  extensions?: string[]
-  addressFormat: string
-  url?: string
-  explorer?: string
-  mesonAddress: string
-  metadata?: any
-  uctAddress?: string
-  nativeCurrency?: {
-    name?: string
-    symbol: string
-    decimals: number
-  }
-  tokens: PresetToken[]
-}
+const v0_networks = [...meson.Networks.V0Mainnets, ...meson.Networks.V0Testnets] as IMesonNetworkDataWithPartner[]
 
 export class MesonPresets {
-  private _networks: PresetNetwork[] | undefined
+  private _networks: IMesonNetworkDataWithPartner[] | undefined
   private _cache: Map<string, MesonClient>
 
-  constructor(networks?: PresetNetwork[]) {
+  constructor(networks?: IMesonNetworkDataWithPartner[]) {
     this._networks = networks
     this._cache = new Map()
   }
 
   useTestnet(testnet) {
-    this._networks = testnet ? testnets : mainnets
+    this._networks = testnet ? meson.Networks.Testnets : meson.Networks.Mainnets
   }
 
-  getAllNetworks(includeDisabled?: boolean): PresetNetwork[] {
-    return (this._networks || mainnets as PresetNetwork[]).filter(n => n.url && (includeDisabled || !n.disabled))
+  getAllNetworks(includeDisabled?: boolean): IMesonNetworkDataWithPartner[] {
+    return (this._networks || meson.Networks.Mainnets as IMesonNetworkDataWithPartner[]).filter(n => n.url && (includeDisabled || !n.disabled))
   }
 
-  getNetwork(id: string): PresetNetwork {
+  getNetwork(id: string): IMesonNetworkDataWithPartner {
     const networks = this.getAllNetworks(true)
     return networks.find(item => item.id === id)
   }
 
-  getNetworkFromShortCoinType(shortCoinType: string): PresetNetwork {
+  getNetworkFromShortCoinType(shortCoinType: string): IMesonNetworkDataWithPartner {
     const networks = this.getAllNetworks(true)
     return networks.find(item => item.shortSlip44 === shortCoinType)
   }
 
-  getNetworkFromChainId(chainId: string): PresetNetwork {
+  getNetworkFromChainId(chainId: string): IMesonNetworkDataWithPartner {
     const networks = this.getAllNetworks(true)
     return networks.find(item => item.chainId === chainId)
   }
 
-  getTokensForNetwork(networkId: string, includeDisabled?: boolean): PresetToken[] {
+  getTokensForNetwork(networkId: string, includeDisabled?: boolean): IMesonTokenDataWithPartner[] {
     const network = this.getNetwork(networkId)
     if (!network) {
       return []
@@ -106,12 +72,12 @@ export class MesonPresets {
     return network.tokens.filter(t => t.addr && (includeDisabled || !t.disabled))
   }
 
-  getToken(networkId: string, tokenIndex: number): PresetToken {
+  getToken(networkId: string, tokenIndex: number): IMesonTokenDataWithPartner {
     const tokens = this.getTokensForNetwork(networkId, true)
     return tokens?.find(t => t.tokenIndex === tokenIndex)
   }
 
-  _getV0Token(networkId: string, tokenIndex: number): PresetToken {
+  _getV0Token(networkId: string, tokenIndex: number): IMesonTokenDataWithPartner {
     const network = v0_networks.find(n => n.id === networkId)
     if (!network) {
       return
@@ -149,20 +115,20 @@ export class MesonPresets {
 
   getTokenByCategory (networkId: string, category = '') {
     const tokens = this.getTokensForNetwork(networkId)
-    return tokens?.find(t => MesonClient.tokenCategory(t.tokenIndex) === category.toLowerCase())
+    return tokens?.find(t => meson.getTokenCategory(t.tokenIndex) === category.toLowerCase())
   }
 
   getTokenCategory(networkId: string, tokenIndex: number) {
-    return MesonClient.tokenCategory(tokenIndex)
+    return meson.getTokenCategory(tokenIndex)
   }
 
   getCoreSymbol(networkId: string) {
     const tokens = this.getTokensForNetwork(networkId)
-    return tokens?.find(t => t.addr === ADDRESS_ONE)?.symbol
+    return tokens?.find(t => t.addr === meson.CONSTANTS.ADDRESS_ONE)?.symbol
   }
 
   getNetworkToken(shortCoinType: string, tokenIndex: number, v: string = 'v1'):
-    { network: PresetNetwork; token?: any }
+    { network: IMesonNetworkDataWithPartner; token?: any }
   {
     const network = this.getNetworkFromShortCoinType(shortCoinType)
     if (!network) {
@@ -191,7 +157,7 @@ export class MesonPresets {
       throw new Error(`Unsupported network: ${id}`)
     }
     this.disposeMesonClient(id)
-    const instance = adaptors.getContract(network.mesonAddress, MesonAbi.abi, adaptor)
+    const instance = adaptors.getContract(network.mesonAddress, meson.ABI.Meson, adaptor)
     const mesonClient = new MesonClient(instance, network.shortSlip44)
     this._cache.set(id, mesonClient)
     return mesonClient

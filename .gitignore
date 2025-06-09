@@ -1,5 +1,4 @@
 .DS_Store
-.vscode
 
 node_modules
 /.openzeppelin
@@ -17,3 +16,4 @@ node_modules
 .npmrc
 .idea
 tsconfig.tsbuildinfo
+/typechain-types

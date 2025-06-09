@@ -2,7 +2,7 @@ import { BigNumber, BigNumberish, utils } from 'ethers'
 import { Account as AptosAccount, Ed25519PrivateKey } from '@aptos-labs/ts-sdk'
 import memoize from 'lodash/memoize'
 
-import { getSwapId } from '../../utils'
+import { meson } from '@mesonfi/base'
 import { Swap } from '../../Swap'
 import AptosAdaptor from './AptosAdaptor'
 import AptosWallet, { AptosExtWallet } from './AptosWallet'
@@ -297,7 +297,7 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
               const result = await readTable(generalStore.locked_swaps.handle, {
                 key_type: 'vector<u8>',
                 value_type: `${address}::MesonStates::LockedSwap`,
-                key: getSwapId(Swap.decode(args[0]).encoded, args[1])
+                key: meson.getSwapId(Swap.decode(args[0]).encoded, args[1])
               }) as any
               if (!result) {
                 return { until: 0 } // never locked

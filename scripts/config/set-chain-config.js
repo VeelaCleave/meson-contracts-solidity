@@ -1,8 +1,8 @@
 const path = require('path')
 const fs = require('fs')
 
-const mainnetsPath = path.join(__dirname, '../../packages/config/networks/mainnets.json')
-const testnetsPath = path.join(__dirname, '../../packages/config/networks/testnets.json')
+const mainnetsPath = path.join(__dirname, '../../packages/base/networks/mainnets.json')
+const testnetsPath = path.join(__dirname, '../../packages/base/networks/testnets.json')
 
 const testnets = require(testnetsPath);
 const presets = require(mainnetsPath);

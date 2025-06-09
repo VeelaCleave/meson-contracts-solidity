@@ -3,7 +3,7 @@ import { Address } from '@ton/core'
 import { TonClient } from '@ton/ton'
 import { HttpClient, Api as TonApi, Trace } from 'tonapi-sdk-js'
 
-import { timer } from '../../utils'
+import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
 
 export default class TonAdaptor implements IAdaptor {
@@ -98,7 +98,7 @@ export default class TonAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        timer(timeout * 1000).then(() => {
+        meson.timer(timeout * 1000).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })
@@ -111,7 +111,7 @@ export default class TonAdaptor implements IAdaptor {
     const { decoded_op_name, decoded_body } = transaction.in_msg
 
     let messageList
-    if (decoded_op_name === 'wallet_signed_v4') {
+    if (decoded_op_name === 'wallet_signed_v3' || decoded_op_name === 'wallet_signed_v4') {
       messageList = decoded_body.payload.map(a => a.message)
     } else if (decoded_op_name === 'wallet_signed_external_v5_r1') {
       messageList = decoded_body.actions.map(a => a.msg)

@@ -23,7 +23,7 @@ import {
 import memoize from 'lodash/memoize'
 import bs58 from 'bs58'
 
-import { getSwapId } from '../../utils'
+import { meson } from '@mesonfi/base'
 import { Swap } from '../../Swap'
 import SolanaAdaptor from './SolanaAdaptor'
 import SolanaWallet, { SolanaExtWallet } from './SolanaWallet'
@@ -365,7 +365,7 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               return await _getPostedSwap(encoded)
             } else if (prop === 'getLockedSwap') {
               const encoded = Swap.decode(args[0]).encoded
-              const swapId = getSwapId(encoded, args[1])
+              const swapId = meson.getSwapId(encoded, args[1])
               const store = _getStore([STORE_PREFIX.LOCKED_SWAP, Buffer.from(swapId.substring(2), 'hex')])
               const info = await adaptor.client.getAccountInfo(store.pubkey)
               if (!info) {
@@ -639,7 +639,7 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
                 const tokenAddr = await _getTokenAddr(swap.outToken)
-                const swapId = getSwapId(swap.encoded, initiator)
+                const swapId = meson.getSwapId(swap.encoded, initiator)
                 const poolIndex = await _poolOfAuthorizedAddr(signerPubkey.toString())
                 return await call(15, {
                   data: [
@@ -660,7 +660,7 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
                 })
               } else if (prop === 'unlock') {
                 const [_, initiator] = args
-                const swapId = getSwapId(swap.encoded, initiator)
+                const swapId = meson.getSwapId(swap.encoded, initiator)
                 const poolIndex = await _poolOfAuthorizedAddr(signerPubkey.toString())
                 return await call(16, {
                   data: [
@@ -676,9 +676,9 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               } else if (prop === 'release') {
                 const [_, r, yParityAndS, initiator, recipient] = args
                 const tokenAddr = await _getTokenAddr(swap.outToken)
-                const swapId = getSwapId(swap.encoded, initiator)
+                const swapId = meson.getSwapId(swap.encoded, initiator)
                 const taRecipient = _getTokenAccount(tokenAddr, recipient)
-                
+
                 const extraInstructions = []
                 try {
                   await getAccount(adaptor.client, taRecipient.pubkey, undefined, TOKEN_PROGRAM_ID)
@@ -719,7 +719,7 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               } else if (prop === 'directRelease') {
                 const [_, r, yParityAndS, initiator, recipient] = args
                 const tokenAddr = await _getTokenAddr(swap.outToken)
-                const swapId = getSwapId(swap.encoded, initiator)
+                const swapId = meson.getSwapId(swap.encoded, initiator)
                 const poolIndex = await _poolOfAuthorizedAddr(signerPubkey.toString())
                 const taRecipient = _getTokenAccount(tokenAddr, recipient)
 

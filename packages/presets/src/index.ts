@@ -1,8 +1,9 @@
+
 import presets from './MesonPresets'
 
-export { PresetNetwork, PresetToken, MesonPresets } from './MesonPresets'
+export { MesonPresets } from './MesonPresets'
 export { CustomFeeHttpProvider, CustomFeeWsProvider } from './CustomFeeProvider'
 
-export { mainnets, testnets } from '@mesonfi/config'
+export type { IMesonNetworkDataWithPartner as  PresetNetwork, IMesonTokenDataWithPartner as PresetToken} from '@mesonfi/base'
 
 export default presets

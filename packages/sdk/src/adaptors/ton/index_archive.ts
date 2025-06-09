@@ -1,13 +1,11 @@
 import { keyPairFromSecretKey } from '@ton/crypto'
 import TonAdaptor from "./TonAdaptor";
-import TonWallet, { TonExtWallet } from "./TonWallet";
+import TonWallet from "./TonWallet";
 import { BigNumber, BigNumberish } from 'ethers';
-import { Swap } from '../../Swap';
 import { beginCell, Dictionary, Address as TonAddress, toNano, TupleBuilder } from '@ton/core';
 import { memoize } from 'lodash';
 import { storeModifySupportToken, storeProxyTokenTransfer, storeProxyTokenTransferWithSwapid, storeTokenTransfer } from './types';
 import { parseEther } from 'ethers/lib/utils';
-import { getSwapId } from '../../utils';
 
 function getContractOld(address: string, abi, adaptor: TonAdaptor) {
   const metadata = (<any>adaptor.client).metadata || {}

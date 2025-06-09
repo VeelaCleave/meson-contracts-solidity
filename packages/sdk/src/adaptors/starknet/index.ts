@@ -7,7 +7,7 @@ import {
   Contract as StarkContract,
 } from 'starknet'
 
-import { getSwapId } from '../../utils'
+import { meson } from '@mesonfi/base'
 import StarkAdaptor from './StarkAdaptor'
 import StarkWallet, { StarkExtWallet } from './StarkWallet'
 import AbiMeson from './abi/Meson.json'
@@ -128,7 +128,7 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
             if (prop === 'getLockedSwap') {
               const initiator = args.pop()
               const encoded = args.pop()
-              args.push(getSwapId(encoded, initiator))
+              args.push(meson.getSwapId(encoded, initiator))
             }
 
             const result = await starkContract[prop](...args)

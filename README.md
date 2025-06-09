@@ -9,7 +9,7 @@ This repo includes Meson's smart contracts in Solidity for deployment to multipl
 
 Run `yarn` to install the project dependencies. Because the contracts of Meson need to be deployed on different chains, this project provides a script to switch current chain. Before the first time of compilation, run `yarn hardhat chain --testnet ropsten` to initialize contracts to Ropsten testnet. This command will copy the config file `MesonConfig.sol` to `contracts/utils` folder and set system invariants for the selected chain.
 
-You can also run `yarn hardhat chain --testnet [id]` or `yarn hardhat chain --mainnet [id]` to switch the project to other chains. See `packages/config/networks/testnets.json` and `packages/config/networks/mainnets.json` for available chains and their respective id's.
+You can also run `yarn hardhat chain --testnet [id]` or `yarn hardhat chain --mainnet [id]` to switch the project to other chains. See `packages/base/networks/testnets.json` and `packages/base/networks/mainnets.json` for available chains and their respective id's.
 
 ### Run tests
 
@@ -33,15 +33,15 @@ The deployment process consists of the following steps
 
 1. Copy the config file `MesonConfig.sol` to `contracts/utils` folder and set up system invariants based on the selected network, and whether it is a testnet or mainnet;
 2. Build Meson smart contracts;
-3. Read initialization parameters (supported tokens) from `@mesonfi/config`;
+3. Read initialization parameters (supported tokens) from `@mesonfi/base`;
 4. Deploy the upgradable version of Meson with signer given by environment variables;
-5. Write the address of deployed contract back to `@mesonfi/config`.
+5. Write the address of deployed contract back to `@mesonfi/base`.
 
-See the actual deploy scripts located in `scripts/deploy.js`. The connection config to different blockchains are given by the `@mesonfi/config` sdk in the `packages/config/networks/testnets.json` and `packages/config/networks/mainnets.json` files.
+See the actual deploy scripts located in `scripts/deploy.js`. The connection config to different blockchains are given by the `@mesonfi/base` sdk in the `packages/base/networks/testnets.json` and `packages/base/networks/mainnets.json` files.
 
 ### Constructor parameters
 
-Meson use a whitelist for supported stablecoins (`address[] supportedTokens`), which are specified on first deployment as the constructor parameter. The deploy script will read tokens from `@mesonfi/config` and set them for each chain.
+Meson use a whitelist for supported stablecoins (`address[] supportedTokens`), which are specified on first deployment as the constructor parameter. The deploy script will read tokens from `@mesonfi/base` and set them for each chain.
 
 ## Become a Liquidity Provider
 
