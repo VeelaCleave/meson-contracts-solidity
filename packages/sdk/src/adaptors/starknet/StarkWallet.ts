@@ -4,10 +4,14 @@ import {
   CallData,
   ec,
   hash,
+  constants,
+  CairoCustomEnum,
+  CairoOption,
+  CairoOptionVariant,
 } from 'starknet'
 import StarkAdaptor from './StarkAdaptor'
 
-const OZ_ACCOUNT_CLASSHASH = '0x4c6d6cf894f8bc96bb9c525e6853e5483177841f7388f74a46cfda6f028c755'
+const AX_ACCOUNT_CLASSHASH = '0x036078334509b514626504edc9fb252328d1a240e4e948bef8d0c08dff45927f'
 
 export default class StarkWallet extends StarkAdaptor {
   readonly #privateKey: string
@@ -21,14 +25,17 @@ export default class StarkWallet extends StarkAdaptor {
     if (opt.privateKey) {
       this.#privateKey = opt.privateKey
       this.publicKey = ec.starkCurve.getStarkKey(opt.privateKey)
-      this.#calldata = CallData.compile({ publicKey: this.publicKey })
+      this.#calldata = CallData.compile({
+        owner: new CairoCustomEnum({ Starknet: { pubkey: this.publicKey } }),
+        guardian: new CairoOption(CairoOptionVariant.None),
+      })
       this.address = utils.hexZeroPad(hash.calculateContractAddressFromHash(
         this.publicKey,
-        OZ_ACCOUNT_CLASSHASH,
+        AX_ACCOUNT_CLASSHASH,
         this.#calldata,
         0
       ), 32)
-      this.account = new StarkAccount(adaptor.client, this.address, opt.privateKey)
+      this.account = new StarkAccount(adaptor.client, this.address, opt.privateKey, undefined, constants.TRANSACTION_VERSION.V3)
     } else if (opt.account) {
       this.account = opt.account
       this.address = utils.hexZeroPad(this.account.address, 32)
@@ -37,8 +44,9 @@ export default class StarkWallet extends StarkAdaptor {
 
   async deploy() {
     const tx = await this.account.deployAccount({
-      classHash: OZ_ACCOUNT_CLASSHASH,
+      classHash: AX_ACCOUNT_CLASSHASH,
       constructorCalldata: this.#calldata,
+      contractAddress: this.address,
       addressSalt: this.publicKey,
     })
     return {

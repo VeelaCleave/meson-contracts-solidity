@@ -6,6 +6,7 @@ import {
   Account as StarkAccount,
   Contract as StarkContract,
 } from 'starknet'
+import memoize from 'lodash/memoize'
 
 import { meson } from '@mesonfi/base'
 import StarkAdaptor from './StarkAdaptor'
@@ -125,10 +126,14 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
             if (args.length > method.inputs.length) {
               options = args.pop()
             }
-            if (prop === 'getLockedSwap') {
+            if (prop === 'balanceOf') {
+              return BigNumber.from(await starkContract.balance_of(...args))
+            } else if (prop === 'getLockedSwap') {
               const initiator = args.pop()
               const encoded = args.pop()
               args.push(meson.getSwapId(encoded, initiator))
+            } else if (prop === 'serviceFeeCollected') {
+              return BigNumber.from(0)
             }
 
             const result = await starkContract[prop](...args)
@@ -210,11 +215,11 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
 }
 
 function _bigintToString(num: bigint) {
-  return utils.toUtf8String(utils.arrayify(`0x${num.toString(16)}`))
+  return utils.toUtf8String(utils.arrayify(utils.hexlify(num)))
 }
 
 function _bigintToHex(num: bigint, length?: number) {
-  const hex = `0x${num.toString(16)}`
+  const hex = utils.hexlify(num)
   return length ? utils.hexZeroPad(hex, length) : hex
 }
 

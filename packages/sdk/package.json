@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/sdk",
-  "version": "1.27.2-rc.1",
+  "version": "1.28.0-rc.1",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -19,7 +19,7 @@
     "prepare": "yarn build"
   },
   "peerDependencies": {
-    "@mesonfi/base": "^1.27.2-rc.1"
+    "@mesonfi/base": "^1.28.0-rc.1"
   },
   "dependencies": {
     "@aptos-labs/ts-sdk": "1.35.0",
@@ -37,7 +37,7 @@
     "ecpair": "^2.1.0",
     "ethers": "5.7.2",
     "lodash": "^4.17.21",
-    "starknet": "^5.24.3",
+    "starknet": "6.24.1",
     "tonapi-sdk-js": "2.0.3",
     "tronweb": "5.2.0",
     "tweetnacl": "1.0.3",

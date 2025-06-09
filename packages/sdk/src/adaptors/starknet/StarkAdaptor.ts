@@ -2,8 +2,8 @@ import { BigNumber, type providers } from 'ethers'
 import {
   type RpcProvider as StarkProvider,
   Contract as StarkContract,
-  type RPC,
 } from 'starknet'
+import * as RPCSPEC07 from 'starknet-types-07'
 
 import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
@@ -12,6 +12,7 @@ import AbiERC20 from './abi/ERC20.json'
 import parseCalldata from './parse'
 
 const ETH_ADDRESS = '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7'
+const STRK_ADDRESS = '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d'
 
 export default class StarkAdaptor implements IAdaptor {
   #client: StarkProvider | any
@@ -20,7 +21,7 @@ export default class StarkAdaptor implements IAdaptor {
 
   constructor(client: StarkProvider) {
     this.#client = client
-    this._coreToken = new StarkContract(AbiERC20, ETH_ADDRESS, client)
+    this._coreToken = new StarkContract(AbiERC20, STRK_ADDRESS, client)
   }
 
   get client() {
@@ -49,11 +50,11 @@ export default class StarkAdaptor implements IAdaptor {
   }
 
   async getTransactionCount(addr: string) {
-    await this.client.getNonceForAddress(addr)
+    return await this.client.getNonceForAddress(addr)
   }
 
   async getBalance(addr: string) {
-    const balance = await this._coreToken.balanceOf(addr)
+    const balance = await this._coreToken.balance_of(addr)
     return BigNumber.from(balance)
   }
 
@@ -63,7 +64,7 @@ export default class StarkAdaptor implements IAdaptor {
   }
 
   async getLogs(filter: providers.Filter) {
-    const eventFilter: RPC.EventFilter = {
+    const eventFilter: RPCSPEC07.EventFilter = {
       from_block: { block_number: Number(filter.fromBlock) },
       to_block: { block_number: Number(filter.toBlock) },
       address: filter.address,
@@ -124,7 +125,7 @@ function _wrapStarknetEvent(raw) {
   return raw
 }
 
-function _wrapStarknetBlock(raw: RPC.BlockWithTxs | RPC.BlockWithTxHashes) {
+function _wrapStarknetBlock(raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxHashes) {
   if (!('block_hash' in raw)) {
     return
   }
@@ -137,26 +138,30 @@ function _wrapStarknetBlock(raw: RPC.BlockWithTxs | RPC.BlockWithTxHashes) {
   }
 }
 
-function _wrapStarknetTx(raw: RPC.TransactionWithHash) {
+function _wrapStarknetTx(raw: RPCSPEC07.TransactionWithHash) {
   if (!raw?.transaction_hash) {
     return
   }
   const { transaction_hash, type, version } = raw
-  if (type === 'INVOKE' && version === '0x1') {
-    const { max_fee, sender_address, calldata } = raw
-    const parsed = parseCalldata(calldata)
-    return {
-      blockHash: 'n/a',
-      hash: transaction_hash,
-      from: sender_address,
-      to: parsed[0].to,
-      value: '0',
-      input: parsed,
-    }
+  if (type !== 'INVOKE') {
+    return
+  }
+  if (version !== '0x1' && version !== '0x3') {
+    return
+  }
+  const { sender_address, calldata } = raw
+  const parsed = parseCalldata(calldata)
+  return {
+    blockHash: 'n/a',
+    hash: transaction_hash,
+    from: sender_address,
+    to: parsed[0].to,
+    value: '0',
+    input: parsed,
   }
 }
 
-function _wrapStarknetReceipt(raw: RPC.TransactionReceipt) {
+function _wrapStarknetReceipt(raw: RPCSPEC07.TransactionReceipt) {
   const {
     transaction_hash,
     actual_fee,
