@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/clients",
-  "version": "1.27.2-alpha.4",
+  "version": "1.27.2-rc.1",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -17,11 +17,11 @@
     "prepare": "npm run build"
   },
   "peerDependencies": {
-    "@mesonfi/base": "^1.27.2-alpha.1"
+    "@mesonfi/base": "^1.27.2-rc.1"
   },
   "dependencies": {
-    "@mesonfi/sdk": "^1.27.2-alpha.1",
-    "@mesonfi/presets": "^1.27.2-alpha.1"
+    "@mesonfi/sdk": "^1.27.2-rc.1",
+    "@mesonfi/presets": "^1.27.2-rc.1"
   },
   "files": [
     "lib",
