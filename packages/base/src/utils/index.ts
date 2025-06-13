@@ -163,10 +163,10 @@ function byteArray2hexStr (byteArray: Uint8Array) {
 
 function initiatorFromAddress (address: string) {
   if (isHexString(address)) {
-    return address
+    return address.toLowerCase()
   }
 
-  return '0x' + byteArray2hexStr(Base58.decode(address))
+  return '0x' + byteArray2hexStr(Base58.decode(address)).substring(2, 42).toLowerCase()
 }
 
 export {
