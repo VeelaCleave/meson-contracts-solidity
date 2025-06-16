@@ -40,7 +40,7 @@ function getTokenType (tokenIndex: number, pod = false) {
     return 'matic'
   }
 
-  if (tokenIndex === 194 || tokenIndex === 195) {
+  if (tokenIndex >= 192 && tokenIndex <= 195) {
     return 'm'
   }
 
