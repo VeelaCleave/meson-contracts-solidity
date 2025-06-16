@@ -4227,5 +4227,35 @@
         "tokenIndex": 1
       }
     ]
+  },
+  {
+    "id": "plume",
+    "name": "Plume",
+    "alias": "PLUME",
+    "chainId": "0x18232",
+    "slip44": "0x80018232",
+    "shortSlip44": "0x8232",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.plume.org",
+    "explorer": "https://explorer.plume.org",
+    "nativeCurrency": {
+      "name": "PLUME",
+      "symbol": "PLUME",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "Plume USD",
+        "symbol": "pUSD",
+        "decimals": 6,
+        "addr": "0xdddD73F5Df1F0DC31373357beAC77545dC5A6f3F",
+        "tokenIndex": 7
+      }
+    ]
   }
 ]

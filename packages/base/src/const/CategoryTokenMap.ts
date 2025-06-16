@@ -6,6 +6,7 @@ export const CategoryTokenMap: Record<number, string> = {
   2: 'usdt',
   3: 'busd',
   4: 'usdc',
+  7: 'pusd',
   9: 'usdc',
   10: 'usdt',
   17: 'usdc',
