@@ -155,6 +155,14 @@
         "addr": "0x004e9c3ef86bc1ca1f0bb5c7662861ee93350568",
         "tokenIndex": 114,
         "partner": "free"
+      },
+      {
+        "name": "Fire Bitcoin",
+        "symbol": "FBTC",
+        "decimals": 8,
+        "addr": "0xC96dE26018A54D51c097160568752c4E3BD6C364",
+        "tokenIndex": 116,
+        "partner": "free"
       }
     ]
   },
@@ -316,6 +324,14 @@
         "decimals": 9,
         "addr": "0xBC855f68bCe67CDC9EeA416211Dc7Edf05a72a57",
         "tokenIndex": 124,
+        "partner": "free"
+      },
+      {
+        "name": "MemeCore",
+        "symbol": "M",
+        "decimals": 18,
+        "addr": "0x22b1458e780F8fA71E2F84502cEe8B5A3cc731Fa",
+        "tokenIndex": 194,
         "partner": "free"
       }
     ]
@@ -4225,6 +4241,14 @@
         "decimals": 6,
         "addr": "0x552791BE94B679cd0CeFB35c8AB0364973ACB37f",
         "tokenIndex": 1
+      },
+      {
+        "name": "M",
+        "symbol": "M",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 195,
+        "partner": "free"
       }
     ]
   },
@@ -4255,6 +4279,14 @@
         "decimals": 6,
         "addr": "0xdddD73F5Df1F0DC31373357beAC77545dC5A6f3F",
         "tokenIndex": 7
+      },
+      {
+        "name": "FBTC",
+        "symbol": "FBTC",
+        "decimals": 8,
+        "addr": "0x6B40636013CD0C5cBa347345e7CA2291B34Cd37D",
+        "tokenIndex": 116,
+        "partner": "free"
       }
     ]
   }

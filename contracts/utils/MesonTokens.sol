@@ -50,11 +50,15 @@ contract MesonTokens {
   ///       113:     pumpBTC
   ///       114:     uniBTC
   ///       115:     cbBTC
+  ///       116:     FBTC
   ///     124-128:  3rd party tokens (decimals 9)
   ///       124:     DUCK
   ///     129-190: (Unspecified)
   ///     191:     No-swap core
-  ///     192-235: (Unspecified)
+  ///     192-195: M & M equivalent
+  ///       194:     ERC20 M
+  ///       195:     M as core
+  ///     196-235: (Unspecified)
   ///     236-239: MATIC & MATIC equivalent
   ///       236:     PoD MATIC
   ///       238:     ERC20 MATIC
