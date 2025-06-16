@@ -40,6 +40,10 @@ function getTokenType (tokenIndex: number, pod = false) {
     return 'matic'
   }
 
+  if (tokenIndex === 194 || tokenIndex === 195) {
+    return 'm'
+  }
+
   if (tokenIndex === 191) {
     return 'gas-token'
   }
