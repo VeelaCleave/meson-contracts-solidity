@@ -73,7 +73,7 @@ export class MesonClientManager {
     const WebSocket = this.getWebSocketConstructor()
 
     Object.keys(this.cache).forEach(networkId => {
-      const urls = rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+      const urls = rpcs.getHealthyRpcStatus(networkId).map(item => item.url).filter(Boolean)
 
       if (urls.length > 0) {
         Object.assign(this.cache[networkId], {
@@ -97,7 +97,7 @@ export class MesonClientManager {
     let urls: string[] = network.url ? [network.url] : []
     if (this.rpcs) {
       const rpcStatusObject = this.rpcs.getHealthyRpcStatus(networkId)
-      const rpcUrls = rpcStatusObject.map(status => status.url)
+      const rpcUrls = rpcStatusObject.map(status => status.url).filter(Boolean)
 
       if (rpcUrls.length > 0) {
         urls = rpcUrls
