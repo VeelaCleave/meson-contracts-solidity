@@ -2321,35 +2321,42 @@
     "id": "starknet",
     "name": "Starknet",
     "alias": "STRK",
-    "chainId": "0x534e5f5345504f4c4941",
+    "chainId": "0x534e5f4d41494e",
     "slip44": "0x8000232c",
     "shortSlip44": "0x232c",
     "extensions": [
       "starknet"
     ],
     "addressFormat": "starknet",
-    "url": "https://starknet-sepolia.public.blastapi.io",
-    "explorer": "https://sepolia.voyager.online",
+    "url": "https://starknet-mainnet.public.blastapi.io",
+    "explorer": "https://voyager.online",
     "nativeCurrency": {
       "name": "STRK",
       "symbol": "STRK",
       "decimals": 18
     },
-    "mesonAddress": "0x0386cd27f5f429752a4d73de8063056aeacc8292540548876d8c095dabf7d26b",
+    "mesonAddress": "0x027ce49e1ca320964c9e7b5adecf88944335d7ae8986381b880b9110b250bbc6",
     "tokens": [
       {
-        "name": "ETH",
+        "name": "USDC",
+        "symbol": "USDC",
+        "decimals": 6,
+        "addr": "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8",
+        "tokenIndex": 1
+      },
+      {
+        "name": "USDT",
+        "symbol": "USDT",
+        "decimals": 6,
+        "addr": "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8",
+        "tokenIndex": 2
+      },
+      {
+        "name": "Ether",
         "symbol": "ETH",
         "decimals": 18,
         "addr": "0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7",
         "tokenIndex": 254
-      },
-      {
-        "name": "mUSDT",
-        "symbol": "mUSDT",
-        "decimals": 6,
-        "addr": "0x02fece5896fd99e9351a15b07ea78dff9db4d8b89cf0394f5d88ab7aab448f36",
-        "tokenIndex": 2
       }
     ]
   },
