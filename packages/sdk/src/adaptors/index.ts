@@ -53,7 +53,7 @@ export function getWallet (privateKey: string, adaptor: IAdaptor, Wallet?) {
   } else if (adaptor instanceof SolanaAdaptor) {
     return _solana.getWallet(privateKey, adaptor, Wallet)
   } else if (adaptor instanceof StarkAdaptor) {
-    return _starknet.getWallet(privateKey, adaptor)
+    return _starknet.getWallet(privateKey, adaptor, Wallet)
   } else if (adaptor instanceof SuiAdaptor) {
     return _sui.getWallet(privateKey, adaptor, Wallet)
   } else if (adaptor instanceof TonAdaptor) {

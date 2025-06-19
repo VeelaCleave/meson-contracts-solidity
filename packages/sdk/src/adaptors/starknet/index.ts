@@ -160,7 +160,7 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
               case 'serviceFeeCollected':
                 return BigNumber.from(result)
               case 'getPostedSwap': {
-                const exist = result[1] > 0n
+                const exist = result[0] > 0n || result[1] > 0n
                 const pending = result[2] > 0n
                 const initiator = _bigintToHex(result[1], 20)
                 const fromAddress = formatAddress(result[2])
@@ -176,7 +176,7 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
                 if (until) {
                   return { until, poolOwner: formatAddress(await starkContract.ownerOfPool(result[0])) }
                 } else if (result[0] > 0n) {
-                  return { until: 0, poolOwner: '0x1' } // released
+                  return { until: 0, poolOwner: '0x' + Number(result[0]).toString(16) } // released
                 } else {
                   return { until: 0 } // unlocked or none
                 }

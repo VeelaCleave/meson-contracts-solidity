@@ -35,7 +35,9 @@ export default class StarkWallet extends StarkAdaptor {
         this.#calldata,
         0
       ), 32)
-      this.account = new StarkAccount(adaptor.client, this.address, opt.privateKey, undefined, constants.TRANSACTION_VERSION.V3)
+      this.account = new StarkAccount({
+        nodeUrl: adaptor.nodeUrl
+      }, this.address, opt.privateKey, undefined, constants.TRANSACTION_VERSION.V3)
     } else if (opt.account) {
       this.account = opt.account
       this.address = utils.hexZeroPad(this.account.address, 32)
@@ -90,7 +92,7 @@ export class StarkExtWallet extends StarkWallet {
   readonly ext: any
 
   constructor(adaptor: StarkAdaptor, ext) {
-    super(adaptor, { account: ext?.connection?.account })
+    super(adaptor, { account: ext?.connection?.wallet?.account })
     this.ext = ext
   }
 

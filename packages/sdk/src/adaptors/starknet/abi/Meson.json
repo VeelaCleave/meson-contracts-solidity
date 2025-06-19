@@ -1,6 +1,29 @@
 [
   {
     "type": "impl",
+    "name": "UpgradeableImpl",
+    "interface_name": "openzeppelin_upgrades::interface::IUpgradeable"
+  },
+  {
+    "type": "interface",
+    "name": "openzeppelin_upgrades::interface::IUpgradeable",
+    "items": [
+      {
+        "type": "function",
+        "name": "upgrade",
+        "inputs": [
+          {
+            "name": "new_class_hash",
+            "type": "core::starknet::class_hash::ClassHash"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      }
+    ]
+  },
+  {
+    "type": "impl",
     "name": "MesonViewStorage",
     "interface_name": "meson_starknet::interface::MesonViewStorageTrait"
   },
@@ -56,22 +79,6 @@
       },
       {
         "type": "function",
-        "name": "indexOfToken",
-        "inputs": [
-          {
-            "name": "token",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [
-          {
-            "type": "core::integer::u8"
-          }
-        ],
-        "state_mutability": "view"
-      },
-      {
-        "type": "function",
         "name": "tokenForIndex",
         "inputs": [
           {
@@ -88,16 +95,16 @@
       },
       {
         "type": "function",
-        "name": "ownerOfPool",
+        "name": "indexOfToken",
         "inputs": [
           {
-            "name": "poolIndex",
-            "type": "core::integer::u64"
+            "name": "token",
+            "type": "core::starknet::contract_address::ContractAddress"
           }
         ],
         "outputs": [
           {
-            "type": "core::starknet::contract_address::ContractAddress"
+            "type": "core::integer::u8"
           }
         ],
         "state_mutability": "view"
@@ -114,6 +121,22 @@
         "outputs": [
           {
             "type": "core::integer::u64"
+          }
+        ],
+        "state_mutability": "view"
+      },
+      {
+        "type": "function",
+        "name": "ownerOfPool",
+        "inputs": [
+          {
+            "name": "poolIndex",
+            "type": "core::integer::u64"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "core::starknet::contract_address::ContractAddress"
           }
         ],
         "state_mutability": "view"
@@ -235,6 +258,30 @@
       },
       {
         "type": "function",
+        "name": "transferOwnership",
+        "inputs": [
+          {
+            "name": "newOwner",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "transferPremiumManager",
+        "inputs": [
+          {
+            "name": "newPremiumManager",
+            "type": "core::starknet::contract_address::ContractAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
         "name": "addSupportToken",
         "inputs": [
           {
@@ -256,30 +303,6 @@
           {
             "name": "index",
             "type": "core::integer::u8"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "type": "function",
-        "name": "transferOwnership",
-        "inputs": [
-          {
-            "name": "newOwner",
-            "type": "core::starknet::contract_address::ContractAddress"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
-      },
-      {
-        "type": "function",
-        "name": "transferPremiumManager",
-        "inputs": [
-          {
-            "name": "newPremiumManager",
-            "type": "core::starknet::contract_address::ContractAddress"
           }
         ],
         "outputs": [],
@@ -341,22 +364,6 @@
         ],
         "outputs": [],
         "state_mutability": "view"
-      },
-      {
-        "type": "function",
-        "name": "postSwap",
-        "inputs": [
-          {
-            "name": "encodedSwap",
-            "type": "core::integer::u256"
-          },
-          {
-            "name": "postingValue",
-            "type": "core::integer::u256"
-          }
-        ],
-        "outputs": [],
-        "state_mutability": "external"
       },
       {
         "type": "function",
@@ -425,6 +432,46 @@
           {
             "name": "depositToPool",
             "type": "core::bool"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "directExecuteSwap",
+        "inputs": [
+          {
+            "name": "encodedSwap",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "r",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "yParityAndS",
+            "type": "core::integer::u256"
+          },
+          {
+            "name": "initiator",
+            "type": "core::starknet::eth_address::EthAddress"
+          },
+          {
+            "name": "recipient",
+            "type": "core::starknet::eth_address::EthAddress"
+          }
+        ],
+        "outputs": [],
+        "state_mutability": "external"
+      },
+      {
+        "type": "function",
+        "name": "simpleExecuteSwap",
+        "inputs": [
+          {
+            "name": "encodedSwap",
+            "type": "core::integer::u256"
           }
         ],
         "outputs": [],
@@ -645,6 +692,238 @@
   },
   {
     "type": "event",
+    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "class_hash",
+        "type": "core::starknet::class_hash::ClassHash",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+    "kind": "enum",
+    "variants": [
+      {
+        "name": "Upgraded",
+        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Upgraded",
+        "kind": "nested"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PremiumManagerTransferred",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "prevPremiumManager",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "newPremiumManager",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolRegistered",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "owner",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolAuthorizedAddrAdded",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "addr",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolAuthorizedAddrRemoved",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "addr",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolOwnerTransferred",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "prevOwner",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      },
+      {
+        "name": "newOwner",
+        "type": "core::starknet::contract_address::ContractAddress",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolDeposited",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolTokenIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::PoolWithdrawn",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "poolTokenIndex",
+        "type": "core::integer::u64",
+        "kind": "data"
+      },
+      {
+        "name": "amount",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapPosted",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapBonded",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapCancelled",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapExecuted",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapLocked",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapUnlocked",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "meson_starknet::events::SwapReleased",
+    "kind": "struct",
+    "members": [
+      {
+        "name": "encodedSwap",
+        "type": "core::integer::u256",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "type": "event",
     "name": "meson_starknet::meson::Meson::Event",
     "kind": "enum",
     "variants": [
@@ -652,6 +931,81 @@
         "name": "MesonEvent",
         "type": "meson_starknet::utils::MesonStates::MesonStatesComponent::Event",
         "kind": "flat"
+      },
+      {
+        "name": "UpgradeableEvent",
+        "type": "openzeppelin_upgrades::upgradeable::UpgradeableComponent::Event",
+        "kind": "flat"
+      },
+      {
+        "name": "PremiumManagerTransferred",
+        "type": "meson_starknet::events::PremiumManagerTransferred",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolRegistered",
+        "type": "meson_starknet::events::PoolRegistered",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolAuthorizedAddrAdded",
+        "type": "meson_starknet::events::PoolAuthorizedAddrAdded",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolAuthorizedAddrRemoved",
+        "type": "meson_starknet::events::PoolAuthorizedAddrRemoved",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolOwnerTransferred",
+        "type": "meson_starknet::events::PoolOwnerTransferred",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolDeposited",
+        "type": "meson_starknet::events::PoolDeposited",
+        "kind": "nested"
+      },
+      {
+        "name": "PoolWithdrawn",
+        "type": "meson_starknet::events::PoolWithdrawn",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapPosted",
+        "type": "meson_starknet::events::SwapPosted",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapBonded",
+        "type": "meson_starknet::events::SwapBonded",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapCancelled",
+        "type": "meson_starknet::events::SwapCancelled",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapExecuted",
+        "type": "meson_starknet::events::SwapExecuted",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapLocked",
+        "type": "meson_starknet::events::SwapLocked",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapUnlocked",
+        "type": "meson_starknet::events::SwapUnlocked",
+        "kind": "nested"
+      },
+      {
+        "name": "SwapReleased",
+        "type": "meson_starknet::events::SwapReleased",
+        "kind": "nested"
       }
     ]
   }

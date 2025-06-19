@@ -33,7 +33,7 @@ export default class StarkAdaptor implements IAdaptor {
   }
 
   get nodeUrl() {
-    return ''
+    return this.#client.channel.nodeUrl
   }
 
   async detectNetwork(): Promise<any> {

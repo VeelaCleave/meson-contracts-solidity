@@ -89,7 +89,7 @@ export default class BtcWallet extends BtcAdaptor {
 
   async transfer({ to, value }) {
     // Collect signatures
-    const psbt = await this._getTransferSkeleton({ to, value })
+    const psbt = await this._getTransferSkeleton({ to, value: value.toNumber() })
     psbt.signAllInputs(this.#keypair)
 
     // Validate and finalize

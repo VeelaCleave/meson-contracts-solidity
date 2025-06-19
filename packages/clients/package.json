@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/clients",
-  "version": "1.28.0-rc.2",
+  "version": "1.28.0",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@mesonfi/sdk": "^1.28.0",
-    "@mesonfi/presets": "^1.28.0-rc.1"
+    "@mesonfi/presets": "^1.28.0"
   },
   "files": [
     "lib",
