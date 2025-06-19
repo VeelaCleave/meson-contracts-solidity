@@ -35,8 +35,13 @@ export function getWalletFromExtension(ext, adaptor: StarkAdaptor): StarkExtWall
 
 const SELECTORS = {
   '0x004db261e4217fcc17865b5a1232b0056491ea745e507ae784ad2eb398c52254': 'postSwapFromInitiator',
-  '0x0185e11faff2bbcd296a5ba35f551a0fdfc28ca64f48200080dc8fbe4367bb29': 'lockSwap',
+  '0x005243a90eccd25155ca09d1bf891564c45d644df146495337f279ee02a9be03': 'bondSwap',
   '0x015715de7ba72fb0a8c7becaaf930332748b50e8de16db7f48dda719bc4b8f89': 'executeSwap',
+  '0x03cac29f32b99988b7cecea0daf217ba602b49dc77ec9397c2f93243495ecc20': 'directExecuteSwap',
+  '0x02eab43e6af50c14a2b14f4152675744e6cc69189b07c80a8eb0270effc038ed': 'simpleExecuteSwap',
+  '0x007ad200b85fd449afa13494ba0119d8f05906154a6c9198d0019f40b5f72efd': 'cancelSwap',
+  '0x0185e11faff2bbcd296a5ba35f551a0fdfc28ca64f48200080dc8fbe4367bb29': 'lockSwap',
+  '0x01dfce33d7204812f8d9dafa43869bf0d9141cf71a1ca12983bd7b4ceaef5f92': 'unlock',
   '0x005a6dc6f7e8656767705fa1b809ec2c27086762f615cdddb3cd21888983b3e3': 'release',
   '0x032a1511efa26e7ac8cc6ed65fcdee1a0224012cfe96820e56d8030effe322f4': 'directRelease',
 }
@@ -89,6 +94,8 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
               case 'unlock':
                 args.initiator = utils.hexZeroPad(parsed.initiator, 20)
                 break
+              case 'directExecuteSwap':
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
               case 'executeSwap':
                 args.recipient = utils.hexZeroPad(parsed.recipient, 20)
                 args.r = utils.hexZeroPad(parsed.r, 32)
