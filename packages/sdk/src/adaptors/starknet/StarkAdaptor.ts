@@ -121,7 +121,6 @@ export default class StarkAdaptor implements IAdaptor {
 }
 
 function _wrapStarknetEvent(raw) {
-  console.log(raw)
   return raw
 }
 

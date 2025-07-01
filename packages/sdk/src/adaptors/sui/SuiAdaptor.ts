@@ -137,7 +137,11 @@ export default class SuiAdaptor implements IAdaptor {
                 const input = txData.inputs[arg.Input]
                 if (input.type === 'pure') {
                   if (input.valueType === 'vector<u8>') {
-                    return utils.hexlify(<any>input.value)
+                    let value: any = input.value
+                    if (typeof value === 'string') {
+                        value = utils.toUtf8Bytes(value)
+                    }
+                    return utils.hexlify(value)
                   } else {
                     return input.value
                   }
