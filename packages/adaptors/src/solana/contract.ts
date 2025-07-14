@@ -2,7 +2,6 @@
  * @file contract
  */
 import { meson } from '@mesonfi/base'
-import { Swap } from '@mesonfi/sdk'
 import {
   AccountMeta,
   PublicKey as SolPublicKey,
@@ -350,10 +349,10 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSol
               }
               return _bigNumberFromBuffer(info.data.subarray(0, 8))
             } else if (prop === 'getPostedSwap') {
-              const encoded = Swap.decode(args[0]).encoded
+              const encoded = meson.Swap.decode(args[0]).encoded
               return await _getPostedSwap(encoded)
             } else if (prop === 'getLockedSwap') {
-              const encoded = Swap.decode(args[0]).encoded
+              const encoded = meson.Swap.decode(args[0]).encoded
               const swapId = meson.getSwapId(encoded, args[1])
               const store = _getStore([STORE_PREFIX.LOCKED_SWAP, Buffer.from(swapId.substring(2), 'hex')])
               const info = await networkClient.getAccountInfo(store.pubkey)
@@ -560,7 +559,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSol
                 ],
               })
             } else {
-              const swap = Swap.decode(args[0])
+              const swap = meson.Swap.decode(args[0])
               if (prop === 'postSwapFromInitiator') {
                 const [_, postingValue] = args
                 const tokenAddr = await _getTokenAddr(swap.inToken)

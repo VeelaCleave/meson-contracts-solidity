@@ -2,7 +2,6 @@
  * @file contract
  */
 import { meson } from '@mesonfi/base'
-import { Swap } from '@mesonfi/sdk'
 import { beginCell, toNano, TupleBuilder, Address as TonAddress } from '@ton/core'
 import { BigNumber, BigNumberish } from 'ethers'
 import { IMesonTonFailoverNetworkClient } from './type'
@@ -140,7 +139,7 @@ export function getContract (address: string, abi, adaptor: IMesonTonFailoverNet
               return await adaptor.sendTransaction(txData)
             }
 
-            const swap = Swap.decode(args[0])
+            const swap = meson.Swap.decode(args[0])
             if (prop === 'directRelease') {
               const [_encoded, _r, _yParityAndS, _initiator, recipient] = args
               const swapId = meson.getSwapId(_encoded, _initiator)
