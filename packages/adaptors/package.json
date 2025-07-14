@@ -1,0 +1,52 @@
+{
+  "name": "@mesonfi/adaptors",
+  "version": "1.29.0-alpha.1",
+  "description": "",
+  "license": "MIT",
+  "repository": "https://github.com/MesonFi/meson-contracts-solidity",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "typings": "lib/index.d.ts",
+  "scripts": {
+    "build": "npm run build:clean-dest && npm run build:run",
+    "build:run": "npm run build:lib && npm run build:es",
+    "build:clean-dest": "rm -rf lib && rm -rf es && rm -rf adaptors",
+    "build:lib": "tsc --outDir lib",
+    "build:es": "tsc -m esnext --outDir es",
+    "prepare": "npm run build",
+    "test": "tsx test/demo.ts"
+  },
+  "dependencies": {
+    "@aptos-labs/ts-sdk": "1.35.0",
+    "@bitcoinerlab/secp256k1": "^1.1.1",
+    "@ckb-lumos/lumos": "^0.22.2",
+    "@mysten/sui": "1.21.0",
+    "@solana/spl-token": "0.3.8",
+    "@solana/web3.js": "1.87.5",
+    "@ton/core": "0.56.3",
+    "@ton/crypto": "3.3.0",
+    "@ton/ton": "14.0.0",
+    "bitcoinjs-lib": "^6.1.6",
+    "bs58": "^4.0.1",
+    "cross-fetch": "^3.1.5",
+    "ecpair": "^2.1.0",
+    "ethers": "5.7.2",
+    "lodash": "^4.17.21",
+    "starknet": "6.24.1",
+    "tonapi-sdk-js": "2.0.3",
+    "tronweb": "5.2.0",
+    "tweetnacl": "1.0.3",
+    "zksync-web3": "0.13.4"
+  },
+  "peerDependencies": {
+    "@mesonfi/base": "^1.29.0"
+  },
+  "files": [
+    "lib",
+    "es",
+    "Readme.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/"
+  }
+}

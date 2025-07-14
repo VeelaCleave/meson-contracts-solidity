@@ -28,6 +28,8 @@ export { MesonPresets } from './MesonPresets'
 
 export { MesonRpcs as Rpcs } from './MesonRpcs'
 
+export { type IMesonSwapData, MesonSwap as Swap } from './MesonSwap'
+
 export { MesonRpcStatusCache as RpcStatusCache } from './MesonRpcStatusCache'
 
 export type MesonPartnerMatcher = (partner?: string) => boolean;

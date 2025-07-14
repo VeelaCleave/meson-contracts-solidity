@@ -1,0 +1,260 @@
+/**
+ * @file MesonAdaptorManager
+ */
+import {
+  meson,
+  IMesonPresets,
+  IMesonRpcs,
+  MesonAddressFormat,
+  MesonContract,
+  ERC20Contract,
+} from '@mesonfi/base'
+import {
+  IMesonNetworkClient,
+  IMesonWallet,
+  IMesonWalletWithExtension,
+  MesonData,
+  IMesonAdaptorManager,
+  IMesonFailoverNetworkClient,
+} from './types'
+import { adaptorConfigs } from './MesonAdaptorConfigManager'
+
+import { MesonRpcMonitor } from './MesonRpcMonitor'
+
+export interface MesonAdaptorManagerOptions {
+  rpcManagerURL?: string
+  getRpcURLs?: () => Record<string, string[]>
+  presets: IMesonPresets
+  failoverTimeout?: number
+}
+
+export class MesonAdaptorManager implements IMesonAdaptorManager {
+
+  public readonly rpcs: IMesonRpcs
+
+  public readonly presets: IMesonPresets
+
+  private readonly clientMap: Record<string, Record<string, IMesonNetworkClient>> = {}
+
+  private readonly failoverMap: Record<string, IMesonFailoverNetworkClient> = {}
+
+  private readonly timeout: number
+
+  constructor (options: MesonAdaptorManagerOptions) {
+
+    const { rpcManagerURL, getRpcURLs, presets } = options
+
+    this.presets = presets
+    this.timeout = options.failoverTimeout || 3000
+
+    if (getRpcURLs) {
+
+      const rpcs = new MesonRpcMonitor({
+        getRpcURLs,
+        presets,
+        adaptors: this,
+      })
+
+      this.rpcs = rpcs
+      this.initRpcMonitor(rpcs)
+      return
+    }
+
+    if (rpcManagerURL) {
+
+      const loader = new meson.Rpcs(rpcManagerURL)
+
+      const rpcs = new MesonRpcMonitor({
+        getRpcURLs: () => {
+
+          const status = loader.getAllHealthyRpcStatus()
+
+          return Object.fromEntries(Object.entries(status).map(([networkId, data]) => {
+            return [networkId, data.map(status => status.url)]
+          }))
+        },
+        presets,
+        adaptors: this,
+      })
+
+      this.rpcs = rpcs
+      this.initRpcMonitor(rpcs, loader)
+      return
+    }
+
+    throw new Error('Either rpcManagerURL or getRpcURLs must be provided')
+  }
+
+  public isRpcStatusReady (): boolean {
+    return this.rpcs.isReady
+  }
+
+  public refreshAllRpcStatus (): Promise<void> {
+    return this.rpcs.refreshAllRpcStatus()
+  }
+
+  public waitForRpcStatusReady (): Promise<void> {
+    return this.rpcs.waitForReady()
+  }
+
+  public getFailoverNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, force = false): IMesonFailoverNetworkClient<T> {
+
+    if (this.failoverMap[networkId] && !force) {
+      return this.failoverMap[networkId] as IMesonFailoverNetworkClient<T>
+    }
+
+    const res: IMesonFailoverNetworkClient<T> = new Proxy({} as MesonData, {
+      get: (_, p) => {
+
+        const urls = this.rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+
+        if (!urls.length) {
+          const network = this.presets.getNetworkByNetworkId(networkId)
+          urls.push(network.url)
+        }
+
+        if (p === 'sendTransaction') {
+          return (...args: MesonData[]) => {
+            return Promise.any(urls.map(url => {
+              const client = this.getCachedNetworkClient<T>(networkId, url)
+              return client[p](...args)
+            }))
+          }
+        }
+
+        const current = meson.getRandom(urls, true)
+        const client = this.getCachedNetworkClient<T>(networkId, current)
+
+        if (typeof client[p] !== 'function') {
+          return client[p]
+        }
+
+        return (...args: MesonData[]) => {
+
+          const result = client[p](...args)
+
+          if (!result.then) {
+            return result
+          }
+
+          const errors = []
+
+          const run = async () => {
+            try {
+              return await meson.timeout(result, this.timeout)
+            } catch (e) {
+              errors.push(e)
+            }
+
+            while (urls.length) {
+              const current = meson.getRandom(urls, true)
+              const client = this.getCachedNetworkClient<T>(networkId, current)
+
+              try {
+                return await meson.timeout(client[p](...args), this.timeout)
+              } catch (e) {
+                errors.push(e)
+              }
+            }
+
+            throw new AggregateError(errors, 'All failed')
+          }
+
+          return run()
+        }
+      },
+    })
+
+    if (!force) {
+      this.failoverMap[networkId] = res
+    }
+
+    return res
+  }
+
+  public getNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, url?: string): IMesonNetworkClient<T> {
+
+    if (url != null) {
+      return this.getCachedNetworkClient(networkId, url)
+    }
+
+    if (this.isRpcStatusReady()) {
+      const urls = this.rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+
+      return this.getCachedNetworkClient(networkId, meson.getRandom(urls))
+    }
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+
+    return this.getCachedNetworkClient(networkId, network.url)
+  }
+
+  public getWalletByPrivateKey<T extends MesonAddressFormat = MesonAddressFormat> (privateKey: string, networkId: string): IMesonWallet<T> {
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { Wallet } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    return Wallet.fromPrivateKey(privateKey, this.getFailoverNetworkClient<T>(networkId))
+  }
+
+  public getWalletFromExtension<T extends MesonAddressFormat = MesonAddressFormat> (ext: MesonData, networkId: string): IMesonWalletWithExtension<T> {
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { Wallet } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    return Wallet.fromExtension(ext, this.getFailoverNetworkClient<T>(networkId))
+  }
+
+  public getMesonInstance<T extends MesonAddressFormat = MesonAddressFormat> (address: string, networkId: string): MesonContract {
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    return getMesonInstance(address, this.getFailoverNetworkClient<T>(networkId))
+  }
+
+  public getERC20Instance<T extends MesonAddressFormat = MesonAddressFormat> (address: string, networkId: string): ERC20Contract {
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    return getERC20Instance(address, this.getFailoverNetworkClient<T>(networkId))
+  }
+
+  private getCachedNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, url: string): IMesonNetworkClient<T> {
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+
+    if (this.clientMap[network.addressFormat] && this.clientMap[network.addressFormat][url]) {
+      return this.clientMap[network.addressFormat][url] as IMesonNetworkClient<T>
+    }
+
+    const { NetworkClient } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    const client = new NetworkClient(url, network, adaptorConfigs.getWebSocketConstructor())
+
+    if (!this.clientMap[network.addressFormat]) {
+      this.clientMap[network.addressFormat] = {}
+    }
+
+    this.clientMap[network.addressFormat][url] = client
+
+    return client
+  }
+
+  private initRpcMonitor (rpcs: MesonRpcMonitor, loader?: IMesonRpcs): void {
+
+    if (!loader) {
+      rpcs.refreshAllRpcStatus().catch(console.error)
+      return
+    }
+
+    loader.refreshAllRpcStatus().then(() => {
+
+      const status = loader.getAllHealthyRpcStatus()
+
+      rpcs.setAllRpcStatus(status)
+      return rpcs.refreshAllRpcStatus()
+    })
+  }
+}

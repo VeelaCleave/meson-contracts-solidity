@@ -22,6 +22,7 @@ export interface IMesonNetworkMetadata {
   tx_hash_xudt?: string
   code_hash_refcell?: string
   code_hash_xudt?: string
+  url_tonconsole?: string
   pools?: (number | string)[][]
 }
 
@@ -92,14 +93,23 @@ export interface IMesonNetworkDataWithPartner extends Omit<IMesonNetworkData, 't
   tokens: IMesonTokenDataWithPartner[]
 }
 
-export interface MesonNetworkStatus {
+export interface MesonNetworkStatusCommon {
   networkId: string
-  current?: boolean
+  addressFormat: MesonAddressFormat
   url: string
-  healthy: boolean
-  latency?: number
-  error?: string
-  lastBlockNumber?: string
-  lastBlockTimestamp?: string
-  gasPrice?: string
 }
+
+export interface MesonNetworkStatusHealthy extends MesonNetworkStatusCommon {
+  latency: number
+  lastBlockNumber: string
+  lastBlockTimestamp: string
+  gasPrice?: string
+  healthy: true
+}
+
+export interface MesonNetworkStatusError extends MesonNetworkStatusCommon {
+  error: string
+  healthy: false
+}
+
+export type MesonNetworkStatus = MesonNetworkStatusHealthy | MesonNetworkStatusError

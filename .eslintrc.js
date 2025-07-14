@@ -6,6 +6,7 @@ module.exports = {
     'comma-dangle': ['error', 'always-multiline'],
     curly: ['error', 'all'],
     'brace-style': ['error', '1tbs'],
+    'padded-blocks': ['off'],
   },
   overrides: [
     {
@@ -23,14 +24,23 @@ module.exports = {
       ],
       rules: {
         'no-use-before-define': 'off',
-        '@typescript-eslint/no-use-before-define': ['error', {
-          ignoreTypeReferences: true,
-        }],
+        '@typescript-eslint/no-use-before-define': ['off'],
         '@stylistic/member-delimiter-style': ['error', {
           multiline: { delimiter: 'none', requireLast: false },
         }],
       },
     },
   ],
-  ignorePatterns: ['packages/sdk/', 'packages/presets/', 'lib/', 'es/', 'test/', 'node_modules/', '*.d.ts'],
+  ignorePatterns: [
+    'packages/adaptors/src/*/contract.ts',
+    'packages/adaptors/src/*/client.ts',
+    'packages/adaptors/src/*/wallet.ts',
+    'packages/sdk/',
+    'packages/presets/',
+    'lib/',
+    'es/',
+    'test/',
+    'node_modules/',
+    '*.d.ts',
+  ],
 }

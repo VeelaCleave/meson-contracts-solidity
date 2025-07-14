@@ -4,6 +4,7 @@ import { IMesonRpcs, MesonNetworkStatus } from '../types'
 import { MesonRpcStatusCache } from './MesonRpcStatusCache'
 
 export class MesonRpcs extends MesonRpcStatusCache implements IMesonRpcs {
+
   private readonly rpcManagerURL: string
 
   constructor (rpcManagerURL: string) {
@@ -13,16 +14,21 @@ export class MesonRpcs extends MesonRpcStatusCache implements IMesonRpcs {
 
   public async refreshAllRpcStatus () {
     try {
+
       const rpcStatusObject = await this.fetchRpcs()
+
       for (const [networkId, data] of Object.entries(rpcStatusObject)) {
         this.update(networkId, data)
       }
+
+      this.setReady()
     } catch (err) {
       console.error(err)
     }
   }
 
   public async fetchRpcs (): Promise<Record<string, MesonNetworkStatus[]>> {
+
     const response = await fetch(this.rpcManagerURL)
 
     const body: {

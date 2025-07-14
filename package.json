@@ -11,7 +11,7 @@
     "build": "hardhat chain --testnet sepolia && hardhat clean && yarn compile",
     "postbuild": "node scripts/copy-abis.js && node scripts/copy-types.js",
     "test": "hardhat test",
-    "build:packages": "yarn workspace @mesonfi/base build && yarn workspace @mesonfi/sdk build && yarn workspace @mesonfi/presets build && yarn workspace @mesonfi/clients build",
+    "build:packages": "yarn workspace @mesonfi/base build && yarn workspace @mesonfi/adaptors build && yarn workspace @mesonfi/sdk build && yarn workspace @mesonfi/presets build && yarn workspace @mesonfi/clients build",
     "estimate": "hardhat estimate --upgradable true",
     "docgen": "solidity-docgen --solc-module solc -t ./templates",
     "testnet:sepolia": "hardhat deploy --testnet sepolia --upgradable true",
@@ -149,6 +149,7 @@
     "solc": "0.8.6",
     "solidity-docgen": "^0.5.16",
     "ts-generator": "^0.1.1",
+    "tsx": "^4.20.3",
     "ts-node": "^10.9.1",
     "typechain": "^8.1.0",
     "typescript": "^5.4.5"
