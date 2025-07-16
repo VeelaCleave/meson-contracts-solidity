@@ -9,6 +9,7 @@ import {
   MesonContract,
   ERC20Contract,
 } from '@mesonfi/base'
+import { MesonClient } from './MesonClient'
 import {
   IMesonNetworkClient,
   IMesonWallet,
@@ -16,6 +17,7 @@ import {
   MesonData,
   IMesonAdaptorManager,
   IMesonFailoverNetworkClient,
+  WithProvider, IMesonClient,
 } from './types'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
 
@@ -34,7 +36,9 @@ export class MesonAdaptorManager implements IMesonAdaptorManager {
 
   public readonly presets: IMesonPresets
 
-  private readonly clientMap: Record<string, Record<string, IMesonNetworkClient>> = {}
+  private readonly clientMap: Record<string, IMesonClient> = {}
+
+  private readonly networkClientMap: Record<string, Record<string, IMesonNetworkClient>> = {}
 
   private readonly failoverMap: Record<string, IMesonFailoverNetworkClient> = {}
 
@@ -205,39 +209,64 @@ export class MesonAdaptorManager implements IMesonAdaptorManager {
     return Wallet.fromExtension(ext, this.getFailoverNetworkClient<T>(networkId))
   }
 
-  public getMesonInstance<T extends MesonAddressFormat = MesonAddressFormat> (address: string, networkId: string): MesonContract {
+  public getMesonInstance<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string): WithProvider<MesonContract, T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
     const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
 
-    return getMesonInstance(address, this.getFailoverNetworkClient<T>(networkId))
+    return getMesonInstance(network.mesonAddress, this.getFailoverNetworkClient<T>(networkId))
   }
 
-  public getERC20Instance<T extends MesonAddressFormat = MesonAddressFormat> (address: string, networkId: string): ERC20Contract {
+  public getERC20Instance<T extends MesonAddressFormat = MesonAddressFormat> (tokenAddr: string, networkId: string): WithProvider<ERC20Contract, T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
     const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
 
-    return getERC20Instance(address, this.getFailoverNetworkClient<T>(networkId))
+    return getERC20Instance(tokenAddr, this.getFailoverNetworkClient<T>(networkId))
+  }
+
+  public getMesonClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string): IMesonClient<T> {
+
+    if (this.clientMap[networkId]) {
+      return this.clientMap[networkId] as IMesonClient<T>
+    }
+
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const contract = this.getMesonInstance<T>(networkId)
+    const client = new MesonClient<T>(this, contract, network)
+
+    this.clientMap[networkId] = client
+    return client
+  }
+
+  public getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T> {
+
+    const networkId = wallet.networkClient.networkId
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    const contract = getMesonInstance(network.mesonAddress, wallet)
+
+    return new MesonClient<T>(this, contract, network)
   }
 
   private getCachedNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, url: string): IMesonNetworkClient<T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
 
-    if (this.clientMap[network.addressFormat] && this.clientMap[network.addressFormat][url]) {
-      return this.clientMap[network.addressFormat][url] as IMesonNetworkClient<T>
+    if (this.networkClientMap[network.addressFormat] && this.networkClientMap[network.addressFormat][url]) {
+      return this.networkClientMap[network.addressFormat][url] as IMesonNetworkClient<T>
     }
 
     const { NetworkClient } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
 
     const client = new NetworkClient(url, network, adaptorConfigs.getWebSocketConstructor())
 
-    if (!this.clientMap[network.addressFormat]) {
-      this.clientMap[network.addressFormat] = {}
+    if (!this.networkClientMap[network.addressFormat]) {
+      this.networkClientMap[network.addressFormat] = {}
     }
 
-    this.clientMap[network.addressFormat][url] = client
+    this.networkClientMap[network.addressFormat][url] = client
 
     return client
   }

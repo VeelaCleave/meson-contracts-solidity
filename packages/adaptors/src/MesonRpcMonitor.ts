@@ -8,19 +8,19 @@ import {
   IMesonPresets,
   MesonAddressFormat,
 } from '@mesonfi/base'
-import type { MesonAdaptorManager } from './MesonAdaptorManager'
+import { IMesonAdaptorManager } from './types'
 
 export interface MesonRpcMonitorOptions {
   getRpcURLs: () => Record<string, string[]>
   presets: IMesonPresets
-  adaptors: MesonAdaptorManager
+  adaptors: IMesonAdaptorManager
 }
 
 export class MesonRpcMonitor extends meson.RpcStatusCache implements IMesonRpcs {
 
   protected getRpcURLs: () => Record<string, string[]>
   protected presets: IMesonPresets
-  protected adaptors: MesonAdaptorManager
+  protected adaptors: IMesonAdaptorManager
 
   constructor (options: MesonRpcMonitorOptions) {
     super()

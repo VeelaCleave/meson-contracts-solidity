@@ -2,7 +2,8 @@
  * @file MesonNetworkClientBase
  */
 import { IMesonNetwork, MesonAddressFormat } from '@mesonfi/base'
-import { MesonData } from './types'
+import { IMesonAdaptorBlockInfo, MesonData } from './types'
+import { BigNumber } from 'ethers'
 
 const __SUPER__ = Symbol('__SUPER__')
 
@@ -19,6 +20,24 @@ export abstract class MesonNetworkClientBase<T extends MesonAddressFormat> {
     this.networkId = network.id
     this.configUrl = url
   }
+
+  public abstract get nodeUrl (): string
+
+  public abstract getBlockInfo(): Promise<IMesonAdaptorBlockInfo>
+
+  public abstract getBlockNumber(): Promise<number>
+
+  // public abstract getGasPrice(): Promise<BigNumber>
+
+  public abstract getBalance(addr: string): Promise<BigNumber>
+
+  // public abstract getCode(addr: string): Promise<string>
+  //
+  // public abstract getLogs(filter: MesonData): Promise<MesonData>
+  //
+  // public abstract send(method: string, params: MesonData[]): Promise<MesonData>
+
+  // public abstract waitForTransaction(hash: string, confirmations?: number, timeout?: number): Promise<WrappedTransaction>
 
   protected inherit<T extends new (...args: MesonData[]) => MesonData>(Constructor: T, args: ConstructorParameters<T>): MesonData {
 

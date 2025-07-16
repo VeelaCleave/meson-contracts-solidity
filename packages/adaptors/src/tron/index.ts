@@ -3,7 +3,7 @@
  */
 
 import { ERC20Contract, MesonContract, meson } from '@mesonfi/base'
-import { MesonData } from '../types'
+import { MesonData, WithProvider } from '../types'
 
 import { TronNetworkClient } from './client'
 import { TronContract } from './contract'
@@ -24,10 +24,10 @@ export const Wallet = {
   fromExtension: TronWallet.fromExtension,
 }
 
-export function getMesonInstance (address: string, networkClient: IMesonTronFailoverNetworkClient): MesonContract {
+export function getMesonInstance (address: string, networkClient: IMesonTronFailoverNetworkClient): WithProvider<MesonContract, 'tron'> {
   return new TronContract(address, meson.ABI.Meson, networkClient) as MesonData
 }
 
-export function getERC20Instance (address: string, networkClient: IMesonTronFailoverNetworkClient): ERC20Contract {
+export function getERC20Instance (address: string, networkClient: IMesonTronFailoverNetworkClient): WithProvider<ERC20Contract, 'tron'> {
   return new TronContract(address, meson.ABI.ERC20, networkClient) as MesonData
 }

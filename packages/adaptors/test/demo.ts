@@ -41,8 +41,9 @@ async function main() {
 
   await manager.waitForRpcStatusReady();
 
+  const mesonClient = manager.getMesonClient('eth');
+  const networkClient = mesonClient.provider;
   const network = manager.presets.getNetworkByNetworkId('zklink');
-  const networkClient = manager.getFailoverNetworkClient(network.networkId);
 
   if (networkClient.addressFormat === 'aptos') {
     const network = await networkClient._detectNetwork();
@@ -51,9 +52,10 @@ async function main() {
   console.log(await networkClient.getBlockInfo());
   console.log(await networkClient.getGasPrice());
 
-  const contract = manager.getMesonInstance(network.mesonAddress, network.networkId);
 
-  console.log(await contract.getSupportedTokens())
+  const contract = mesonClient.mesonInstance;
+
+  console.log(await contract.getSupportedTokens());
 
   const wallet = manager.getWalletByPrivateKey('', 'aptos');
 

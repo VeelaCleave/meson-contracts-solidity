@@ -3,6 +3,7 @@
  */
 
 import { ERC20Contract, MesonContract, meson } from '@mesonfi/base'
+import { WithProvider } from '../types'
 
 import { SolanaNetworkClient } from './client'
 import { getContract } from './contract'
@@ -23,10 +24,10 @@ export const Wallet = {
   fromExtension: SolanaExtWallet.fromExtension,
 }
 
-export function getMesonInstance (address: string, networkClient: IMesonSolanaFailoverNetworkClient): MesonContract {
-  return getContract(address, meson.ABI.Meson, networkClient) as MesonContract
+export function getMesonInstance (address: string, networkClient: IMesonSolanaFailoverNetworkClient): WithProvider<MesonContract, 'solana'> {
+  return getContract(address, meson.ABI.Meson, networkClient) as WithProvider<MesonContract, 'solana'>
 }
 
-export function getERC20Instance (address: string, networkClient: IMesonSolanaFailoverNetworkClient): ERC20Contract {
-  return getContract(address, meson.ABI.ERC20, networkClient) as ERC20Contract
+export function getERC20Instance (address: string, networkClient: IMesonSolanaFailoverNetworkClient): WithProvider<ERC20Contract, 'solana'> {
+  return getContract(address, meson.ABI.ERC20, networkClient) as WithProvider<ERC20Contract, 'solana'>
 }

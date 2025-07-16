@@ -3,6 +3,7 @@
  */
 
 import { ERC20Contract, MesonContract, meson } from '@mesonfi/base'
+import { WithProvider } from '../types'
 
 import { CkbNetworkClient } from './client'
 import { getContract } from './contract'
@@ -23,10 +24,10 @@ export const Wallet = {
   fromExtension: CkbWalletFromJoyId.fromExtension,
 }
 
-export function getMesonInstance (address: string, networkClient: IMesonCkbFailoverNetworkClient): MesonContract {
+export function getMesonInstance (address: string, networkClient: IMesonCkbFailoverNetworkClient): WithProvider<MesonContract, 'ckb'> {
   return getContract(address, meson.ABI.Meson, networkClient)
 }
 
-export function getERC20Instance (address: string, networkClient: IMesonCkbFailoverNetworkClient): ERC20Contract {
+export function getERC20Instance (address: string, networkClient: IMesonCkbFailoverNetworkClient): WithProvider<ERC20Contract, 'ckb'> {
   return getContract(address, meson.ABI.ERC20, networkClient)
 }

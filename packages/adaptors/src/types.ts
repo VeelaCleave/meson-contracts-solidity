@@ -3,13 +3,15 @@
  */
 import type { BigNumber } from '@ethersproject/bignumber'
 import {
-  ERC20Contract,
+  Combine,
+  ERC20Contract, IMesonBalance,
   IMesonNetwork,
   IMesonPresets,
   IMesonRpcs,
   MesonAddressFormat,
   MesonContract,
 } from '@mesonfi/base'
+import type { CallOverrides } from 'ethers'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type MesonData = any
@@ -108,10 +110,42 @@ export interface IMesonAdaptorConfig<T extends MesonAddressFormat = MesonAddress
     fromExtension: (ext: MesonData, provider: IMesonFailoverNetworkClient<T>) => IMesonWalletWithExtension<T>
   }
 
-  getMesonInstance(address: string, networkClient: IMesonFailoverNetworkClient<T>): MesonContract
+  getMesonInstance(address: string, networkClient: IMesonFailoverNetworkClient<T> | IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<MesonContract, T>
 
-  getERC20Instance(address: string, networkClient: IMesonFailoverNetworkClient<T>): ERC20Contract
+  getERC20Instance(address: string, adaptor: IMesonFailoverNetworkClient<T>): WithProvider<ERC20Contract, T>
 
+}
+
+export type WithProvider<K, T extends MesonAddressFormat = MesonAddressFormat> = Combine<{
+  provider: IMesonFailoverNetworkClient<T>
+}, K>
+
+export interface IMesonTokenWithAddress {
+  tokenIndex: number
+  addr: string
+}
+
+export interface IMesonClient<T extends MesonAddressFormat = MesonAddressFormat> {
+  readonly mesonInstance: WithProvider<MesonContract, T>
+  readonly provider: IMesonFailoverNetworkClient<T>
+  readonly network: IMesonNetwork
+  readonly networkId: string
+  readonly addressFormat: T
+  readonly address: string
+
+  ready(overrides?: CallOverrides): Promise<IMesonTokenWithAddress[]>
+
+  getTokenBalance (addr: string, tokenIndex: number): Promise<IMesonBalance>
+
+  getBalance (addr: string): Promise<BigNumber>
+
+  getBalanceInPool (owner: string, tokenIndex: number): Promise<IMesonBalance>
+
+  getTokenContract (tokenAddr: string): WithProvider<ERC20Contract>
+
+  formatAddress (addr: string): string
+
+  serviceFeeCollected (tokenIndex: number, overrides?: CallOverrides): Promise<IMesonBalance>
 }
 
 export interface IMesonAdaptorManager {
@@ -131,8 +165,11 @@ export interface IMesonAdaptorManager {
 
   getWalletFromExtension<T extends MesonAddressFormat = MesonAddressFormat>(ext: MesonData, networkId: string): IMesonWalletWithExtension<T>
 
-  getMesonInstance(address: string, networkId: string): MesonContract
+  getMesonInstance(networkId: string): WithProvider<MesonContract>
 
-  getERC20Instance(address: string, networkId: string): ERC20Contract
+  getERC20Instance(tokenAddr: string, networkId: string): WithProvider<ERC20Contract>
 
+  getMesonClient<T extends MesonAddressFormat = MesonAddressFormat>(networkId: string): IMesonClient<T>
+
+  getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T>
 }
