@@ -26,14 +26,7 @@ adaptors.registerAdaptorConfig('tron', tron);
 // adaptors.registerWebSocketConstructor(WebSocket);
 
 const manager = adaptors.useAdaptors({
-  getRpcURLs: () => ({
-    'aptos': [
-      'https://api.mainnet.aptoslabs.com/v1'
-    ],
-    'eth': [
-      'https://eth-mainnet.public.blastapi.io'
-    ]
-  }),
+  rpcManagerURL: 'https://rpcs.meson.fi',
   presets: meson.useNetworks({})
 });
 
@@ -41,17 +34,16 @@ async function main() {
 
   await manager.waitForRpcStatusReady();
 
-  const mesonClient = manager.getMesonClient('eth');
-  const networkClient = mesonClient.provider;
+  const mesonClient = manager.getMesonClient('starknet');
+  const networkClient = manager.getNetworkClient('starknet');
   const network = manager.presets.getNetworkByNetworkId('zklink');
 
-  if (networkClient.addressFormat === 'aptos') {
-    const network = await networkClient._detectNetwork();
-  }
+  await networkClient.getBlockInfo();
+
+  await mesonClient.ready();
 
   console.log(await networkClient.getBlockInfo());
   console.log(await networkClient.getGasPrice());
-
 
   const contract = mesonClient.mesonInstance;
 

@@ -32,7 +32,9 @@ export class MesonRpcStatusCache {
   }
 
   public getHealthyRpcStatus (networkId: string): MesonNetworkStatus[] {
-    return (this.cache.get(networkId) || []).filter(rpc => rpc.healthy)
+    return (this.cache.get(networkId) || [])
+      .filter(rpc => rpc.healthy)
+      .filter(rpc => rpc.url)
   }
 
   public getAllHealthyRpcStatus (): Record<string, MesonNetworkStatus[]> {

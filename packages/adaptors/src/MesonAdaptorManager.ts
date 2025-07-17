@@ -183,7 +183,13 @@ export class MesonAdaptorManager implements IMesonAdaptorManager {
     }
 
     if (this.isRpcStatusReady()) {
+
       const urls = this.rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+
+      if (!urls.length) {
+        const network = this.presets.getNetworkByNetworkId(networkId)
+        urls.push(network.url)
+      }
 
       return this.getCachedNetworkClient(networkId, meson.getRandom(urls))
     }
