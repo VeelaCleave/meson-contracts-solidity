@@ -68,6 +68,10 @@ export class MesonToken<T extends IMesonNetwork = IMesonNetwork> implements IMes
     return getTokenCategory(this.tokenIndex)
   }
 
+  public get disabled (): boolean {
+    return this.data.disabled ?? false
+  }
+
   public get isCoreToken (): boolean {
     return this.addr === ADDRESS_ONE
   }

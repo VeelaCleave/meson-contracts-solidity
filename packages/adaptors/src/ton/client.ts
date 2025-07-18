@@ -68,7 +68,7 @@ export class TonNetworkClient extends MesonNetworkClientBase<'ton'> implements I
 
   async getBalance (addr: string) {
     const tonAddr = Address.parse(addr)
-    const balance = await this.callSuper('getBalance', [tonAddr])
+    const balance = await this.callSuper('getBalance', tonAddr)
     return BigNumber.from(balance)
   }
 

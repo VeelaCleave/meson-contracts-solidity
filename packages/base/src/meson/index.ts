@@ -62,7 +62,7 @@ function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
   data.forEach(network => {
     const {
       id,
-      disabled,
+      disabled = false,
       addressFormat,
       tokens: list,
       ...extra
@@ -76,7 +76,7 @@ function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
 
     list.forEach(token => {
       const {
-        disabled: tokenDisabled,
+        disabled: tokenDisabled = false,
         partner,
         ...tokenData
       } = token
@@ -85,7 +85,7 @@ function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
         return
       }
 
-      tokens.push(tokenData)
+      tokens.push({ ...tokenData, disabled: tokenDisabled })
     })
 
     if (!tokens.length && !allowEmptyTokens) {
@@ -97,6 +97,7 @@ function matchNetworks (options: IMesonBaseOptions): IMesonNetworkData[] {
       id,
       addressFormat,
       tokens,
+      disabled,
     })
   })
 

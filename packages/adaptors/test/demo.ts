@@ -34,9 +34,12 @@ async function main() {
 
   await manager.waitForRpcStatusReady();
 
-  const mesonClient = manager.getMesonClient('starknet');
-  const networkClient = manager.getNetworkClient('starknet');
-  const network = manager.presets.getNetworkByNetworkId('zklink');
+  const mesonClient = manager.getMesonClient('bnb');
+  const networkClient = manager.getNetworkClient('bnb');
+  const network = manager.presets.getNetworkByNetworkId('bnb');
+
+  console.log(await networkClient.getBalance('0x666d6b8a44d226150ca9058beebafe0e3ac065a2'));
+  console.log(await mesonClient.getTokenBalance('0x666d6b8a44d226150ca9058beebafe0e3ac065a2', 251));
 
   await networkClient.getBlockInfo();
 

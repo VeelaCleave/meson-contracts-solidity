@@ -64,7 +64,7 @@ export class EthersNetworkClient extends MesonNetworkClientBase<'ethers'> implem
   }
 
   public getBalance(addr: string): Promise<BigNumber> {
-    return this.callSuper('getBalance', [addr]);
+    return this.callSuper('getBalance', addr);
   }
 
   #initProviders(network: IMesonNetwork, WebSocket: WebSocketConstructor | null) {

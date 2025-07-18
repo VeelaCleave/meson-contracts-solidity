@@ -64,7 +64,7 @@ export class SolanaNetworkClient extends MesonNetworkClientBase<'solana'> implem
   }
 
   async getBalance (addr: string) {
-    const balance = await this.callSuper('getBalance', [new SolPublicKey(addr)])
+    const balance = await this.callSuper('getBalance', new SolPublicKey(addr))
     return BigNumber.from(balance)
   }
 

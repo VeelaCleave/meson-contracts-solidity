@@ -50,7 +50,7 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
   }
 
   public async _getTokenBalance (addr: string, coinType?: string): Promise<BigNumber> {
-    const data = await this.callSuper('getBalance', [{ owner: addr, coinType }])
+    const data = await this.callSuper('getBalance', { owner: addr, coinType })
     return BigNumber.from(data.totalBalance)
   }
 
@@ -145,7 +145,11 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
                 const input = txData.inputs[arg.Input]
                 if (input.type === 'pure') {
                   if (input.valueType === 'vector<u8>') {
-                    return utils.hexlify((input.value as MesonData))
+                    let value: any = input.value
+                    if (typeof value === 'string') {
+                      value = utils.toUtf8Bytes(value)
+                    }
+                    return utils.hexlify((value as MesonData))
                   } else {
                     return input.value
                   }

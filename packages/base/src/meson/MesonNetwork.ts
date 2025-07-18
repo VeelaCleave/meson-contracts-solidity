@@ -64,6 +64,10 @@ export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNe
     return this.data.url
   }
 
+  public get disabled () {
+    return this.data.disabled
+  }
+
   public get mesonAddress () {
     return this.data.mesonAddress
   }

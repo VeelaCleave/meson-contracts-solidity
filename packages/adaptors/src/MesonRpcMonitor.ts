@@ -49,21 +49,22 @@ export class MesonRpcMonitor extends meson.RpcStatusCache implements IMesonRpcs 
   public async fetchRpcs (): Promise<Record<string, MesonNetworkStatus[]>> {
     const map = this.getRpcURLs()
 
-    const tasks = Object.keys(map).map(async networkId => {
+    const tasks = Object.keys(map)
+      .filter(item => this.presets.hasNetwork(item))
+      .map(async networkId => {
+        const network = this.presets.getNetworkByNetworkId(networkId)
+        const urls = map[networkId] || []
 
-      const network = this.presets.getNetworkByNetworkId(networkId)
-      const urls = map[networkId] || []
+        if (!map[networkId].length) {
+          urls.push(network.url)
+        }
 
-      if (!map[networkId].length) {
-        urls.push(network.url)
-      }
+        const status = await Promise.all(urls.map(async url => {
+          return this.getStatus(networkId, url)
+        }))
 
-      const status = await Promise.all(urls.map(async url => {
-        return this.getStatus(networkId, url)
-      }))
-
-      return [networkId, status] as const
-    }).flat(1)
+        return [networkId, status] as const
+      }).flat(1)
 
     return Object.fromEntries(await Promise.all(tasks))
   }

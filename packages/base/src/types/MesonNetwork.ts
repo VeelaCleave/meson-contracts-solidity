@@ -55,6 +55,8 @@ export interface IMesonNetworkData {
   metadata?: IMesonNetworkMetadata
 
   tokens: IMesonTokenData[]
+
+  disabled: boolean
 }
 
 export interface IMesonNetwork<T extends IMesonToken = IMesonToken> extends Omit<IMesonNetworkData, 'tokens'> {
@@ -82,7 +84,7 @@ export interface IMesonNetwork<T extends IMesonToken = IMesonToken> extends Omit
   getCoreSymbol(): string | undefined
 }
 
-export interface IMesonNetworkDataWithPartner extends Omit<IMesonNetworkData, 'tokens' | 'addressFormat'> {
+export interface IMesonNetworkDataWithPartner extends Omit<IMesonNetworkData, 'tokens' | 'addressFormat' | 'disabled'> {
 
   disabled?: boolean
 
