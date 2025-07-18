@@ -333,6 +333,14 @@
         "addr": "0x22b1458e780F8fA71E2F84502cEe8B5A3cc731Fa",
         "tokenIndex": 194,
         "partner": "free"
+      },
+      {
+        "name": "TAKER",
+        "symbol": "TAKER",
+        "decimals": 18,
+        "addr": "0xc19539eB93444523Ec8F1432624924d2e6226546",
+        "tokenIndex": 198,
+        "partner": "free"
       }
     ]
   },
@@ -3573,39 +3581,6 @@
     ]
   },
   {
-    "id": "ton",
-    "name": "Ton",
-    "alias": "TON",
-    "chainId": "ton:-239",
-    "slip44": "0x8000025f",
-    "shortSlip44": "0x025f",
-    "extensions": [
-      "tonconnect"
-    ],
-    "addressFormat": "ton",
-    "url": "https://toncenter.com/api/v2/jsonRPC",
-    "explorer": "https://tonviewer.com",
-    "nativeCurrency": {
-      "name": "TON",
-      "symbol": "TON",
-      "decimals": 9
-    },
-    "mesonAddress": "UQCv69g-mVazOgqT7WV7GOaaURXx4WGpOaCIysB2znemNPFl",
-    "metadata": {
-      "url_tonconsole": "https://tonapi.io"
-    },
-    "tokens": [
-      {
-        "name": "Tether USD",
-        "symbol": "USD₮",
-        "decimals": 6,
-        "addr": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
-        "link": "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs",
-        "tokenIndex": 2
-      }
-    ]
-  },
-  {
     "id": "sei",
     "name": "Sei",
     "alias": "SEI",
@@ -3639,8 +3614,7 @@
         "decimals": 18,
         "addr": "0x9BFA177621119e64CecbEabE184ab9993E2ef727",
         "tokenIndex": 67,
-        "partner": "free",
-        "disabled": true
+        "partner": "free"
       },
       {
         "name": "SolvBTC",
@@ -4046,6 +4020,14 @@
         "decimals": 8,
         "addr": "0x02255F58a09c3Ca617029cC6d51cb8A374172644",
         "tokenIndex": 115,
+        "partner": "free"
+      },
+      {
+        "name": "TAKER",
+        "symbol": "TAKER",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 199,
         "partner": "free"
       }
     ]

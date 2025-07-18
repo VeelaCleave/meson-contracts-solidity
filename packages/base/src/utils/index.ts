@@ -44,6 +44,10 @@ function getTokenType (tokenIndex: number, pod = false) {
     return 'm'
   }
 
+  if (tokenIndex >= 196 && tokenIndex <= 199) {
+    return 'taker'
+  }
+
   if (tokenIndex === 191) {
     return 'gas-token'
   }

@@ -58,7 +58,10 @@ contract MesonTokens {
   ///     192-195: M & M equivalent
   ///       194:     ERC20 M
   ///       195:     M as core
-  ///     196-235: (Unspecified)
+  ///     196-199: M & M equivalent
+  ///       198:     ERC20 TAKER
+  ///       199:     TAKER as core
+  ///     200-235: (Unspecified)
   ///     236-239: MATIC & MATIC equivalent
   ///       236:     PoD MATIC
   ///       238:     ERC20 MATIC

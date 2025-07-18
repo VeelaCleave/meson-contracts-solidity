@@ -46,6 +46,8 @@ export const CategoryTokenMap: Record<number, string> = {
   191: 'gas-token',
   194: 'm',
   195: 'm',
+  198: 'taker',
+  199: 'taker',
   236: 'pol',
   238: 'pol',
   239: 'pol',
