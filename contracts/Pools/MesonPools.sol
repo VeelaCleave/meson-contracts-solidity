@@ -89,11 +89,11 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
   /// @dev Designed to be used by LPs (pool owners)
   /// @param addr The address to be added
   function addAuthorizedAddr(address addr) external {
-    require(poolOfAuthorizedAddr[addr] == 0, "Addr is authorized for another pool");
     address poolOwner = _msgSender();
     uint40 poolIndex = poolOfAuthorizedAddr[poolOwner];
     require(poolIndex != 0, "The signer does not register a pool");
     require(poolOwner == ownerOfPool[poolIndex], "Need the pool owner as the signer");
+    require(poolOfAuthorizedAddr[addr] == 0, "Addr is authorized for another pool");
     poolOfAuthorizedAddr[addr] = poolIndex;
 
     emit PoolAuthorizedAddrAdded(poolIndex, addr);
