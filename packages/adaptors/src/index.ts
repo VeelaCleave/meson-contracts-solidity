@@ -18,4 +18,6 @@ export * from './sui/type'
 export * from './ton/type'
 export * from './tron/type'
 
+export type * from './MesonSigner'
+
 export * as adaptors from './adaptors'

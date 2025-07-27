@@ -135,23 +135,25 @@ export interface IMesonClient<T extends MesonAddressFormat = MesonAddressFormat>
 
   ready(overrides?: CallOverrides): Promise<IMesonTokenWithAddress[]>
 
-  getTokenBalance (addr: string, tokenIndex: number): Promise<IMesonBalance>
+  getTokenBalance(addr: string, tokenIndex: number): Promise<IMesonBalance>
 
-  getBalance (addr: string): Promise<BigNumber>
+  getBalance(addr: string): Promise<BigNumber>
 
-  getBalanceInPool (owner: string, tokenIndex: number): Promise<IMesonBalance>
+  getBalanceInPool(owner: string, tokenIndex: number): Promise<IMesonBalance>
 
-  getTokenContract (tokenAddr: string): WithProvider<ERC20Contract>
+  getTokenContract(tokenAddr: string): WithProvider<ERC20Contract>
 
-  formatAddress (addr: string): string
+  formatAddress(addr: string): string
 
-  serviceFeeCollected (tokenIndex: number, overrides?: CallOverrides): Promise<IMesonBalance>
+  serviceFeeCollected(tokenIndex: number, overrides?: CallOverrides): Promise<IMesonBalance>
 }
 
-export interface IMesonAdaptorManager {
+export interface IMesonAdaptors {
 
   readonly rpcs: IMesonRpcs
   readonly presets: IMesonPresets
+
+  clipRecipient(addressFormat: MesonAddressFormat, recipient: string): string
 
   isRpcStatusReady(): boolean
 

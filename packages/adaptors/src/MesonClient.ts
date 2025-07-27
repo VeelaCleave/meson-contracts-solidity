@@ -6,7 +6,7 @@ import { ERC20Contract, IMesonBalance, IMesonNetwork, meson, MesonAddressFormat,
 import type { CallOverrides } from 'ethers'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
 import {
-  IMesonAdaptorManager,
+  IMesonAdaptors,
   IMesonClient,
   IMesonFailoverNetworkClient,
   IMesonTokenWithAddress,
@@ -22,10 +22,10 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
   public declare readonly networkId: string
   public declare readonly addressFormat: T
 
-  #adaptor: IMesonAdaptorManager
+  #adaptor: IMesonAdaptors
   #tokens: IMesonTokenWithAddress[] = []
 
-  constructor (adaptor: IMesonAdaptorManager, instance: WithProvider<MesonContract, T>, network: IMesonNetwork) {
+  constructor (adaptor: IMesonAdaptors, instance: WithProvider<MesonContract, T>, network: IMesonNetwork) {
 
     this.#adaptor = adaptor
     this.mesonInstance = instance

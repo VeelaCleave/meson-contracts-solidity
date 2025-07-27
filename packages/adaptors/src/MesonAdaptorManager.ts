@@ -10,12 +10,13 @@ import {
   ERC20Contract,
 } from '@mesonfi/base'
 import { MesonClient } from './MesonClient'
+import { MesonSigner } from './MesonSigner'
 import {
   IMesonNetworkClient,
   IMesonWallet,
   IMesonWalletWithExtension,
   MesonData,
-  IMesonAdaptorManager,
+  IMesonAdaptors,
   IMesonFailoverNetworkClient,
   WithProvider, IMesonClient,
 } from './types'
@@ -30,11 +31,13 @@ export interface MesonAdaptorManagerOptions {
   failoverTimeout?: number
 }
 
-export class MesonAdaptorManager implements IMesonAdaptorManager {
+export class MesonAdaptorManager implements IMesonAdaptors {
 
-  public readonly rpcs: IMesonRpcs
+  public declare rpcs: IMesonRpcs
 
-  public readonly presets: IMesonPresets
+  public declare presets: IMesonPresets
+
+  public readonly signer = new MesonSigner(this)
 
   private readonly clientMap: Record<string, IMesonClient> = {}
 
@@ -42,14 +45,22 @@ export class MesonAdaptorManager implements IMesonAdaptorManager {
 
   private readonly failoverMap: Record<string, IMesonFailoverNetworkClient> = {}
 
-  private readonly timeout: number
+  private declare timeout: number
 
-  constructor (options: MesonAdaptorManagerOptions) {
+  constructor (options?: MesonAdaptorManagerOptions) {
 
-    const { rpcManagerURL, getRpcURLs, presets } = options
+    if (options) {
+      this.init(options)
+    }
+  }
+
+  public init (options: MesonAdaptorManagerOptions) {
+
+    const { rpcManagerURL, getRpcURLs, presets, failoverTimeout } = options
+
+    this.timeout = failoverTimeout || 3000
 
     this.presets = presets
-    this.timeout = options.failoverTimeout || 3000
 
     if (getRpcURLs) {
 
@@ -99,6 +110,17 @@ export class MesonAdaptorManager implements IMesonAdaptorManager {
 
   public waitForRpcStatusReady (): Promise<void> {
     return this.rpcs.waitForReady()
+  }
+
+  public clipRecipient (addressFormat: MesonAddressFormat, recipient: string): string {
+
+    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+
+    if (!adaptor) {
+      throw new Error(`Adaptor for ${addressFormat} not found`)
+    }
+
+    return adaptor.clipRecipient(recipient)
   }
 
   public getFailoverNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, force = false): IMesonFailoverNetworkClient<T> {

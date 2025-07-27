@@ -15,3 +15,4 @@ export const useAdaptors = (options: MesonAdaptorManagerOptions) => new MesonAda
 
 export { MesonAdaptorManager } from './MesonAdaptorManager'
 export { MesonRpcMonitor } from './MesonRpcMonitor'
+export { MesonSigner, RemoteSwapSigner, NonEcdsaRemoteSwapSigner, EthersWalletSwapSigner } from './MesonSigner'
