@@ -3094,10 +3094,10 @@
     "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
     "tokens": [
       {
-        "name": "WBTC",
+        "name": "Wrapped BTC",
         "symbol": "WBTC",
         "decimals": 8,
-        "addr": "0x03c7054bcb39f7b2e5b2c7acb37583e32d70cfa3",
+        "addr": "0x0555E30da8f98308EdB960aa94C0Db47230d2B9c",
         "tokenIndex": 242
       },
       {
@@ -3112,7 +3112,15 @@
         "symbol": "USDT",
         "decimals": 6,
         "addr": "0x05d032ac25d322df992303dca074ee7392c117b9",
-        "tokenIndex": 2
+        "tokenIndex": 2,
+        "disabled": true
+      },
+      {
+        "name": "OpenUSDT",
+        "symbol": "oUSDT",
+        "decimals": 6,
+        "addr": "0x1217BfE6c773EEC6cc4A38b5Dc45B92292B6E189",
+        "tokenIndex": 10
       },
       {
         "name": "ETH",
