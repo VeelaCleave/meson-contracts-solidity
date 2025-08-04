@@ -4,7 +4,14 @@ import { Aptos as AptosClient, Network, AptosConfig } from '@aptos-labs/ts-sdk'
 
 export class ExtendedAptosClient extends AptosClient {
   constructor(url: string) {
-    super(new AptosConfig({ fullnode: url, indexer: `${url}/graphql`, network: Network.CUSTOM }))
+    super(new AptosConfig({
+      fullnode: url,
+      indexer: `https://api.mainnet.aptoslabs.com/v1/graphql`,
+      network: Network.CUSTOM,
+      clientConfig: {
+        API_KEY: process.env.APTOS_API_KEY,
+      }
+    }))
   }
 }
 
