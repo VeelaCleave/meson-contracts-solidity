@@ -15,3 +15,4 @@ export type * from './types'
 export * as meson from './meson'
 
 export type { IMesonSwapData } from './meson/MesonSwap'
+export type { IMesonBaseOptions } from './meson'

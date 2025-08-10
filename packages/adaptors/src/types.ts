@@ -112,8 +112,7 @@ export interface IMesonAdaptorConfig<T extends MesonAddressFormat = MesonAddress
 
   getMesonInstance(address: string, networkClient: IMesonFailoverNetworkClient<T> | IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<MesonContract, T>
 
-  getERC20Instance(address: string, adaptor: IMesonFailoverNetworkClient<T>): WithProvider<ERC20Contract, T>
-
+  getERC20Instance(address: string, adaptor: IMesonFailoverNetworkClient<T> | IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T>
 }
 
 export type WithProvider<K, T extends MesonAddressFormat = MesonAddressFormat> = Combine<{
@@ -153,6 +152,10 @@ export interface IMesonAdaptors {
   readonly rpcs: IMesonRpcs
   readonly presets: IMesonPresets
 
+  isAddress(addressFormat: MesonAddressFormat, address: string): boolean
+
+  formatAddress(addressFormat: MesonAddressFormat, address: string): string
+
   clipRecipient(addressFormat: MesonAddressFormat, recipient: string): string
 
   isRpcStatusReady(): boolean
@@ -160,6 +163,8 @@ export interface IMesonAdaptors {
   refreshAllRpcStatus(): Promise<void>
 
   waitForRpcStatusReady(): Promise<void>
+
+  getFailoverNetworkClient<T extends MesonAddressFormat = MesonAddressFormat>(networkId: string, force?: boolean): IMesonFailoverNetworkClient<T>
 
   getNetworkClient<T extends MesonAddressFormat = MesonAddressFormat>(networkId: string, url?: string): IMesonNetworkClient<T>
 
@@ -172,6 +177,10 @@ export interface IMesonAdaptors {
   getERC20Instance(tokenAddr: string, networkId: string): WithProvider<ERC20Contract>
 
   getMesonClient<T extends MesonAddressFormat = MesonAddressFormat>(networkId: string): IMesonClient<T>
+
+  getMesonInstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<MesonContract, T>
+
+  getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T>
 
   getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T>
 }

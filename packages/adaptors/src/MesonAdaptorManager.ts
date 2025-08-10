@@ -18,15 +18,15 @@ import {
   MesonData,
   IMesonAdaptors,
   IMesonFailoverNetworkClient,
-  WithProvider, IMesonClient,
+  WithProvider,
+  IMesonClient,
 } from './types'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
 
 import { MesonRpcMonitor } from './MesonRpcMonitor'
 
 export interface MesonAdaptorManagerOptions {
-  rpcManagerURL?: string
-  getRpcURLs?: () => Record<string, string[]>
+  rpcs: IMesonRpcs
   presets: IMesonPresets
   failoverTimeout?: number
 }
@@ -47,57 +47,13 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   private declare timeout: number
 
-  constructor (options?: MesonAdaptorManagerOptions) {
-
-    if (options) {
-      this.init(options)
-    }
-  }
-
   public init (options: MesonAdaptorManagerOptions) {
 
-    const { rpcManagerURL, getRpcURLs, presets, failoverTimeout } = options
+    const { rpcs, presets, failoverTimeout } = options
 
     this.timeout = failoverTimeout || 3000
-
     this.presets = presets
-
-    if (getRpcURLs) {
-
-      const rpcs = new MesonRpcMonitor({
-        getRpcURLs,
-        presets,
-        adaptors: this,
-      })
-
-      this.rpcs = rpcs
-      this.initRpcMonitor(rpcs)
-      return
-    }
-
-    if (rpcManagerURL) {
-
-      const loader = new meson.Rpcs(rpcManagerURL)
-
-      const rpcs = new MesonRpcMonitor({
-        getRpcURLs: () => {
-
-          const status = loader.getAllHealthyRpcStatus()
-
-          return Object.fromEntries(Object.entries(status).map(([networkId, data]) => {
-            return [networkId, data.map(status => status.url)]
-          }))
-        },
-        presets,
-        adaptors: this,
-      })
-
-      this.rpcs = rpcs
-      this.initRpcMonitor(rpcs, loader)
-      return
-    }
-
-    throw new Error('Either rpcManagerURL or getRpcURLs must be provided')
+    this.rpcs = rpcs
   }
 
   public isRpcStatusReady (): boolean {
@@ -110,6 +66,28 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   public waitForRpcStatusReady (): Promise<void> {
     return this.rpcs.waitForReady()
+  }
+
+  public isAddress (addressFormat: MesonAddressFormat, address: string): boolean {
+
+    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+
+    if (!adaptor) {
+      throw new Error(`Adaptor for ${addressFormat} not found`)
+    }
+
+    return adaptor.isAddress(address)
+  }
+
+  public formatAddress (addressFormat: MesonAddressFormat, address: string): string {
+
+    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+
+    if (!adaptor) {
+      throw new Error(`Adaptor for ${addressFormat} not found`)
+    }
+
+    return adaptor.formatAddress(address)
   }
 
   public clipRecipient (addressFormat: MesonAddressFormat, recipient: string): string {
@@ -267,15 +245,30 @@ export class MesonAdaptorManager implements IMesonAdaptors {
     return client
   }
 
-  public getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T> {
+  public getMesonInstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<MesonContract, T> {
 
     const networkId = wallet.networkClient.networkId
     const network = this.presets.getNetworkByNetworkId(networkId)
     const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
 
-    const contract = getMesonInstance(network.mesonAddress, wallet)
+    return getMesonInstance(network.mesonAddress, wallet)
+  }
 
-    return new MesonClient<T>(this, contract, network)
+  public getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T> {
+
+    const networkId = wallet.networkClient.networkId
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+
+    return getERC20Instance(network.mesonAddress, wallet)
+  }
+
+  public getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T> {
+
+    const networkId = wallet.networkClient.networkId
+    const network = this.presets.getNetworkByNetworkId(networkId)
+
+    return new MesonClient<T>(this, this.getMesonInstanceByWallet(wallet), network)
   }
 
   private getCachedNetworkClient<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string, url: string): IMesonNetworkClient<T> {

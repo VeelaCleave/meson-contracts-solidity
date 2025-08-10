@@ -63,6 +63,8 @@ export interface IMesonNetwork<T extends IMesonToken = IMesonToken> extends Omit
 
   readonly networkId: string
 
+  readonly coreDecimals: number
+
   readonly tokens: T[]
 
   getData(): IMesonNetworkData
