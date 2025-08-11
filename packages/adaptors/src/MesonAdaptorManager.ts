@@ -254,13 +254,13 @@ export class MesonAdaptorManager implements IMesonAdaptors {
     return getMesonInstance(network.mesonAddress, wallet)
   }
 
-  public getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T> {
+  public getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat> (address: string, wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T> {
 
     const networkId = wallet.networkClient.networkId
     const network = this.presets.getNetworkByNetworkId(networkId)
     const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
 
-    return getERC20Instance(network.mesonAddress, wallet)
+    return getERC20Instance(address, wallet)
   }
 
   public getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat> (wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T> {

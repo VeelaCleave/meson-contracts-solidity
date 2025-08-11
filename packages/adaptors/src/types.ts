@@ -180,7 +180,7 @@ export interface IMesonAdaptors {
 
   getMesonInstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<MesonContract, T>
 
-  getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T>
+  getERC20InstanceByWallet<T extends MesonAddressFormat = MesonAddressFormat>(address: string, wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): WithProvider<ERC20Contract, T>
 
   getMesonClientByWallet<T extends MesonAddressFormat = MesonAddressFormat>(wallet: IMesonWallet<T> | IMesonWalletWithExtension<T>): IMesonClient<T>
 }
