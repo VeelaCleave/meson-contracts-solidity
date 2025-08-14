@@ -8,7 +8,7 @@ import { IMesonTronFailoverNetworkClient, IMesonTronWallet } from './type'
 export class TronWallet implements IMesonTronWallet {
 
   public static fromExtension (ext: MesonData, client: IMesonTronFailoverNetworkClient): TronWallet {
-    return new TronWallet(client, ext)
+    return new TronWallet(client, ext.signer)
   }
 
   public static fromPrivateKey (privateKey: string, client: IMesonTronFailoverNetworkClient): TronWallet {

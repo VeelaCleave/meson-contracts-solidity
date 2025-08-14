@@ -42,7 +42,10 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
   }
 
   public async getBlockNumber () {
-    return Number(0)
+
+    const { lastBlockNumber } = await this.getBlockInfo()
+
+    return Number(lastBlockNumber)
   }
 
   public async getGasPrice () {
@@ -75,13 +78,13 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
   public async send (method: string, params: MesonData) {
     if (method === 'eth_getBlockByNumber') {
       if (params[0] === 'latest') {
-        return this.#getTransactionBlock(mesonAddress)
+        return this._getTransactionBlock(mesonAddress)
       }
     } else if (method === 'eth_getBlockByHash') {
       if (params[0] === 'n/a') {
         return {}
       }
-      return this.#getTransactionBlock(mesonAddress, params[0])
+      return this._getTransactionBlock(mesonAddress, params[0])
     } else if (method === 'eth_getTransactionByHash' || method === 'eth_getTransactionReceipt') {
       return await this.waitForTransaction(params[0])
     }
@@ -92,7 +95,7 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
     return this._wrapSuiTx(txRes)
   }
 
-  async #getTransactionBlock (digest: string, cursor = null) {
+  private async _getTransactionBlock (digest: string, cursor = null) {
     const result = await this.queryTransactionBlocks({
       filter: { InputObject: digest },
       options: { showInput: true },
@@ -110,7 +113,7 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
   }
 
   public _wrapSuiTx (txRes: SuiTransactionBlockResponse) {
-    const moveCalls = this.#moveCallsFromTxResponse(txRes)
+    const moveCalls = this._moveCallsFromTxResponse(txRes)
 
     return {
       blockHash: 'n/a',
@@ -125,7 +128,7 @@ export class SuiNetworkClient extends MesonNetworkClientBase<'sui'> implements I
     }
   }
 
-  #moveCallsFromTxResponse (txRes: SuiTransactionBlockResponse) {
+  private _moveCallsFromTxResponse (txRes: SuiTransactionBlockResponse) {
     const txData = txRes.transaction?.data.transaction
     if (txData?.kind === 'ProgrammableTransaction') {
       return txData.transactions.map(tx => {

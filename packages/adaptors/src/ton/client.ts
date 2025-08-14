@@ -16,13 +16,13 @@ export class TonNetworkClient extends MesonNetworkClientBase<'ton'> implements I
 
   readonly tokens: IMesonToken[]
 
-  #tonApi: TonApi<HttpClient>
+  private _tonApi: TonApi<HttpClient>
 
   constructor (url: string, network: IMesonNetwork) {
 
     super(url, network)
 
-    this.#tonApi = new TonApi(new HttpClient({
+    this._tonApi = new TonApi(new HttpClient({
       baseUrl: network.metadata.url_tonconsole,
       baseApiParams: {
         headers: {
@@ -80,15 +80,15 @@ export class TonNetworkClient extends MesonNetworkClientBase<'ton'> implements I
     return []
   }
 
-  async #getTransaction (hash: string) {
-    return await this.#tonApi.traces.getTrace(hash)
+  private async _getTransaction (hash: string) {
+    return await this._tonApi.traces.getTrace(hash)
   }
 
   async send (method, params) {
     if (method === 'eth_getTransactionByHash') {
-      return this._wrapTonTx(await this.#getTransaction(params[0]))
+      return this._wrapTonTx(await this._getTransaction(params[0]))
     } else if (method === 'eth_getTransactionReceipt') {
-      return this._wrapTonTx(await this.#getTransaction(params[0]))
+      return this._wrapTonTx(await this._getTransaction(params[0]))
     }
 
     if (method === 'eth_getBlockByNumber') {
@@ -109,7 +109,7 @@ export class TonNetworkClient extends MesonNetworkClientBase<'ton'> implements I
       const tryGetTransaction = async () => {
         let info: Trace
         try {
-          info = await this.#getTransaction(hash)
+          info = await this._getTransaction(hash)
         } catch {
         }
         if (Object.keys(info || {}).length) {

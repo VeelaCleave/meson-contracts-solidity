@@ -7,7 +7,6 @@ import {
   ERC20Contract, IMesonBalance,
   IMesonNetwork,
   IMesonPresets,
-  IMesonRpcs,
   MesonAddressFormat,
   MesonContract,
 } from '@mesonfi/base'
@@ -149,20 +148,11 @@ export interface IMesonClient<T extends MesonAddressFormat = MesonAddressFormat>
 
 export interface IMesonAdaptors {
 
-  readonly rpcs: IMesonRpcs
-  readonly presets: IMesonPresets
-
   isAddress(addressFormat: MesonAddressFormat, address: string): boolean
 
   formatAddress(addressFormat: MesonAddressFormat, address: string): string
 
   clipRecipient(addressFormat: MesonAddressFormat, recipient: string): string
-
-  isRpcStatusReady(): boolean
-
-  refreshAllRpcStatus(): Promise<void>
-
-  waitForRpcStatusReady(): Promise<void>
 
   getFailoverNetworkClient<T extends MesonAddressFormat = MesonAddressFormat>(networkId: string, force?: boolean): IMesonFailoverNetworkClient<T>
 

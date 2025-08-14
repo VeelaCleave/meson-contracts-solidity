@@ -47,7 +47,7 @@ export class SolanaNetworkClient extends MesonNetworkClientBase<'solana'> implem
     }
   }
 
-  async detectNetwork (): Promise<string> {
+  async _detectNetwork (): Promise<string> {
     return (await this.getLatestBlockhash('finalized')).blockhash
   }
 
@@ -96,13 +96,13 @@ export class SolanaNetworkClient extends MesonNetworkClientBase<'solana'> implem
       const block = await this.getBlock(number, params[1])
       return _wrapSolanaBlock(block)
     } else if (method === 'eth_getTransactionByHash') {
-      return this.#getTransaction(params[0])
+      return this._getTransaction(params[0])
     } else if (method === 'eth_getTransactionReceipt') {
-      return this.#getTransaction(params[0], 1)
+      return this._getTransaction(params[0], 1)
     }
   }
 
-  async #getTransaction (hash: string, confirmations?: number) {
+  private async _getTransaction (hash: string, confirmations?: number) {
     const result = await this.getTransaction(hash, {
       maxSupportedTransactionVersion: 0,
       commitment: confirmations ? 'finalized' : 'confirmed',
@@ -114,7 +114,7 @@ export class SolanaNetworkClient extends MesonNetworkClientBase<'solana'> implem
     return new Promise<WrappedTransaction>((resolve, reject) => {
       const tryGetTransaction = async () => {
         try {
-          const info = await this.#getTransaction(hash, confirmations)
+          const info = await this._getTransaction(hash, confirmations)
           if (info) {
             clearInterval(h)
             resolve(info)

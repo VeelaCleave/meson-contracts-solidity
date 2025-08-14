@@ -4,13 +4,11 @@
 import {
   meson,
   IMesonPresets,
-  IMesonRpcs,
   MesonAddressFormat,
   MesonContract,
   ERC20Contract,
 } from '@mesonfi/base'
 import { MesonClient } from './MesonClient'
-import { MesonSigner } from './MesonSigner'
 import {
   IMesonNetworkClient,
   IMesonWallet,
@@ -23,21 +21,13 @@ import {
 } from './types'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
 
-import { MesonRpcMonitor } from './MesonRpcMonitor'
-
 export interface MesonAdaptorManagerOptions {
-  rpcs: IMesonRpcs
+  getNetworkUrls: (networkId: string) => string[]
   presets: IMesonPresets
   failoverTimeout?: number
 }
 
 export class MesonAdaptorManager implements IMesonAdaptors {
-
-  public declare rpcs: IMesonRpcs
-
-  public declare presets: IMesonPresets
-
-  public readonly signer = new MesonSigner(this)
 
   private readonly clientMap: Record<string, IMesonClient> = {}
 
@@ -45,27 +35,19 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   private readonly failoverMap: Record<string, IMesonFailoverNetworkClient> = {}
 
-  private declare timeout: number
+  private declare getNetworkUrls: (networkId: string) => string[]
+
+  private presets: IMesonPresets
+
+  private timeout: number
 
   public init (options: MesonAdaptorManagerOptions) {
 
-    const { rpcs, presets, failoverTimeout } = options
+    const { getNetworkUrls, presets, failoverTimeout } = options
 
     this.timeout = failoverTimeout || 3000
     this.presets = presets
-    this.rpcs = rpcs
-  }
-
-  public isRpcStatusReady (): boolean {
-    return this.rpcs.isReady
-  }
-
-  public refreshAllRpcStatus (): Promise<void> {
-    return this.rpcs.refreshAllRpcStatus()
-  }
-
-  public waitForRpcStatusReady (): Promise<void> {
-    return this.rpcs.waitForReady()
+    this.getNetworkUrls = getNetworkUrls
   }
 
   public isAddress (addressFormat: MesonAddressFormat, address: string): boolean {
@@ -110,7 +92,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
     const res: IMesonFailoverNetworkClient<T> = new Proxy({} as MesonData, {
       get: (_, p) => {
 
-        const urls = this.rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+        const urls = this.getNetworkUrls(networkId)
 
         if (!urls.length) {
           const network = this.presets.getNetworkByNetworkId(networkId)
@@ -182,21 +164,14 @@ export class MesonAdaptorManager implements IMesonAdaptors {
       return this.getCachedNetworkClient(networkId, url)
     }
 
-    if (this.isRpcStatusReady()) {
+    const urls = this.getNetworkUrls(networkId)
 
-      const urls = this.rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
-
-      if (!urls.length) {
-        const network = this.presets.getNetworkByNetworkId(networkId)
-        urls.push(network.url)
-      }
-
-      return this.getCachedNetworkClient(networkId, meson.getRandom(urls))
+    if (!urls.length) {
+      const network = this.presets.getNetworkByNetworkId(networkId)
+      urls.push(network.url)
     }
 
-    const network = this.presets.getNetworkByNetworkId(networkId)
-
-    return this.getCachedNetworkClient(networkId, network.url)
+    return this.getCachedNetworkClient(networkId, meson.getRandom(urls))
   }
 
   public getWalletByPrivateKey<T extends MesonAddressFormat = MesonAddressFormat> (privateKey: string, networkId: string): IMesonWallet<T> {
@@ -290,21 +265,5 @@ export class MesonAdaptorManager implements IMesonAdaptors {
     this.networkClientMap[network.addressFormat][url] = client
 
     return client
-  }
-
-  private initRpcMonitor (rpcs: MesonRpcMonitor, loader?: IMesonRpcs): void {
-
-    if (!loader) {
-      rpcs.refreshAllRpcStatus().catch(console.error)
-      return
-    }
-
-    loader.refreshAllRpcStatus().then(() => {
-
-      const status = loader.getAllHealthyRpcStatus()
-
-      rpcs.setAllRpcStatus(status)
-      return rpcs.refreshAllRpcStatus()
-    })
   }
 }

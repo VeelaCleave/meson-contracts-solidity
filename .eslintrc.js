@@ -32,9 +32,9 @@ module.exports = {
     },
   ],
   ignorePatterns: [
-    'packages/adaptors/src/*/contract.ts',
-    'packages/adaptors/src/*/client.ts',
-    'packages/adaptors/src/*/wallet.ts',
+    // 'packages/adaptors/src/*/contract.ts',
+    // 'packages/adaptors/src/*/client.ts',
+    // 'packages/adaptors/src/*/wallet.ts',
     'packages/sdk/',
     'packages/presets/',
     'lib/',

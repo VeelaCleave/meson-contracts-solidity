@@ -3,7 +3,7 @@
  */
 import { utils, Wallet } from 'ethers'
 
-import { meson } from '@mesonfi/base'
+import { IMesonPresets, meson } from '@mesonfi/base'
 
 import { IMesonAdaptors, MesonData } from './types'
 
@@ -46,8 +46,11 @@ export class MesonSigner {
 
   public readonly adaptors: IMesonAdaptors
 
-  constructor (adaptors: IMesonAdaptors) {
+  public readonly presets: IMesonPresets
+
+  constructor (adaptors: IMesonAdaptors, presets: IMesonPresets) {
     this.adaptors = adaptors
+    this.presets = presets
   }
 
   hashRequest (encoded: string, testnet?: boolean): string {
@@ -70,7 +73,7 @@ export class MesonSigner {
   prehashRelease (encoded: string, recipient: string, testnet?: boolean): string {
 
     const swap = meson.Swap.decode(encoded)
-    const network = this.adaptors.presets.getNetworkFromShortCoinType(swap.outChain)
+    const network = this.presets.getNetworkFromShortCoinType(swap.outChain)
 
     if (fromTron(encoded)) {
       const header = nonTyped(encoded) ? '\x19TRON Signed Message:\n53\n' : '\x19TRON Signed Message:\n32\n'
@@ -105,7 +108,7 @@ export class MesonSigner {
   hashWithdraw (encoded: string, recipient: string): string {
 
     const swap = meson.Swap.decode(encoded)
-    const network = this.adaptors.presets.getNetworkFromShortCoinType(swap.outChain)
+    const network = this.presets.getNetworkFromShortCoinType(swap.outChain)
 
     return utils.keccak256(
       utils.solidityPack(
@@ -300,7 +303,7 @@ export class RemoteSwapSigner implements IMesonSwapSigner {
   public async signSwapRelease (encoded: string, recipient: string, testnet?: boolean): Promise<CompactSignature> {
 
     const swap = meson.Swap.decode(encoded)
-    const network = this.signer.adaptors.presets.getNetworkFromShortCoinType(swap.outChain)
+    const network = this.signer.presets.getNetworkFromShortCoinType(swap.outChain)
 
     let signature: string
     if (fromTron(encoded)) {

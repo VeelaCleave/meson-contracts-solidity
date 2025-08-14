@@ -7,6 +7,7 @@ import { MesonAdaptorManager } from './MesonAdaptorManager'
 import { MesonRpcMonitor } from './MesonRpcMonitor'
 import { IMesonAdaptors } from './types'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
+import { MesonSigner } from './MesonSigner'
 
 import * as aptos from './aptos'
 import * as bitcoin from './bitcoin'
@@ -50,6 +51,8 @@ export class MesonNode implements IMesonNode {
 
   public readonly adaptors: IMesonAdaptors
 
+  public readonly signer: MesonSigner
+
   public readonly loader?: IMesonRpcs
 
   constructor (options: IMesonAdaptorNodeOptions) {
@@ -64,6 +67,7 @@ export class MesonNode implements IMesonNode {
 
     const presets = this.presets = meson.useNetworks(mesonOptions)
     const adaptors = this.adaptors = new MesonAdaptorManager()
+    this.signer = new MesonSigner(adaptors, presets)
 
     const [rpcs, loader] = this.initRpcs(getRpcURLs, rpcManagerURL)
 
@@ -71,9 +75,20 @@ export class MesonNode implements IMesonNode {
     this.loader = loader
 
     adaptors.init({
-      failoverTimeout: failoverTimeout || 15000,
-      rpcs,
       presets,
+      failoverTimeout: failoverTimeout || 15000,
+      getNetworkUrls: networkId => {
+
+        if (rpcs.isReady) {
+          return rpcs.getHealthyRpcStatus(networkId).map(item => item.url)
+        }
+
+        if (loader && loader.isReady) {
+          return loader.getHealthyRpcStatus(networkId).map(item => item.url)
+        }
+
+        return []
+      },
     })
 
     if (autoInit) {
@@ -99,6 +114,18 @@ export class MesonNode implements IMesonNode {
     } catch (e) {
       console.error('Failed to refresh RPC status:', e)
     }
+  }
+
+  public isRpcStatusReady (): boolean {
+    return this.rpcs.isReady
+  }
+
+  public refreshAllRpcStatus (): Promise<void> {
+    return this.rpcs.refreshAllRpcStatus()
+  }
+
+  public waitForRpcStatusReady (): Promise<void> {
+    return this.rpcs.waitForReady()
   }
 
   private initRpcs (getRpcURLs?: () => Record<string, string[]>, rpcManagerURL?: string): [MesonRpcMonitor, IMesonRpcs?] {

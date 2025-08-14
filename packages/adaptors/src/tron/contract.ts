@@ -18,7 +18,9 @@ export class TronContract {
   constructor (address: string, abi, adaptor: TronWallet | IMesonTronFailoverNetworkClient) {
     this.wallet = (adaptor instanceof TronWallet) ? adaptor : null
     this.networkClient = (adaptor instanceof TronWallet) ? adaptor.networkClient : adaptor
-    this.#contract = this.networkClient.contract(abi, address)
+    this.#contract = this.wallet
+      ? this.wallet.tronWeb.contract(abi, address)
+      : this.networkClient.contract(abi, address)
 
     Object.entries(this.#contract.methodInstances)
       .forEach(([name, { abi }]: [string, {abi: any}]) => {
