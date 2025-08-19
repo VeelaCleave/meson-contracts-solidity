@@ -198,15 +198,23 @@ contract MesonHelpers is MesonConfig, Context {
     return uint48((encodedSwap & 0xFF000000) << 16) | poolIndex;
   }
 
+  /// @notice Encode `postedSwap` from `initiator` and `poolIndex`
+  /// See variable `_postedSwaps` in `MesonSwap.sol` for the defination of `postedSwap`
+  function _postedSwapFrom(address initiator, uint40 poolIndex, bool tokenNotFromInitiator)
+    internal pure returns (uint208)
+  {
+    return (tokenNotFromInitiator ? (uint208(1) << 200) : uint208(0)) | uint160(initiator) | poolIndex;
+  }
+
   /// @notice Decode `initiator` from `postedSwap`
   /// See variable `_postedSwaps` in `MesonSwap.sol` for the defination of `postedSwap`
-  function _initiatorFromPosted(uint200 postedSwap) internal pure returns (address) {
+  function _initiatorFromPosted(uint208 postedSwap) internal pure returns (address) {
     return address(uint160(postedSwap >> 40));
   }
 
   /// @notice Decode `poolIndex` from `postedSwap`
   /// See variable `_postedSwaps` in `MesonSwap.sol` for the defination of `postedSwap`
-  function _poolIndexFromPosted(uint200 postedSwap) internal pure returns (uint40) {
+  function _poolIndexFromPosted(uint208 postedSwap) internal pure returns (uint40) {
     return uint40(postedSwap);
   }
   

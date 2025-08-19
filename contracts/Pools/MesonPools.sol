@@ -127,7 +127,7 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
     emit PoolOwnerTransferred(poolIndex, poolOwner, addr);
   }
 
-  function lock(uint256 encodedSwap, bytes32 r, bytes32 yParityAndS, address initiator) external {
+  function lock(uint256 encodedSwap, bytes32, bytes32, address initiator) external {
     // deprecated
     lockSwap(encodedSwap, initiator);
   }
@@ -354,6 +354,4 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
     require(_outChainFrom(encodedSwap) == SHORT_COIN_TYPE, "Swap not for this chain");
     _;
   }
-
-  function _isPremiumManager() internal view virtual returns (bool) {}
 }

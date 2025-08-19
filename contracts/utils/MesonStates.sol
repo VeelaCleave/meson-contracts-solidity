@@ -57,6 +57,8 @@ contract MesonStates is MesonTokens, MesonHelpers {
   /// See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps
   uint256[50] private __gap;
 
+  function _isPremiumManager() internal view virtual returns (bool) {}
+
   function poolTokenBalance(address token, address addr) external view returns (uint256) {
     uint8 tokenIndex = indexOfToken[token];
     uint40 poolIndex = poolOfAuthorizedAddr[addr];

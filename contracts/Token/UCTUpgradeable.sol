@@ -46,7 +46,7 @@ contract UCTUpgradeable is UUPSUpgradeable, ERC20Upgradeable {
     }
   }
 
-  function _authorizeUpgrade(address newImplementation) internal override {
+  function _authorizeUpgrade(address) internal view override {
     require(_msgSender() == _owner, "Unauthorized");
   }
 

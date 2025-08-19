@@ -98,7 +98,7 @@ contract MesonTokens {
   /// See https://docs.openzeppelin.com/contracts/4.x/upgradeable#storage_gaps
   uint256[50] private __gap;
 
-  function _isCoreToken(uint8 tokenIndex) internal returns (bool) {
+  function _isCoreToken(uint8 tokenIndex) internal pure returns (bool) {
     return (tokenIndex >= 49 && tokenIndex <= 64) || ((tokenIndex > 190) && ((tokenIndex % 4) == 3));
   }
 

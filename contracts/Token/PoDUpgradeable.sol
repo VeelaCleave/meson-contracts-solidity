@@ -36,7 +36,7 @@ contract PoDUpgradeable is UUPSUpgradeable, ERC20Upgradeable {
     _mint(account, amount);
   }
 
-  function _authorizeUpgrade(address newImplementation) internal override {
+  function _authorizeUpgrade(address) internal view override {
     require(_msgSender() == _owner, "Unauthorized");
   }
 
