@@ -411,7 +411,29 @@ export class MesonClient {
     }, this._signer)
   }
 
-  async postSwap(signedRequest: SignedSwapRequestData, poolIndex?: number, ...overrides: [CallOverrides?]) {
+  async postSwap(encoded: string, initiator: string, poolIndex: number, overrides?: CallOverrides, populate?: boolean) {
+    const opt: CallOverrides = { ...overrides }
+    const swap = Swap.decode(encoded)
+    if (this.isCoreToken(swap.inToken)) {
+      opt.value = BigNumber.from(swap.amount).mul(10 ** (this.coreDecimals - 6))
+    }
+    if (populate) {
+      return this.#mesonInstance.populateTransaction?.postSwap(
+        encoded,
+        initiator,
+        poolIndex,
+        opt
+      )
+    }
+    return this.#mesonInstance.postSwap(
+      encoded,
+      initiator,
+      poolIndex,
+      opt
+    )
+  }
+
+  async postSwapWithSignature(signedRequest: SignedSwapRequestData, poolIndex?: number, ...overrides: [CallOverrides?]) {
     if (typeof poolIndex === 'undefined') {
       const signer = await this.getSignerAddress()
       poolIndex = await this.poolOfAuthorizedAddr(signer)
@@ -420,23 +442,17 @@ export class MesonClient {
       }
     }
     const sig = utils.splitSignature(signedRequest.signature)
-    if (signedRequest.fromContract) {
-      return this.#mesonInstance.postSwapFromContract(
-        signedRequest.encoded,
-        utils.solidityPack(['address', 'uint40'], [signedRequest.initiator, poolIndex]),
-        signedRequest.fromContract,
-        ...overrides
-      )
-    }
-    return this.#mesonInstance.postSwap(
+    return this.#mesonInstance.postSwapWithSignature(
       signedRequest.encoded,
       sig.r,
       sig.yParityAndS,
-      utils.solidityPack(['address', 'uint40'], [signedRequest.initiator, poolIndex]),
+      signedRequest.initiator,
+      poolIndex,
       ...overrides
     )
   }
 
+  // deprecated
   async postSwapFromInitiator(encoded: string, initiator: string, poolIndex: number, overrides?: CallOverrides, populate?: boolean) {
     const opt: CallOverrides = { ...overrides }
     const swap = Swap.decode(encoded)

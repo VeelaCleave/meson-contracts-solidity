@@ -154,9 +154,9 @@ function _wrapStarknetTx(raw: RPCSPEC07.TransactionWithHash) {
     blockHash: 'n/a',
     hash: transaction_hash,
     from: sender_address,
-    to: parsed[0].to,
-    value: '0',
+    to: parsed.map(d => d.to),
     input: parsed,
+    value: '0',
   }
 }
 

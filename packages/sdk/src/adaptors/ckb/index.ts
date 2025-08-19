@@ -314,8 +314,9 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
                 name = swapOut ? 'cancelSwap' : 'unlock'
               }
             } else if (swapOut) {
-              name = 'postSwapFromInitiator'
-              args.postingValue = BigNumber.from(initiator + '0000000001')
+              name = 'postSwap'
+              args.initiator = initiator
+              args.poolIndex = 1
             } else {
               name = 'lockSwap'
             }
@@ -440,13 +441,12 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
               const swap = Swap.decode(args[0])
               let udtType: Script
 
-              if (prop === 'postSwapFromInitiator' || prop === 'lockSwap') {
+              if (prop === 'postSwap' || prop === 'lockSwap') {
                 let swapAmount: number
                 let sigTimeLockScript: Script
                 let refCells
-                if (prop === 'postSwapFromInitiator') {
-                  const [_, postingValue] = args
-                  const initiator = postingValue.substring(0, 42)
+                if (prop === 'postSwap') {
+                  const [_, initiator, poolIndex] = args
                   swapAmount = swap.amount.toNumber() * 100
                   sigTimeLockScript = _generateSigTimeLock(swap.encoded, initiator, lpWallet.pkh, signer.pkh)
                   udtType = _udtTypeFromIndex(swap.inToken)
@@ -514,7 +514,7 @@ export function getContract(address: string, abi, adaptor: CkbAdaptor) {
                   .push({ depType: 'code', outPoint: { txHash: metadata.tx_hash_xudt, index: '0x0' } })
                 )
 
-                if (prop === 'postSwapFromInitiator') {
+                if (prop === 'postSwap') {
                   txSkeleton = txSkeleton.update('cellDeps', cellDeps => cellDeps
                     .push({ depType: 'depGroup', outPoint: { txHash: metadata.tx_hash_joyid, index: '0x0' } })
                   )

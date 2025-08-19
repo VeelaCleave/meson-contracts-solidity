@@ -53,7 +53,7 @@ export default class SolanaAdaptor implements IAdaptor {
 
   async getCode(addr: string): Promise<string> {
     const accountInfo = await this.client.getAccountInfo(new SolPublicKey(addr))
-    return accountInfo.executable ? '0x1' : '0x'
+    return accountInfo?.executable ? '0x1' : '0x'
   }
 
   async getLogs(filter) {
