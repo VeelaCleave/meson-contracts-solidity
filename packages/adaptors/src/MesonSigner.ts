@@ -13,7 +13,6 @@ export interface SignedSwapRequestData {
   testnet?: boolean
   encoded: string
   initiator: string
-  fromContract?: string
   signature: CompactSignature
 }
 

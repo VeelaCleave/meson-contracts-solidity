@@ -3,7 +3,7 @@
  */
 import { BigNumber } from '@ethersproject/bignumber'
 import { ERC20Contract, IMesonBalance, IMesonNetwork, meson, MesonAddressFormat, MesonContract } from '@mesonfi/base'
-import type { CallOverrides } from 'ethers'
+import { CallOverrides, utils, type Wallet } from 'ethers'
 import { adaptorConfigs } from './MesonAdaptorConfigManager'
 import {
   IMesonAdaptors,
@@ -12,6 +12,7 @@ import {
   IMesonTokenWithAddress,
   WithProvider,
 } from './types'
+import { SignedSwapRequestData } from './MesonSigner'
 
 export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> implements IMesonClient<T> {
 
@@ -123,6 +124,66 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
 
     return formatAddress(addr)
   }
+
+  async postSwap (encoded: string, initiator: string, poolIndex: number, overrides?: CallOverrides, populate?: boolean) {
+
+    const opt: CallOverrides = { ...overrides }
+    const swap = meson.Swap.decode(encoded)
+
+    if (meson.isCoreTokenIndex(swap.inToken)) {
+      opt.value = BigNumber.from(swap.amount).mul(10 ** (this.coreDecimals - 6))
+    }
+
+    if (populate) {
+      return this.mesonInstance.populateTransaction?.postSwap(
+        encoded,
+        initiator,
+        poolIndex,
+        opt,
+      )
+    }
+
+    return this.mesonInstance.postSwap(
+      encoded,
+      initiator,
+      poolIndex,
+      opt,
+    )
+  }
+
+  async poolOfAuthorizedAddr (addr: string, ...overrides: [CallOverrides?]) {
+    return await this.mesonInstance.poolOfAuthorizedAddr(addr, ...overrides)
+  }
+
+  async getSignerAddress (): Promise<string> {
+    const signer = this.mesonInstance.signer as Wallet
+    const address = signer.address || await signer.getAddress()
+    return this.formatAddress(address)
+  }
+
+  async postSwapWithSignature (signedRequest: SignedSwapRequestData, poolIndex?: number, ...overrides: [CallOverrides?]) {
+
+    if (typeof poolIndex === 'undefined') {
+      const signer = await this.getSignerAddress()
+      poolIndex = await this.poolOfAuthorizedAddr(signer)
+      if (!poolIndex) {
+        throw new Error(`Address ${signer} not registered. Please call depositAndRegister first.`)
+      }
+    }
+
+    const sig = utils.splitSignature(signedRequest.signature)
+
+    return this.mesonInstance.postSwapWithSignature(
+      signedRequest.encoded,
+      sig.r,
+      sig.yParityAndS,
+      signedRequest.initiator,
+      poolIndex,
+      ...overrides,
+    )
+  }
+
+  // deprecated
 
   async #asyncGetTokenAddr (tokenIndex: number, overrides?: CallOverrides) {
 

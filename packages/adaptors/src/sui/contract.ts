@@ -160,8 +160,11 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
 
             const args: any = { encodedSwap: rawArgs[0] }
             switch (name) {
-              case 'postSwapFromInitiator':
+              case 'postSwapFromInitiator': // TODO: update contract and remove
                 args.postingValue = BigNumber.from(utils.solidityPack(['address', 'uint40'], [rawArgs[1], rawArgs[2]]))
+              case 'postSwap':
+                args.initiator = rawArgs[1]
+                args.poolIndex = rawArgs[2]
                 break
               case 'bondSwap':
               case 'cancelSwap':
@@ -411,15 +414,16 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
               ]
             } else {
               const swap = meson.Swap.decode(args[0])
-              if (prop === 'postSwapFromInitiator') {
-                const [_, postingValue] = args
+              if (prop === 'postSwap') {
+                payload.target = `${address}::${module}::postSwapFromInitiator` // TODO: update contract
+                const [_, initiator, poolIndex] = args
                 const tokenAddr = await getTokenAddr(swap.inToken)
                 const coinList = await pickCoinObjects(tokenAddr, swap.amount)
                 payload.typeArguments = [tokenAddr]
                 payload.arguments = [
                   _vectorize(transaction, swap.encoded),
-                  _vectorize(transaction, postingValue.substring(0, 42)), // initiator
-                  transaction.pure.u64(`0x${postingValue.substring(42)}`), // pool_index
+                  _vectorize(transaction, initiator),
+                  transaction.pure.u64(poolIndex),
                   transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
                   transaction.object('0x6'),
                   transaction.object(metadata.storeG),
@@ -529,7 +533,7 @@ function _findMesonMethodModule (method) {
       'directRelease',
       'simpleRelease',
     ],
-    MesonSwap: ['postSwapFromInitiator', 'bondSwap', 'cancelSwap', 'executeSwap'],
+    MesonSwap: ['postSwap', 'bondSwap', 'cancelSwap', 'executeSwap'],
   }
 
   for (const module of Object.keys(moduleMethods)) {

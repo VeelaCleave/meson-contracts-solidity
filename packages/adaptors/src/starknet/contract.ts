@@ -1,14 +1,15 @@
 /**
  * @file contract
  */
-import {meson} from '@mesonfi/base';
-import {BigNumber, utils} from 'ethers';
-import {Account as StarkAccount, CallData, Contract as StarkContract} from 'starknet';
-import {MesonData} from '../types';
-import {IMesonStarknetFailoverNetworkClient} from './type';
-import {StarkWallet} from './wallet';
+import { meson } from '@mesonfi/base'
+import { BigNumber, utils } from 'ethers'
+import { Account as StarkAccount, CallData, Contract as StarkContract } from 'starknet'
+import { MesonData } from '../types'
+import { IMesonStarknetFailoverNetworkClient } from './type'
+import { StarkWallet } from './wallet'
 
 const SELECTORS = {
+  '': 'postSwap', // TODO: update contract
   '0x004db261e4217fcc17865b5a1232b0056491ea745e507ae784ad2eb398c52254': 'postSwapFromInitiator',
   '0x005243a90eccd25155ca09d1bf891564c45d644df146495337f279ee02a9be03': 'bondSwap',
   '0x015715de7ba72fb0a8c7becaaf930332748b50e8de16db7f48dda719bc4b8f89': 'executeSwap',
@@ -18,196 +19,200 @@ const SELECTORS = {
   '0x0185e11faff2bbcd296a5ba35f551a0fdfc28ca64f48200080dc8fbe4367bb29': 'lockSwap',
   '0x01dfce33d7204812f8d9dafa43869bf0d9141cf71a1ca12983bd7b4ceaef5f92': 'unlock',
   '0x005a6dc6f7e8656767705fa1b809ec2c27086762f615cdddb3cd21888983b3e3': 'release',
-  '0x032a1511efa26e7ac8cc6ed65fcdee1a0224012cfe96820e56d8030effe322f4': 'directRelease'
-};
+  '0x032a1511efa26e7ac8cc6ed65fcdee1a0224012cfe96820e56d8030effe322f4': 'directRelease',
+}
 
-export function getContract(address: string, abi: MesonData, starkAbi: MesonData, adaptor: IMesonStarknetFailoverNetworkClient | StarkWallet) {
+export function getContract (address: string, abi: MesonData, starkAbi: MesonData, adaptor: IMesonStarknetFailoverNetworkClient | StarkWallet) {
 
-  const networkClient = adaptor instanceof StarkWallet ? adaptor.networkClient : adaptor;
+  const networkClient = adaptor instanceof StarkWallet ? adaptor.networkClient : adaptor
 
-  let signer: StarkAccount;
+  let signer: StarkAccount
   if (adaptor instanceof StarkWallet) {
-    signer = adaptor.account;
+    signer = adaptor.account
   }
 
-  const starkContract: StarkContract = new StarkContract(starkAbi, address, signer || networkClient as MesonData);
+  const starkContract: StarkContract = new StarkContract(starkAbi, address, signer || networkClient as MesonData)
 
   return new Proxy({}, {
-    get(target, prop: string) {
+    get (target, prop: string) {
       if (prop === 'address') {
-        return address;
+        return address
       } else if (prop === 'provider') {
-        return adaptor;
+        return adaptor
       } else if (prop === 'signer') {
         if (adaptor instanceof StarkWallet) {
-          return adaptor;
+          return adaptor
         }
-        throw new Error('StarkContract doesn\'t have a signer.');
+        throw new Error('StarkContract doesn\'t have a signer.')
       } else if (prop === 'interface') {
         return {
           format: () => abi,
-          parseTransaction: ({data, value}) => {
-            const name = SELECTORS[data[0]?.selector];
+          parseTransaction: ({ data, value }) => {
+            const name = SELECTORS[data.selector]
             if (!name) {
-              return;
+              return
             }
-            const abi2 = starkContract.abi.map(abi => ({...abi, outputs: abi.inputs}));
-            const calldata = new CallData(abi2);
-            const parsed: any = calldata.parse(name, data[0].data);
-            const args: any = {encodedSwap: utils.hexZeroPad(parsed.encodedSwap, 32)};
+            const abi2 = starkContract.abi.map(abi => ({ ...abi, outputs: abi.inputs }))
+            const calldata = new CallData(abi2)
+            const parsed: any = calldata.parse(name, data.data)
+            const args: any = { encodedSwap: utils.hexZeroPad(parsed.encodedSwap, 32) }
             switch (name) {
-              case 'postSwapFromInitiator':
-                args.postingValue = BigNumber.from(parsed.postingValue);
-                break;
+              case 'postSwap':
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
+                args.poolIndex = Number(parsed.poolIndex)
+                break
+              case 'postSwapFromInitiator': // TODO: update contract and remove
+                args.postingValue = BigNumber.from(parsed.postingValue)
+                break
               case 'bondSwap':
               case 'cancelSwap':
-                break;
+                break
               case 'lockSwap':
-                args.recipient = utils.hexZeroPad(parsed.recipient, 32);
+                args.recipient = utils.hexZeroPad(parsed.recipient, 32)
               case 'unlock':
-                args.initiator = utils.hexZeroPad(parsed.initiator, 20);
-                break;
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
+                break
               case 'directExecuteSwap':
-                args.initiator = utils.hexZeroPad(parsed.initiator, 20);
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
               case 'executeSwap':
-                args.recipient = utils.hexZeroPad(parsed.recipient, 20);
-                args.r = utils.hexZeroPad(parsed.r, 32);
-                args.yParityAndS = utils.hexZeroPad(parsed.yParityAndS, 32);
-                break;
+                args.recipient = utils.hexZeroPad(parsed.recipient, 20)
+                args.r = utils.hexZeroPad(parsed.r, 32)
+                args.yParityAndS = utils.hexZeroPad(parsed.yParityAndS, 32)
+                break
               case 'directRelease':
-                args.recipient = utils.hexZeroPad(parsed.recipient, 32);
+                args.recipient = utils.hexZeroPad(parsed.recipient, 32)
               case 'release':
-                args.initiator = utils.hexZeroPad(parsed.initiator, 20);
-                args.r = utils.hexZeroPad(parsed.r, 32);
-                args.yParityAndS = utils.hexZeroPad(parsed.yParityAndS, 32);
-                break;
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
+                args.r = utils.hexZeroPad(parsed.r, 32)
+                args.yParityAndS = utils.hexZeroPad(parsed.yParityAndS, 32)
+                break
             }
-            return {name, args};
-          }
-        };
+            return { name, args }
+          },
+        }
       } else if (['queryFilter', 'on', 'removeAllListeners'].includes(prop)) {
         return () => {
-        };
+        }
       } else if (prop === 'connect') {
-        return (wallet) => getContract(address, abi, starkAbi, wallet);
+        return (wallet) => getContract(address, abi, starkAbi, wallet)
       } else if (prop === 'filters') {
-        throw new Error('StarkContract.filters not implemented');
+        throw new Error('StarkContract.filters not implemented')
       } else if (prop === 'call') {
         // return call
       } else if (prop === 'pendingTokenBalance') {
         return async tokenIndex => {
-        };
+        }
       }
 
-      const method = abi.find(item => item.name === prop);
+      const method = abi.find(item => item.name === prop)
       if (method?.type === 'function') {
         if (['view', 'pure'].includes(method.stateMutability)) {
           return async (...args) => {
-            let options;
+            let options
             if (args.length > method.inputs.length) {
-              options = args.pop();
+              options = args.pop()
             }
             if (prop === 'balanceOf') {
-              return BigNumber.from(await starkContract.balance_of(...args));
+              return BigNumber.from(await starkContract.balance_of(...args))
             } else if (prop === 'getLockedSwap') {
-              const initiator = args.pop();
-              const encoded = args.pop();
-              args.push(meson.getSwapId(encoded, initiator));
+              const initiator = args.pop()
+              const encoded = args.pop()
+              args.push(meson.getSwapId(encoded, initiator))
             } else if (prop === 'serviceFeeCollected') {
-              return BigNumber.from(0);
+              return BigNumber.from(0)
             }
 
-            const result = await starkContract[prop](...args);
+            const result = await starkContract[prop](...args)
             switch (prop) {
               case 'name':
               case 'symbol':
-                return _bigintToString(result);
+                return _bigintToString(result)
               case 'decimals':
-                return Number(result);
+                return Number(result)
               case 'balanceOf':
               case 'allowance':
-                return BigNumber.from(result);
+                return BigNumber.from(result)
               case 'getShortCoinType':
-                return _bigintToHex(result, 2);
+                return _bigintToHex(result, 2)
               case 'getSupportedTokens':
-                const tokens = result[0].map(formatAddress);
-                const indexes = result[1].map(Number);
-                return {tokens, indexes};
+                const tokens = result[0].map(formatAddress)
+                const indexes = result[1].map(Number)
+                return { tokens, indexes }
               case 'ownerOfPool':
-                return formatAddress(result);
+                return formatAddress(result)
               case 'poolOfAuthorizedAddr':
-                return Number(result);
+                return Number(result)
               case 'poolTokenBalance':
               case 'serviceFeeCollected':
-                return BigNumber.from(result);
+                return BigNumber.from(result)
               case 'getPostedSwap': {
-                const exist = result[0] > 0n || result[1] > 0n;
-                const pending = result[2] > 0n;
-                const initiator = _bigintToHex(result[1], 20);
-                const fromAddress = formatAddress(result[2]);
+                const exist = result[0] > 0n || result[1] > 0n
+                const pending = result[2] > 0n
+                const initiator = _bigintToHex(result[1], 20)
+                const fromAddress = formatAddress(result[2])
                 return {
                   exist,
                   initiator: pending ? initiator : undefined,
                   poolOwner: pending ? formatAddress(await starkContract.ownerOfPool(result[0])) : undefined,
-                  fromAddress
-                };
+                  fromAddress,
+                }
               }
               case 'getLockedSwap': {
-                const until = Number(result[1]);
+                const until = Number(result[1])
                 if (until) {
-                  return {until, poolOwner: formatAddress(await starkContract.ownerOfPool(result[0]))};
+                  return { until, poolOwner: formatAddress(await starkContract.ownerOfPool(result[0])) }
                 } else if (result[0] > 0n) {
-                  return {until: 0, poolOwner: '0x' + Number(result[0]).toString(16)}; // released
+                  return { until: 0, poolOwner: '0x' + Number(result[0]).toString(16) } // released
                 } else {
-                  return {until: 0}; // unlocked or none
+                  return { until: 0 } // unlocked or none
                 }
               }
             }
-            return result;
-          };
+            return result
+          }
         } else {
           return async (...args) => {
-            let options;
+            let options
             if (args.length > method.inputs.length) {
-              options = args.pop();
+              options = args.pop()
             }
             if (prop === 'lockSwap') {
-              const {initiator, recipient} = args.pop();
-              args.push(initiator);
-              args.push(recipient);
+              const { initiator, recipient } = args.pop()
+              args.push(initiator)
+              args.push(recipient)
             } else if (prop === 'release') {
-              args.pop();
+              args.pop()
             }
             const clonedArgs = args.map(arg => {
               if (arg._isBigNumber) {
-                return arg.toBigInt();
+                return arg.toBigInt()
               } else {
-                return arg;
+                return arg
               }
-            });
+            })
 
             return await (adaptor as StarkWallet).sendTransaction({
               instance: starkContract,
               method: prop,
-              args: clonedArgs
-            });
-          };
+              args: clonedArgs,
+            })
+          }
         }
       }
-      return target[prop];
-    }
-  });
+      return target[prop]
+    },
+  })
 }
 
-function _bigintToString(num: bigint) {
-  return utils.toUtf8String(utils.arrayify(utils.hexlify(num)));
+function _bigintToString (num: bigint) {
+  return utils.toUtf8String(utils.arrayify(utils.hexlify(num)))
 }
 
-function _bigintToHex(num: bigint, length?: number) {
-  const hex = utils.hexlify(num);
-  return length ? utils.hexZeroPad(hex, length) : hex;
+function _bigintToHex (num: bigint, length?: number) {
+  const hex = utils.hexlify(num)
+  return length ? utils.hexZeroPad(hex, length) : hex
 }
 
-export function formatAddress(addr: string) {
-  return utils.hexZeroPad(addr, 32);
+export function formatAddress (addr: string) {
+  return utils.hexZeroPad(addr, 32)
 }

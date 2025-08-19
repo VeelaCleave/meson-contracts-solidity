@@ -169,7 +169,7 @@ function _wrapAptosTx (raw) {
   if (raw.payload?.function === '0xdd6dba734fc12f45618be09d9456dbe101698fd2eca68bb2e4e64172a122b64f::meson_adapter::xbridge_meson') {
     payload = {
       type: 'entry_function_payload',
-      function: `${mesonAddress}::MesonSwap::postSwapFromInitiator`,
+      function: `${mesonAddress}::MesonSwap::postSwap`,
       arguments: [
         payload.arguments[7],
         payload.arguments[8],
