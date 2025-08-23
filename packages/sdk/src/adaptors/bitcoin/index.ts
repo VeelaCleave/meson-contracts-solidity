@@ -98,15 +98,18 @@ export function getContract(address: string, abi, adaptor: BtcAdaptor) {
 
             const swap = Swap.decode(args[0])
             if (prop === 'directRelease') {
-              const [_encoded, _r, _yParityAndS, _initiator, recipient] = args
-              const swapId = meson.getSwapId(_encoded, _initiator)
+              const [encoded, _r, _yParityAndS, initiator, recipient] = args
+              const swapId = meson.getSwapId(encoded, initiator)
               return await (adaptor as BtcWallet).sendTransaction({
-                swapId,
+                encoded,
+                swapId, // TODO: deprecated
                 to: recipient,
                 value: swap.amount.sub(swap.fee).mul(100).toNumber(),
               })
             } else if (prop === 'directExecuteSwap') {
+              const [encoded] = args
               return await (adaptor as BtcWallet).sendTransaction({
+                encoded,
                 to: address,
                 value: swap.amount.mul(100).toNumber(),
               })

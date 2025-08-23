@@ -110,7 +110,7 @@ export default class BtcWallet extends BtcAdaptor {
     }
   }
 
-  async sendTransaction({ to, value }: { swapId?: string, to: string, value: number }) {
+  async sendTransaction({ to, value }: { encoded?: string, swapId?: string, to: string, value: number }) {
     return this.transfer({ to, value })
   }
 }
