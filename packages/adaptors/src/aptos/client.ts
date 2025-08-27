@@ -26,8 +26,11 @@ export class AptosNetworkClient extends MesonNetworkClientBase<'aptos'> implemen
       [
         new AptosConfig({
           fullnode: url,
-          indexer: `${url}/graphql`,
+          indexer: 'https://api.mainnet.aptoslabs.com/v1/graphql',
           network: Network.CUSTOM,
+          clientConfig: {
+            API_KEY: process.env.APTOS_API_KEY,
+          },
         }),
       ],
     )

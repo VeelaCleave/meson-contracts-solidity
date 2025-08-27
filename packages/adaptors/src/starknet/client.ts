@@ -90,7 +90,7 @@ export class StarknetNetworkClient extends MesonNetworkClientBase<'starknet'> im
       chunk_size: 100, // TODO
     }
     const result = await this.getEvents(eventFilter)
-    return result.events.map(raw => _wrapStarknetEvent(raw)).reverse()
+    return result.events.map(raw => _wrapStarknetEvent(raw, filter.address)).reverse()
   }
 
   async send (method, params) {
@@ -142,9 +142,13 @@ export class StarknetNetworkClient extends MesonNetworkClientBase<'starknet'> im
 export interface StarknetNetworkClient extends IMesonStarknetNetworkClient {
 }
 
-function _wrapStarknetEvent (raw) {
-  console.log(raw)
-  return raw
+function _wrapStarknetEvent (raw, address) {
+  const { block_number, transaction_hash } = raw
+  return {
+    blockNumber: block_number,
+    address,
+    transactionHash: transaction_hash,
+  }
 }
 
 function _wrapStarknetBlock (raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxHashes | MesonData) {
