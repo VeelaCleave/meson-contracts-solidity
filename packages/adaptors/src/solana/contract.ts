@@ -560,7 +560,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSol
                 ],
               })
             } else {
-              const swap = Swap.decode(args[0])
+              const swap = meson.Swap.decode(args[0])
               if (prop === 'postSwap') {
                 const [_, initiator, poolIndex] = args
                 const tokenAddr = await _getTokenAddr(swap.inToken)
