@@ -144,7 +144,8 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
             const name = fun.split('::')[2]
             const args: any = { encodedSwap: rawArgs[0].replace('0x20', '0x') }
             switch (name) {
-              case 'postSwapFromInitiator': {
+              case 'postSwapFromInitiator': // TODO: update contract and remove
+              case 'postSwap': {
                 const poolIndex = rawArgs[2].startsWith('0x')
                   ? new DataView(utils.arrayify(rawArgs[2]).buffer).getBigUint64(0, true).toString()
                   : rawArgs[2]
@@ -152,7 +153,9 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
                 if (initiator.length === 44) {
                   initiator = initiator.replace('0x14', '0x')
                 }
-                args.postingValue = BigNumber.from(utils.solidityPack(['address', 'uint40'], [initiator, poolIndex]))
+                args.postingValue = BigNumber.from(utils.solidityPack(['address', 'uint40'], [initiator, poolIndex])) // TODO: update contract and remove
+                args.initiator = initiator
+                args.poolIndex = Number(poolIndex)
                 if (payload.contractAddress) {
                   args.contractAddress = payload.contractAddress
                 }
@@ -349,12 +352,13 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
               payload.arguments = [BigNumber.from(amount).toHexString(), toPoolIndex, tokenIndex]
             } else {
               const swap = Swap.decode(args[0])
-              if (prop === 'postSwapFromInitiator') {
-                const [_, postingValue] = args
+              if (prop === 'postSwap') {
+                payload.function = `${address}::${module}::postSwapFromInitiator` // TODO: update contract
+                const [_, initiator, poolIndex] = args
                 payload.arguments = [
                   _vectorize(swap.encoded),
-                  _vectorize(postingValue.substring(0, 42)), // initiator
-                  `0x${postingValue.substring(42)}` // pool_index
+                  _vectorize(initiator),
+                  BigNumber.from(poolIndex).toHexString(),
                 ]
               } else if (prop === 'bondSwap') {
                 payload.arguments = [_vectorize(swap.encoded), args[1].toString()]
@@ -427,7 +431,7 @@ function _findMesonMethodModule(method) {
       'directRelease',
     ],
     MesonSwap: [
-      'postSwapFromInitiator',
+      'postSwap',
       'bondSwap',
       'cancelSwap',
       'executeSwap',

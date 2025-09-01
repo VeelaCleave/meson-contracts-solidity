@@ -60,8 +60,28 @@ export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNe
     return this.data.addressFormat
   }
 
+  public get coreDecimals () {
+    switch (this.addressFormat) {
+      case 'aptos':
+      case 'bitcoin':
+      case 'ckb':
+        return 8
+      case 'sui':
+      case 'solana':
+        return 9
+      case 'tron':
+        return 6
+      default:
+        return 18
+    }
+  }
+
   public get url () {
     return this.data.url
+  }
+
+  public get disabled () {
+    return this.data.disabled
   }
 
   public get mesonAddress () {

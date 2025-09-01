@@ -34,6 +34,7 @@ export function getWalletFromExtension(ext, adaptor: StarkAdaptor): StarkExtWall
 }
 
 const SELECTORS = {
+  '': 'postSwap', // TODO: update contract
   '0x004db261e4217fcc17865b5a1232b0056491ea745e507ae784ad2eb398c52254': 'postSwapFromInitiator',
   '0x005243a90eccd25155ca09d1bf891564c45d644df146495337f279ee02a9be03': 'bondSwap',
   '0x015715de7ba72fb0a8c7becaaf930332748b50e8de16db7f48dda719bc4b8f89': 'executeSwap',
@@ -74,16 +75,20 @@ export function getContract(address: string, abi, adaptor: StarkAdaptor) {
         return {
           format: () => abi,
           parseTransaction: ({ data, value }) => {
-            const name = SELECTORS[data[0]?.selector]
+            const name = SELECTORS[data.selector]
             if (!name) {
               return
             }
             const abi2 = starkContract.abi.map(abi => ({ ...abi, outputs: abi.inputs }))
             const calldata = new CallData(abi2)
-            const parsed: any = calldata.parse(name, data[0].data)
+            const parsed: any = calldata.parse(name, data.data)
             const args: any = { encodedSwap: utils.hexZeroPad(parsed.encodedSwap, 32) }
             switch (name) {
-              case 'postSwapFromInitiator':
+              case 'postSwap':
+                args.initiator = utils.hexZeroPad(parsed.initiator, 20)
+                args.poolIndex = Number(parsed.poolIndex)
+                break
+              case 'postSwapFromInitiator': // TODO: update contract and remove
                 args.postingValue = BigNumber.from(parsed.postingValue)
                 break
               case 'bondSwap':

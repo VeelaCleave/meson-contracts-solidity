@@ -5,7 +5,11 @@ import { MesonNetworkStatus } from './MesonNetwork'
 
 export interface IMesonRpcs {
 
+  readonly isReady: boolean
+
   isUrlHealthy(networkId: string, url: string): boolean
+
+  waitForReady(): Promise<void>
 
   hasHealthyRpc(networkId: string): boolean
 

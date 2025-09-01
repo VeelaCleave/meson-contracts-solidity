@@ -62,7 +62,7 @@ const SOLANA_METHODS = [
   /* 08 */ 'removeAuthorizedAddr',
   /* 09 */ 'transferPoolOwner',
   /* 10 */ 'withdrawServiceFee',
-  /* 11 */ 'postSwapFromInitiator',
+  /* 11 */ 'postSwap',
   /* 12 */ 'bondSwap',
   /* 13 */ 'cancelSwap',
   /* 14 */ 'executeSwap',
@@ -242,8 +242,9 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               args.contractAddress = contractAddress
             }
             switch (name) {
-              case 'postSwapFromInitiator':
-                args.postingValue = BigNumber.from('0x' + data.substring(68, 108) + data.substring(114, 124))
+              case 'postSwap':
+                args.initiator = '0x' + data.substring(68, 108)
+                args.poolIndex = Number('0x' + data.substring(114, 124))
                 break
               case 'bondSwap':
               case 'cancelSwap':
@@ -572,14 +573,14 @@ export function getContract(address: string, abi, adaptor: SolanaAdaptor) {
               })
             } else {
               const swap = Swap.decode(args[0])
-              if (prop === 'postSwapFromInitiator') {
-                const [_, postingValue] = args
+              if (prop === 'postSwap') {
+                const [_, initiator, poolIndex] = args
                 const tokenAddr = await _getTokenAddr(swap.inToken)
                 return await call(11, {
                   data: [
                     ...utils.arrayify(swap.encoded),
-                    ...utils.arrayify(postingValue.substring(0, 42)),
-                    ...utils.arrayify(`0x000000${postingValue.substring(42)}`),
+                    ...utils.arrayify(initiator),
+                    ...utils.arrayify(utils.hexZeroPad(BigNumber.from(poolIndex).toHexString(), 8)),
                   ],
                   keys: [
                     SYSTEM_PROGRAM,

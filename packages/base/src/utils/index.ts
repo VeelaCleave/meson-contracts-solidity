@@ -177,6 +177,58 @@ function initiatorFromAddress (address: string) {
   return '0x' + byteArray2hexStr(Base58.decode(address)).substring(2, 42).toLowerCase()
 }
 
+function getErrorMessage (error: unknown): string {
+
+  if (error == null) {
+    return ''
+  }
+
+  if (typeof error === 'string') {
+    return error
+  }
+
+  if (typeof error === 'object') {
+
+    if ('message' in error && typeof error.message === 'string') {
+      return error.message
+    }
+
+    if ('error' in error) {
+      return getErrorMessage(error.error)
+    }
+
+    if ('data' in error) {
+      return getErrorMessage(error.data)
+    }
+
+    if ('value' in error) {
+      return getErrorMessage(error.value)
+    }
+
+    if ('errors' in error && Array.isArray(error.errors) && error.errors.length > 0) {
+      return getErrorMessage(error.errors[0])
+    }
+  }
+
+  return 'Unknown error'
+}
+
+function getRandom<T> (array: T[], remove = false): T {
+
+  if (array.length === 0) {
+    throw new Error('Array is empty')
+  }
+
+  const idx = Math.floor(Math.random() * array.length)
+  const item = array[idx]
+
+  if (remove) {
+    array.splice(idx, 1)
+  }
+
+  return item
+}
+
 export {
   getTokenType,
   getTokenCategory,
@@ -191,6 +243,8 @@ export {
   isCoreTokenIndex,
   timer,
   timeout,
+  getErrorMessage,
+  getRandom,
 }
 
 export { formatSaltHeader, parseSaltHeader } from './salt'

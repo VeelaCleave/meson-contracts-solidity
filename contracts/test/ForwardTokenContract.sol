@@ -14,7 +14,7 @@ contract ForwardTokenContract is IDepositWithBeneficiary {
     address token,
     uint256 amount,
     address beneficiary,
-    uint64 data
+    uint64
   ) payable external override returns (bool) {
     if (token == address(0)) {
       // ETH

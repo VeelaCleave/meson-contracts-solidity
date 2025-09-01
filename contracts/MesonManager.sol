@@ -76,7 +76,7 @@ contract MesonManager is MesonSwap, MesonPools {
     emit OwnerTransferred(prevOwner, newOwner);
   }
 
-  function _isPremiumManager() internal view override(MesonSwap, MesonPools) returns (bool) {
+  function _isPremiumManager() internal view override returns (bool) {
     return _premiumManager == _msgSender();
   }
 

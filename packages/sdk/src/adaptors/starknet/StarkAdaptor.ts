@@ -71,7 +71,7 @@ export default class StarkAdaptor implements IAdaptor {
       chunk_size: 100, // TODO
     }
     const result = await this.client.getEvents(eventFilter)
-    return result.events.map(raw => _wrapStarknetEvent(raw)).reverse()
+    return result.events.map(raw => _wrapStarknetEvent(raw, filter.address)).reverse()
   }
 
   on () {}
@@ -120,8 +120,13 @@ export default class StarkAdaptor implements IAdaptor {
   }
 }
 
-function _wrapStarknetEvent(raw) {
-  return raw
+function _wrapStarknetEvent(raw, address) {
+  const { block_number, transaction_hash } = raw
+  return {
+    blockNumber: block_number,
+    address,
+    transactionHash: transaction_hash,
+  }
 }
 
 function _wrapStarknetBlock(raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxHashes) {
@@ -154,9 +159,9 @@ function _wrapStarknetTx(raw: RPCSPEC07.TransactionWithHash) {
     blockHash: 'n/a',
     hash: transaction_hash,
     from: sender_address,
-    to: parsed[0].to,
-    value: '0',
+    to: parsed.map(d => d.to),
     input: parsed,
+    value: '0',
   }
 }
 
