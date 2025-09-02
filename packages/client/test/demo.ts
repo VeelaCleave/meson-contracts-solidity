@@ -1,19 +1,23 @@
 /**
  * @file demo
  */
+
+import {initAdaptors} from '@mesonfi/adaptors/src/all';
 import {useMesonNode} from '../src/node';
 
-const {adaptors, init} = useMesonNode({
+initAdaptors();
+
+const {clients, rpcs, waitForRpcStatusReady, init} = useMesonNode({
   rpcManagerURL: 'https://rpcs.meson.fi'
 });
 
 async function main() {
 
-  await init()
-  await adaptors.waitForRpcStatusReady();
+  await init();
+  await waitForRpcStatusReady();
 
-  const mesonClient = adaptors.getMesonClient('bnb');
-  const networkClient = adaptors.getNetworkClient('bnb');
+  const mesonClient = clients.getMesonClient('bnb');
+  const networkClient = clients.getNetworkClient('bnb');
 
   console.log(await networkClient.getBalance('0x666d6b8a44d226150ca9058beebafe0e3ac065a2'));
   console.log(await mesonClient.getTokenBalance('0x666d6b8a44d226150ca9058beebafe0e3ac065a2', 251));
@@ -29,7 +33,7 @@ async function main() {
 
   console.log(await contract.getSupportedTokens());
 
-  const wallet = adaptors.getWalletByPrivateKey('', 'aptos');
+  const wallet = clients.getWalletByPrivateKey('', 'aptos');
 
   await wallet.sendTransaction('foo', 'bar');
 
@@ -39,7 +43,7 @@ async function main() {
   }
 
   setInterval(() => {
-    console.log(JSON.stringify(adaptors.rpcs.getAllHealthyRpcStatus()));
+    console.log(JSON.stringify(rpcs.getAllHealthyRpcStatus()));
   }, 3000);
 }
 

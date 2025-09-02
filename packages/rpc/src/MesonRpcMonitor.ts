@@ -3,30 +3,27 @@
  */
 import {
   meson,
-  IMesonRpcs,
   MesonNetworkStatus,
   IMesonPresets,
-  MesonAddressFormat,
 } from '@mesonfi/base'
-import { IMesonAdaptors } from './types'
+import { adaptors } from '@mesonfi/adaptors'
+import { MesonRpcStatusCache } from './MesonRpcStatusCache'
+import { IMesonRpcs } from './types'
 
 export interface MesonRpcMonitorOptions {
   getRpcURLs: () => Record<string, string[]>
   presets: IMesonPresets
-  adaptors: IMesonAdaptors
 }
 
-export class MesonRpcMonitor extends meson.RpcStatusCache implements IMesonRpcs {
+export class MesonRpcMonitor extends MesonRpcStatusCache implements IMesonRpcs {
 
   protected getRpcURLs: () => Record<string, string[]>
   protected presets: IMesonPresets
-  protected adaptors: IMesonAdaptors
 
   constructor (options: MesonRpcMonitorOptions) {
     super()
     this.getRpcURLs = options.getRpcURLs
     this.presets = options.presets
-    this.adaptors = options.adaptors
   }
 
   // internal methods, use for meson and free
@@ -69,9 +66,11 @@ export class MesonRpcMonitor extends meson.RpcStatusCache implements IMesonRpcs 
     return Object.fromEntries(await Promise.all(tasks))
   }
 
-  protected async getStatus<T extends MesonAddressFormat> (networkId: string, url: string): Promise<MesonNetworkStatus> {
+  protected async getStatus (networkId: string, url: string): Promise<MesonNetworkStatus> {
 
-    const networkClient = this.adaptors.getNetworkClient<T>(networkId, url)
+    const network = this.presets.getNetworkByNetworkId(networkId)
+    const { NetworkClient } = adaptors.getAdaptorConfig(network.addressFormat)
+    const networkClient = new NetworkClient(url, network, adaptors.getWebSocketConstructor())
 
     try {
 

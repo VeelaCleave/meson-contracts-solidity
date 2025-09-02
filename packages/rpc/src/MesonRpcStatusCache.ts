@@ -1,4 +1,4 @@
-import { MesonNetworkStatus } from '../types'
+import { MesonNetworkStatus } from './types'
 
 export class MesonRpcStatusCache {
 

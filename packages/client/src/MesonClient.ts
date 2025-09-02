@@ -2,15 +2,14 @@
  * @file MesonAdaptorManager
  */
 import { BigNumber } from '@ethersproject/bignumber'
+
+import { adaptors, IMesonFailoverNetworkClient, WithProvider } from '@mesonfi/adaptors'
 import { ERC20Contract, IMesonBalance, IMesonNetwork, meson, MesonAddressFormat, MesonContract } from '@mesonfi/base'
 import { CallOverrides, utils, type Wallet } from 'ethers'
-import { adaptorConfigs } from './MesonAdaptorConfigManager'
 import {
-  IMesonAdaptors,
+  IMesonClients,
   IMesonClient,
-  IMesonFailoverNetworkClient,
   IMesonTokenWithAddress,
-  WithProvider,
 } from './types'
 import { SignedSwapRequestData } from './MesonSigner'
 
@@ -23,12 +22,12 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
   public declare readonly networkId: string
   public declare readonly addressFormat: T
 
-  #adaptor: IMesonAdaptors
+  #clients: IMesonClients
   #tokens: IMesonTokenWithAddress[] = []
 
-  constructor (adaptor: IMesonAdaptors, instance: WithProvider<MesonContract, T>, network: IMesonNetwork) {
+  constructor (clients: IMesonClients, instance: WithProvider<MesonContract, T>, network: IMesonNetwork) {
 
-    this.#adaptor = adaptor
+    this.#clients = clients
     this.mesonInstance = instance
     this.provider = instance.provider
 
@@ -101,7 +100,7 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
   }
 
   public getTokenContract (tokenAddr: string): WithProvider<ERC20Contract> {
-    return this.#adaptor.getERC20Instance(tokenAddr, this.networkId)
+    return this.#clients.getERC20Instance(tokenAddr, this.networkId)
   }
 
   public async getBalance (addr: string): Promise<BigNumber> {
@@ -120,7 +119,7 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
       return addr
     }
 
-    const { formatAddress } = adaptorConfigs.getAdaptorConfig(this.addressFormat)
+    const { formatAddress } = adaptors.getAdaptorConfig(this.addressFormat)
 
     return formatAddress(addr)
   }

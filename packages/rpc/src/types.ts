@@ -1,7 +1,7 @@
 /**
- * @file MesonBalance
+ * @file types
  */
-import { MesonNetworkStatus } from './MesonNetwork'
+import { MesonNetworkStatus } from '@mesonfi/base'
 
 export interface IMesonRpcs {
 
@@ -20,4 +20,8 @@ export interface IMesonRpcs {
   refreshAllRpcStatus(): Promise<void>
 
   fetchRpcs(): Promise<Record<string, MesonNetworkStatus[]>>
+}
+
+export type {
+  MesonNetworkStatus,
 }

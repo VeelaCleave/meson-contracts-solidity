@@ -8,26 +8,26 @@ import {
   MesonContract,
   ERC20Contract,
 } from '@mesonfi/base'
+
 import { MesonClient } from './MesonClient'
+import { IMesonClients, IMesonClient } from './types'
 import {
+  adaptors,
+  IMesonFailoverNetworkClient,
   IMesonNetworkClient,
   IMesonWallet,
   IMesonWalletWithExtension,
   MesonData,
-  IMesonAdaptors,
-  IMesonFailoverNetworkClient,
   WithProvider,
-  IMesonClient,
-} from './types'
-import { adaptorConfigs } from './MesonAdaptorConfigManager'
+} from '@mesonfi/adaptors'
 
-export interface MesonAdaptorManagerOptions {
+export interface MesonClientManagerOptions {
   getNetworkUrls: (networkId: string) => string[]
   presets: IMesonPresets
   failoverTimeout?: number
 }
 
-export class MesonAdaptorManager implements IMesonAdaptors {
+export class MesonClientManager implements IMesonClients {
 
   private readonly clientMap: Record<string, IMesonClient> = {}
 
@@ -41,7 +41,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   private timeout: number
 
-  public init (options: MesonAdaptorManagerOptions) {
+  public init (options: MesonClientManagerOptions) {
 
     const { getNetworkUrls, presets, failoverTimeout } = options
 
@@ -52,7 +52,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   public isAddress (addressFormat: MesonAddressFormat, address: string): boolean {
 
-    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+    const adaptor = adaptors.getAdaptorConfig(addressFormat)
 
     if (!adaptor) {
       throw new Error(`Adaptor for ${addressFormat} not found`)
@@ -63,7 +63,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   public formatAddress (addressFormat: MesonAddressFormat, address: string): string {
 
-    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+    const adaptor = adaptors.getAdaptorConfig(addressFormat)
 
     if (!adaptor) {
       throw new Error(`Adaptor for ${addressFormat} not found`)
@@ -74,7 +74,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
   public clipRecipient (addressFormat: MesonAddressFormat, recipient: string): string {
 
-    const adaptor = adaptorConfigs.getAdaptorConfig(addressFormat)
+    const adaptor = adaptors.getAdaptorConfig(addressFormat)
 
     if (!adaptor) {
       throw new Error(`Adaptor for ${addressFormat} not found`)
@@ -177,7 +177,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
   public getWalletByPrivateKey<T extends MesonAddressFormat = MesonAddressFormat> (privateKey: string, networkId: string): IMesonWallet<T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { Wallet } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { Wallet } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return Wallet.fromPrivateKey(privateKey, this.getFailoverNetworkClient<T>(networkId))
   }
@@ -185,7 +185,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
   public getWalletFromExtension<T extends MesonAddressFormat = MesonAddressFormat> (ext: MesonData, networkId: string): IMesonWalletWithExtension<T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { Wallet } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { Wallet } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return Wallet.fromExtension(ext, this.getFailoverNetworkClient<T>(networkId))
   }
@@ -193,7 +193,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
   public getMesonInstance<T extends MesonAddressFormat = MesonAddressFormat> (networkId: string): WithProvider<MesonContract, T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { getMesonInstance } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return getMesonInstance(network.mesonAddress, this.getFailoverNetworkClient<T>(networkId))
   }
@@ -201,7 +201,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
   public getERC20Instance<T extends MesonAddressFormat = MesonAddressFormat> (tokenAddr: string, networkId: string): WithProvider<ERC20Contract, T> {
 
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { getERC20Instance } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return getERC20Instance(tokenAddr, this.getFailoverNetworkClient<T>(networkId))
   }
@@ -224,7 +224,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
     const networkId = wallet.networkClient.networkId
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { getMesonInstance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { getMesonInstance } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return getMesonInstance(network.mesonAddress, wallet)
   }
@@ -233,7 +233,7 @@ export class MesonAdaptorManager implements IMesonAdaptors {
 
     const networkId = wallet.networkClient.networkId
     const network = this.presets.getNetworkByNetworkId(networkId)
-    const { getERC20Instance } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { getERC20Instance } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
     return getERC20Instance(address, wallet)
   }
@@ -254,9 +254,9 @@ export class MesonAdaptorManager implements IMesonAdaptors {
       return this.networkClientMap[network.addressFormat][url] as IMesonNetworkClient<T>
     }
 
-    const { NetworkClient } = adaptorConfigs.getAdaptorConfig<T>(network.addressFormat)
+    const { NetworkClient } = adaptors.getAdaptorConfig<T>(network.addressFormat)
 
-    const client = new NetworkClient(url, network, adaptorConfigs.getWebSocketConstructor())
+    const client = new NetworkClient(url, network, adaptors.getWebSocketConstructor())
 
     if (!this.networkClientMap[network.addressFormat]) {
       this.networkClientMap[network.addressFormat] = {}

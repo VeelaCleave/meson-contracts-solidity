@@ -11,6 +11,4 @@ export const registerAdaptorConfig: <T extends MesonAddressFormat> (addressForma
 
 export const getAdaptorConfig: <T extends MesonAddressFormat> (addressFormat: MesonAddressFormat) => IMesonAdaptorConfig<T> = adaptorConfigs.getAdaptorConfig.bind(adaptorConfigs)
 
-export { MesonAdaptorManager } from './MesonAdaptorManager'
-export { MesonRpcMonitor } from './MesonRpcMonitor'
-export { MesonSigner, RemoteSwapSigner, NonEcdsaRemoteSwapSigner, EthersWalletSwapSigner } from './MesonSigner'
+export const getWebSocketConstructor: () => WebSocketConstructor | null = adaptorConfigs.getWebSocketConstructor.bind(adaptorConfigs)

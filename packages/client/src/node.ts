@@ -2,32 +2,11 @@
  * @file node
  */
 
-import { IMesonPresets, IMesonRpcs, IMesonBaseOptions, meson } from '@mesonfi/base'
-import { MesonAdaptorManager } from './MesonAdaptorManager'
-import { MesonRpcMonitor } from './MesonRpcMonitor'
-import { IMesonAdaptors } from './types'
-import { adaptorConfigs } from './MesonAdaptorConfigManager'
+import { IMesonPresets, IMesonBaseOptions, meson } from '@mesonfi/base'
+import { rpcs, IMesonRpcs } from '@mesonfi/rpc'
+import { MesonClientManager } from './MesonClientManager'
+import { IMesonClients } from './types'
 import { MesonSigner } from './MesonSigner'
-
-import * as aptos from './aptos'
-import * as bitcoin from './bitcoin'
-import * as ckb from './ckb'
-import * as ethers from './ethers'
-import * as solana from './solana'
-import * as starknet from './starknet'
-import * as sui from './sui'
-import * as tron from './tron'
-import * as ton from './ton'
-
-adaptorConfigs.registerAdaptorConfig('aptos', aptos)
-adaptorConfigs.registerAdaptorConfig('bitcoin', bitcoin)
-adaptorConfigs.registerAdaptorConfig('ckb', ckb)
-adaptorConfigs.registerAdaptorConfig('ethers', ethers)
-adaptorConfigs.registerAdaptorConfig('solana', solana)
-adaptorConfigs.registerAdaptorConfig('starknet', starknet)
-adaptorConfigs.registerAdaptorConfig('sui', sui)
-adaptorConfigs.registerAdaptorConfig('tron', tron)
-adaptorConfigs.registerAdaptorConfig('ton', ton)
 
 export interface IMesonAdaptorNodeOptions extends IMesonBaseOptions {
   rpcManagerURL?: string
@@ -36,20 +15,13 @@ export interface IMesonAdaptorNodeOptions extends IMesonBaseOptions {
   autoInit?: boolean
 }
 
-export interface IMesonNode {
-  readonly rpcs: IMesonRpcs
-  readonly presets: IMesonPresets
-  readonly adaptors: IMesonAdaptors
-  readonly loader?: IMesonRpcs
-}
+export class MesonNode {
 
-export class MesonNode implements IMesonNode {
-
-  public readonly rpcs: MesonRpcMonitor
+  public readonly rpcs: rpcs.Monitor
 
   public readonly presets: IMesonPresets
 
-  public readonly adaptors: IMesonAdaptors
+  public readonly clients: IMesonClients
 
   public readonly signer: MesonSigner
 
@@ -66,15 +38,19 @@ export class MesonNode implements IMesonNode {
     } = options
 
     const presets = this.presets = meson.useNetworks(mesonOptions)
-    const adaptors = this.adaptors = new MesonAdaptorManager()
-    this.signer = new MesonSigner(adaptors, presets)
+    const clients = this.clients = new MesonClientManager()
+    this.signer = new MesonSigner(clients, presets)
 
     const [rpcs, loader] = this.initRpcs(getRpcURLs, rpcManagerURL)
 
     this.rpcs = rpcs
     this.loader = loader
+    this.init = this.init.bind(this)
+    this.refreshAllRpcStatus = this.refreshAllRpcStatus.bind(this)
+    this.isRpcStatusReady = this.isRpcStatusReady.bind(this)
+    this.waitForRpcStatusReady = this.waitForRpcStatusReady.bind(this)
 
-    adaptors.init({
+    clients.init({
       presets,
       failoverTimeout: failoverTimeout || 15000,
       getNetworkUrls: networkId => {
@@ -128,24 +104,23 @@ export class MesonNode implements IMesonNode {
     return this.rpcs.waitForReady()
   }
 
-  private initRpcs (getRpcURLs?: () => Record<string, string[]>, rpcManagerURL?: string): [MesonRpcMonitor, IMesonRpcs?] {
+  private initRpcs (getRpcURLs?: () => Record<string, string[]>, rpcManagerURL?: string): [rpcs.Monitor, IMesonRpcs?] {
 
     if (getRpcURLs) {
       return [
-        new MesonRpcMonitor({
+        new rpcs.Monitor({
           getRpcURLs,
           presets: this.presets,
-          adaptors: this.adaptors,
         }),
       ]
     }
 
     if (rpcManagerURL) {
 
-      const loader = new meson.Rpcs(rpcManagerURL)
+      const loader = new rpcs.Rpcs(rpcManagerURL)
 
       return [
-        new MesonRpcMonitor({
+        new rpcs.Monitor({
           getRpcURLs: () => {
 
             const status = loader.getAllHealthyRpcStatus()
@@ -155,7 +130,6 @@ export class MesonNode implements IMesonNode {
             }))
           },
           presets: this.presets,
-          adaptors: this.adaptors,
         }),
         loader,
       ]

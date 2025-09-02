@@ -3,9 +3,10 @@
  */
 import { utils, Wallet } from 'ethers'
 
+import { MesonData } from '@mesonfi/adaptors'
 import { IMesonPresets, meson } from '@mesonfi/base'
 
-import { IMesonAdaptors, MesonData } from './types'
+import { IMesonClients } from './types'
 
 export type CompactSignature = string;
 
@@ -43,12 +44,12 @@ export interface IMesonSwapSigner {
 
 export class MesonSigner {
 
-  public readonly adaptors: IMesonAdaptors
+  public readonly clients: IMesonClients
 
   public readonly presets: IMesonPresets
 
-  constructor (adaptors: IMesonAdaptors, presets: IMesonPresets) {
-    this.adaptors = adaptors
+  constructor (clients: IMesonClients, presets: IMesonPresets) {
+    this.clients = clients
     this.presets = presets
   }
 
@@ -78,13 +79,13 @@ export class MesonSigner {
       const header = nonTyped(encoded) ? '\x19TRON Signed Message:\n53\n' : '\x19TRON Signed Message:\n32\n'
       return utils.solidityPack(
         ['string', 'bytes32', 'address'],
-        [header, encoded, this.adaptors.clipRecipient(network.addressFormat, recipient)],
+        [header, encoded, this.clients.clipRecipient(network.addressFormat, recipient)],
       )
     } else if (nonTyped(encoded)) {
       const header = '\x19Ethereum Signed Message:\n52'
       return utils.solidityPack(
         ['string', 'bytes32', 'address'],
-        [header, encoded, this.adaptors.clipRecipient(network.addressFormat, recipient)],
+        [header, encoded, this.clients.clipRecipient(network.addressFormat, recipient)],
       )
     }
     const notice = testnet ? NOTICE_TESTNET_SIGN_RELEASE : NOTICE_SIGN_RELEASE
@@ -94,7 +95,7 @@ export class MesonSigner {
     )
     const valueHash = utils.solidityKeccak256(
       ['bytes32', 'address'],
-      [encoded, this.adaptors.clipRecipient(network.addressFormat, recipient)],
+      [encoded, this.clients.clipRecipient(network.addressFormat, recipient)],
     )
 
     return utils.solidityPack(['bytes32', 'bytes32'], [typeHash, valueHash])
@@ -112,7 +113,7 @@ export class MesonSigner {
     return utils.keccak256(
       utils.solidityPack(
         ['bytes32', 'address'],
-        [encoded, this.adaptors.clipRecipient(network.addressFormat, recipient)],
+        [encoded, this.clients.clipRecipient(network.addressFormat, recipient)],
       ),
     )
   }
@@ -307,13 +308,13 @@ export class RemoteSwapSigner implements IMesonSwapSigner {
     let signature: string
     if (fromTron(encoded)) {
       const message = utils.solidityPack(
-        ['bytes32', 'address'], [encoded, this.signer.adaptors.clipRecipient(network.addressFormat, recipient)],
+        ['bytes32', 'address'], [encoded, this.signer.clients.clipRecipient(network.addressFormat, recipient)],
       ).replace('0x', '0x0a')
       signature = await this.remoteSigner.signMessage(message)
     } else if (nonTyped(encoded)) {
       const message = utils.solidityPack(
         ['bytes32', 'address'],
-        [encoded, this.signer.adaptors.clipRecipient(network.addressFormat, recipient)],
+        [encoded, this.signer.clients.clipRecipient(network.addressFormat, recipient)],
       )
       signature = await this.remoteSigner.signMessage(message)
     } else {
@@ -323,7 +324,7 @@ export class RemoteSwapSigner implements IMesonSwapSigner {
         {
           type: 'address',
           name: noticeRecipient(encoded),
-          value: this.signer.adaptors.clipRecipient(network.addressFormat, recipient),
+          value: this.signer.clients.clipRecipient(network.addressFormat, recipient),
         },
       ]
       signature = await this.remoteSigner.signTypedData(data)

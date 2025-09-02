@@ -1,6 +1,6 @@
 import fetch from 'cross-fetch'
 
-import { IMesonRpcs, MesonNetworkStatus } from '../types'
+import { IMesonRpcs, MesonNetworkStatus } from './types'
 import { MesonRpcStatusCache } from './MesonRpcStatusCache'
 
 export class MesonRpcs extends MesonRpcStatusCache implements IMesonRpcs {
