@@ -2,8 +2,8 @@
  * @file MesonClients
  */
 
-import { IMesonRpcs, meson } from '@mesonfi/base'
 import { MesonClient } from '@mesonfi/sdk'
+import { type IMesonRpcs, rpcs } from '@mesonfi/rpc'
 import presets, { MesonPresets } from '@mesonfi/presets'
 
 export type WebSocketConstructor = new (url: string) => WebSocket;
@@ -55,7 +55,7 @@ export class MesonClientManager {
 
     if (rpcManagerURL !== this.rpcManagerURL) {
       this.rpcManagerURL = rpcManagerURL
-      this.rpcs = new meson.Rpcs(rpcManagerURL)
+      this.rpcs = new rpcs.Rpcs(rpcManagerURL)
 
       await this.refreshAllRpcStatus()
     }
