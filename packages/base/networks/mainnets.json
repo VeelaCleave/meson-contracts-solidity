@@ -2336,7 +2336,7 @@
       "starknet"
     ],
     "addressFormat": "starknet",
-    "url": "https://starknet-mainnet.public.blastapi.io",
+    "url": "https://starknet-mainnet.public.blastapi.io/rpc/v0_8",
     "explorer": "https://voyager.online",
     "nativeCurrency": {
       "name": "STRK",

@@ -32,7 +32,7 @@
     "ecpair": "^2.1.0",
     "ethers": "5.7.2",
     "lodash": "^4.17.21",
-    "starknet": "6.24.1",
+    "starknet": "7.6.4",
     "tonapi-sdk-js": "2.0.3",
     "tronweb": "5.2.0",
     "tweetnacl": "1.0.3",
