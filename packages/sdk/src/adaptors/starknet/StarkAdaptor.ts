@@ -2,8 +2,11 @@ import { BigNumber, type providers } from 'ethers'
 import {
   type RpcProvider as StarkProvider,
   Contract as StarkContract,
+  type BlockWithTxHashes,
+  type TransactionWithHash,
+  type EventFilter,
+  type TransactionReceipt,
 } from 'starknet'
-import * as RPCSPEC07 from 'starknet-types-07'
 
 import { meson } from '@mesonfi/base'
 import type { IAdaptor, WrappedTransaction } from '../types'
@@ -64,7 +67,7 @@ export default class StarkAdaptor implements IAdaptor {
   }
 
   async getLogs(filter: providers.Filter) {
-    const eventFilter: RPCSPEC07.EventFilter = {
+    const eventFilter: EventFilter = {
       from_block: { block_number: Number(filter.fromBlock) },
       to_block: { block_number: Number(filter.toBlock) },
       address: filter.address,
@@ -129,7 +132,7 @@ function _wrapStarknetEvent(raw, address) {
   }
 }
 
-function _wrapStarknetBlock(raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxHashes) {
+function _wrapStarknetBlock(raw: BlockWithTxHashes) {
   if (!('block_hash' in raw)) {
     return
   }
@@ -138,11 +141,11 @@ function _wrapStarknetBlock(raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxH
     parentHash: raw.parent_hash,
     number: raw.block_number,
     timestamp: raw.timestamp,
-    transactions: raw.transactions.map(tx => _wrapStarknetTx(tx)).filter(Boolean)
+    transactions: raw.transactions.map((tx: any) => _wrapStarknetTx(tx)).filter(Boolean)
   }
 }
 
-function _wrapStarknetTx(raw: RPCSPEC07.TransactionWithHash) {
+function _wrapStarknetTx(raw: TransactionWithHash) {
   if (!raw?.transaction_hash) {
     return
   }
@@ -153,19 +156,19 @@ function _wrapStarknetTx(raw: RPCSPEC07.TransactionWithHash) {
   if (version !== '0x1' && version !== '0x3') {
     return
   }
-  const { sender_address, calldata } = raw
+  const { calldata } = raw
   const parsed = parseCalldata(calldata)
   return {
     blockHash: 'n/a',
     hash: transaction_hash,
-    from: sender_address,
+    from: (raw as any).sender_address,
     to: parsed.map(d => d.to),
     input: parsed,
     value: '0',
   }
 }
 
-function _wrapStarknetReceipt(raw: RPCSPEC07.TransactionReceipt) {
+function _wrapStarknetReceipt(raw: TransactionReceipt) {
   const {
     transaction_hash,
     actual_fee,

@@ -5,8 +5,11 @@ import { BigNumber, type providers } from 'ethers'
 import {
   RpcProvider as StarkProvider,
   Contract as StarkContract,
+  type BlockWithTxHashes,
+  type TransactionWithHash,
+  type EventFilter,
+  type TransactionReceipt,
 } from 'starknet'
-import * as RPCSPEC07 from 'starknet-types-07'
 
 import { IMesonNetwork, meson } from '@mesonfi/base'
 import { MesonNetworkClientBase } from '../MesonNetworkClientBase'
@@ -16,7 +19,7 @@ import AbiERC20 from './abi/ERC20.json'
 import parseCalldata from './parse'
 import { IMesonStarknetNetworkClient } from './type'
 
-const ETH_ADDRESS = '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7'
+// const ETH_ADDRESS = '0x049d36570d4e46f48e99674bd3fcc84644ddd6b96f7c741b1562b82f9e004dc7'
 const STRK_ADDRESS = '0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d'
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
@@ -83,7 +86,7 @@ export class StarknetNetworkClient extends MesonNetworkClientBase<'starknet'> im
   }
 
   async getLogs (filter: providers.Filter) {
-    const eventFilter: RPCSPEC07.EventFilter = {
+    const eventFilter: EventFilter = {
       from_block: { block_number: Number(filter.fromBlock) },
       to_block: { block_number: Number(filter.toBlock) },
       address: filter.address,
@@ -151,7 +154,7 @@ function _wrapStarknetEvent (raw, address) {
   }
 }
 
-function _wrapStarknetBlock (raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTxHashes | MesonData) {
+function _wrapStarknetBlock (raw: BlockWithTxHashes | MesonData) {
   if (!('block_hash' in raw)) {
     return
   }
@@ -164,7 +167,7 @@ function _wrapStarknetBlock (raw: RPCSPEC07.BlockWithTxs | RPCSPEC07.BlockWithTx
   }
 }
 
-function _wrapStarknetTx (raw: RPCSPEC07.TransactionWithHash | MesonData) {
+function _wrapStarknetTx (raw: TransactionWithHash | MesonData) {
   if (!raw?.transaction_hash) {
     return
   }
@@ -187,7 +190,7 @@ function _wrapStarknetTx (raw: RPCSPEC07.TransactionWithHash | MesonData) {
   }
 }
 
-function _wrapStarknetReceipt (raw: RPCSPEC07.TransactionReceipt | MesonData) {
+function _wrapStarknetReceipt (raw: TransactionReceipt | MesonData) {
   const {
     transaction_hash,
     actual_fee,
