@@ -49,7 +49,6 @@ export class StarknetNetworkClient extends MesonNetworkClientBase<'starknet'> im
 
   async getBlockInfo () {
 
-    await this.getSyncingStats()
     const block = await this.getBlock('latest')
 
     return {
