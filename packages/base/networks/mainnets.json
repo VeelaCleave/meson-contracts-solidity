@@ -130,7 +130,8 @@
         "decimals": 18,
         "addr": "0xB7C0007ab75350c582d5eAb1862b872B5cF53F0C",
         "tokenIndex": 87,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "Merlin BTC",
@@ -284,7 +285,8 @@
         "decimals": 18,
         "addr": "0xB7C0007ab75350c582d5eAb1862b872B5cF53F0C",
         "tokenIndex": 87,
-        "partner": "free"
+        "partner": "free",
+        "disabled": true
       },
       {
         "name": "B2",
