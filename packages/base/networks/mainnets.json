@@ -1448,7 +1448,15 @@
         "symbol": "USDT",
         "decimals": 6,
         "addr": "0x1E4a5963aBFD975d8c9021ce480b42188849D41d",
-        "tokenIndex": 2
+        "tokenIndex": 2,
+        "disabled": true
+      },
+      {
+        "name": "USD₮0",
+        "symbol": "USD₮0",
+        "decimals": 6,
+        "addr": "0x779Ded0c9e1022225f8E0630b35a9b54bE713736",
+        "tokenIndex": 10
       },
       {
         "name": "Wrapped Ether",
