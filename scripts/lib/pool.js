@@ -1,14 +1,14 @@
 const { MesonClient, adaptors } = require('@mesonfi/sdk')
 const { meson } = require('@mesonfi/base')
 
-function getTokenIndex(network, symbol) {
-  if (!symbol) {
+function getTokenIndex(network, category) {
+  if (!category) {
     return -1
-  } if (symbol.toLowerCase() === 'uct') {
+  } if (category.toLowerCase() === 'uct') {
     return 255
   }
 
-  const token = network.tokens.find(t => !t.disabled && t.symbol.toLowerCase().includes(symbol.toLowerCase()))
+  const token = network.tokens.find(t => !t.disabled && meson.getTokenCategory(t.tokenIndex) === category.toLowerCase())
   return token.tokenIndex
 }
 
@@ -35,10 +35,10 @@ exports.removeSupportToken = async function removeSupportToken(tokenIndex, { net
   return tx
 }
 
-exports.deposit = async function deposit(symbol, amount, { network, wallet }) {
+exports.deposit = async function deposit(category, amount, { network, wallet }) {
   const mesonInstance = adaptors.getContract(network.mesonAddress, meson.ABI.Meson, wallet)
   const mesonClient = await MesonClient.Create(mesonInstance)
-  const tokenIndex = getTokenIndex(network, symbol)
+  const tokenIndex = getTokenIndex(network, category)
 
   const allowance = await mesonClient.getAllowance(wallet.address, tokenIndex)
   console.log(`Allowance: ${allowance.display}`)
@@ -50,7 +50,7 @@ exports.deposit = async function deposit(symbol, amount, { network, wallet }) {
     await tx.wait(1)
   }
 
-  console.log(`Depositing ${amount} ${symbol}...`)
+  console.log(`Depositing ${amount} ${category}...`)
   const poolIndex = await mesonInstance.poolOfAuthorizedAddr(wallet.address)
 
   let tx
@@ -63,11 +63,11 @@ exports.deposit = async function deposit(symbol, amount, { network, wallet }) {
   return tx
 }
 
-exports.withdraw = async function withdraw(symbol, amount, { network, wallet }) {
+exports.withdraw = async function withdraw(category, amount, { network, wallet }) {
   const mesonInstance = adaptors.getContract(network.mesonAddress, meson.ABI.Meson, wallet)
-  const tokenIndex = getTokenIndex(network, symbol)
+  const tokenIndex = getTokenIndex(network, category)
 
-  console.log(`Withdrawing ${amount} ${symbol}...`)
+  console.log(`Withdrawing ${amount} ${category}...`)
   const poolIndex = await mesonInstance.poolOfAuthorizedAddr(wallet.address)
   const poolTokenIndex = tokenIndex * 2**40 + poolIndex
 
@@ -77,23 +77,23 @@ exports.withdraw = async function withdraw(symbol, amount, { network, wallet }) 
   return tx
 }
 
-exports.withdrawServiceFee = async function withdrawServiceFee(symbol, amount, { network, wallet }) {
+exports.withdrawServiceFee = async function withdrawServiceFee(category, amount, { network, wallet }) {
   const mesonInstance = adaptors.getContract(network.mesonAddress, meson.ABI.Meson, wallet)
-  const tokenIndex = getTokenIndex(network, symbol)
+  const tokenIndex = getTokenIndex(network, category)
 
-  console.log(`Withdrawing Service Fee ${amount} ${symbol}...`)
+  console.log(`Withdrawing Service Fee ${amount} ${category}...`)
 
   const tx = await mesonInstance.withdrawServiceFee(tokenIndex, meson.toSwapValue(amount), 1)
   await tx.wait(1)
   return tx
 }
 
-exports.send = async function send(symbol, amount, recipient, { network, wallet }) {
+exports.send = async function send(category, amount, recipient, { network, wallet }) {
   const mesonInstance = adaptors.getContract(network.mesonAddress, meson.ABI.Meson, wallet)
   const mesonClient = await MesonClient.Create(mesonInstance)
-  const tokenIndex = getTokenIndex(network, symbol)
+  const tokenIndex = getTokenIndex(network, category)
 
-  console.log(`Sending ${amount} ${symbol} to ${recipient}...`)
+  console.log(`Sending ${amount} ${category} to ${recipient}...`)
   const tx = await mesonClient.transferToken(tokenIndex, recipient, meson.toSwapValue(amount))
   await tx.wait(1)
   return tx
