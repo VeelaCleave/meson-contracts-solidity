@@ -40,9 +40,13 @@ export interface IMesonClient<T extends MesonAddressFormat = MesonAddressFormat>
 
   getTokenContract(tokenAddr: string): WithProvider<ERC20Contract>
 
+  getAllowance(address: string, tokenIndex: number): Promise<IMesonBalance>
+
   formatAddress(addr: string): string
 
   serviceFeeCollected(tokenIndex: number, overrides?: CallOverrides): Promise<IMesonBalance>
+
+  ownerOfPool(poolIndex: number, overrides?: CallOverrides): Promise<string>
 }
 
 export interface IMesonClients {

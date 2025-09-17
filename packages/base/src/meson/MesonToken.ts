@@ -3,19 +3,21 @@
  */
 
 import { ADDRESS_ONE } from '../const'
-import { IMesonNetwork, IMesonToken, IMesonTokenData } from '../types'
+import { IMesonToken, IMesonTokenData } from '../types'
 import { getTokenCategory, getTokenType } from '../utils'
+import type { MesonNetwork } from './MesonNetwork'
 
-export class MesonToken<T extends IMesonNetwork = IMesonNetwork> implements IMesonToken {
-  public static create (network: IMesonNetwork, data: IMesonTokenData): MesonToken {
+export class MesonToken implements IMesonToken {
+
+  public static create (network: MesonNetwork, data: IMesonTokenData): MesonToken {
     return new MesonToken(network, data)
   }
 
-  protected readonly network: T
+  protected readonly network: MesonNetwork
 
   protected readonly data: IMesonTokenData
 
-  protected constructor (network: T, data: IMesonTokenData) {
+  protected constructor (network: MesonNetwork, data: IMesonTokenData) {
     this.data = data
     this.network = network
   }

@@ -1,6 +1,6 @@
 {
   "name": "@mesonfi/clients",
-  "version": "1.32.0-alpha.1",
+  "version": "1.32.0-alpha.2",
   "description": "",
   "license": "MIT",
   "repository": "https://github.com/MesonFi/meson-contracts-solidity",
@@ -17,8 +17,8 @@
     "prepare": "npm run build"
   },
   "peerDependencies": {
-    "@mesonfi/base": "^1.32.0-alpha.1",
-    "@mesonfi/rpc": "^1.32.0-alpha.1"
+    "@mesonfi/base": "*",
+    "@mesonfi/rpc": "*"
   },
   "dependencies": {
     "@mesonfi/sdk": "^1.32.0-alpha.1",

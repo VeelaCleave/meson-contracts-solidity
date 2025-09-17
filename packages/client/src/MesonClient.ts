@@ -103,6 +103,23 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
     return this.#clients.getERC20Instance(tokenAddr, this.networkId)
   }
 
+  public async ownerOfPool (poolIndex: number, ...overrides: [CallOverrides?]) {
+    return this.formatAddress(await this.mesonInstance.ownerOfPool(poolIndex, ...overrides))
+  }
+
+  public async getAllowance (addr: string, tokenIndex: number) {
+
+    if (meson.isCoreTokenIndex(tokenIndex)) {
+      return meson.formatBalance(BigNumber.from(2).pow(128).sub(1))
+    }
+
+    const tokenAddr = await this.#asyncGetTokenAddr(tokenIndex, { from: addr })
+    const tokenContract = this.getTokenContract(tokenAddr)
+    const rawValue = await tokenContract.allowance(addr, this.address, { from: addr })
+    const decimals = await tokenContract.decimals({ from: addr })
+    return meson.formatBalance(rawValue, decimals)
+  }
+
   public async getBalance (addr: string): Promise<BigNumber> {
     return await this.provider.getBalance(this.formatAddress(addr))
   }
@@ -181,8 +198,6 @@ export class MesonClient<T extends MesonAddressFormat = MesonAddressFormat> impl
       ...overrides,
     )
   }
-
-  // deprecated
 
   async #asyncGetTokenAddr (tokenIndex: number, overrides?: CallOverrides) {
 

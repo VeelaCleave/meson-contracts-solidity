@@ -7,25 +7,25 @@ import {
   IMesonNetworkData,
   IMesonNetworkNativeCurrency,
   MesonAddressFormat,
-  IMesonTokenData,
 } from '../types'
 
 import { MesonToken } from './MesonToken'
 
-export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNetwork {
+export class MesonNetwork implements IMesonNetwork {
+
   public static create (data: IMesonNetworkData): MesonNetwork {
-    return new MesonNetwork(data, MesonToken.create)
+    return new MesonNetwork(data)
   }
 
-  public readonly tokens: T[] = []
+  public readonly tokens: MesonToken[] = []
 
   protected readonly data: IMesonNetworkData
 
-  protected readonly tokenMap: Record<string, T> = {}
+  protected readonly tokenMap: Record<string, MesonToken> = {}
 
-  protected constructor (data: IMesonNetworkData, creator: (network: IMesonNetwork, data: IMesonTokenData) => T) {
+  protected constructor (data: IMesonNetworkData) {
     this.data = data
-    this.initTokens(creator)
+    this.initTokens()
   }
 
   public get id () {
@@ -120,19 +120,19 @@ export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNe
     return this.tokens.some(t => t.tokenIndex === tokenIndex)
   }
 
-  public getTokenByTokenIndex (tokenIndex: number): T {
+  public getTokenByTokenIndex (tokenIndex: number): MesonToken {
     return this.tokenMap[tokenIndex]
   }
 
-  public getTokensByCategory (category: string): T[] {
+  public getTokensByCategory (category: string): MesonToken[] {
     return this.tokens.filter(t => t.category === category.toLowerCase())
   }
 
-  public getTokenByCategory (category: string): T | undefined {
+  public getTokenByCategory (category: string): MesonToken | undefined {
     return this.getTokensByCategory(category)[0]
   }
 
-  public getCoreToken (): T | undefined {
+  public getCoreToken (): MesonToken | undefined {
     return this.tokens.find(t => t.isCoreToken)
   }
 
@@ -140,9 +140,9 @@ export class MesonNetwork<T extends MesonToken = MesonToken> implements IMesonNe
     return this.getCoreToken()?.symbol
   }
 
-  protected initTokens (creator: (network: MesonNetwork, data: IMesonTokenData) => T) {
+  protected initTokens () {
     this.data.tokens.forEach(tokenData => {
-      const token = creator(this, tokenData)
+      const token = MesonToken.create(this, tokenData)
       this.tokenMap[token.tokenIndex] = token
       this.tokens.push(token)
     })

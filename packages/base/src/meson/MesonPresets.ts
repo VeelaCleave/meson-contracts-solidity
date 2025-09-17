@@ -9,25 +9,42 @@ import {
 
 import { MesonNetwork } from './MesonNetwork'
 
-export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMesonPresets {
+export class MesonPresets implements IMesonPresets {
 
   public static create (networks: IMesonNetworkData[], useTestnet = false): MesonPresets {
-    return new MesonPresets(networks, MesonNetwork.create, useTestnet)
+    return new MesonPresets(networks, useTestnet)
   }
 
   protected isTestnet = false
 
-  protected networks: T[] = []
+  protected networks: MesonNetwork[] = []
 
-  protected networkIdMap: Record<string, T> = {}
+  protected networkIdMap: Record<string, MesonNetwork> = {}
 
-  protected networkShortCoinTypeMap: Record<string, T> = {}
+  protected networkShortCoinTypeMap: Record<string, MesonNetwork> = {}
 
-  protected networkChainIdMap: Record<string, T> = {}
+  protected networkChainIdMap: Record<string, MesonNetwork> = {}
 
-  protected constructor (networks: IMesonNetworkData[], creator: (data: IMesonNetworkData) => T, useTestnet = false) {
+  protected constructor (networks: IMesonNetworkData[], useTestnet = false) {
+    this.initNetworks(networks, useTestnet)
+  }
+
+  public initNetworks (data: IMesonNetworkData[], useTestnet = false) {
+
     this.isTestnet = useTestnet
-    this.initNetworks(networks, creator)
+    this.networks = []
+    this.networkIdMap = {}
+    this.networkShortCoinTypeMap = {}
+    this.networkChainIdMap = {}
+
+    data.forEach(config => {
+      const network = MesonNetwork.create(config)
+
+      this.networkIdMap[network.networkId] = network
+      this.networkShortCoinTypeMap[network.shortSlip44] = network
+      this.networkChainIdMap[network.chainId] = network
+      this.networks.push(network)
+    })
   }
 
   // region Public Methods
@@ -36,7 +53,7 @@ export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMes
     return this.isTestnet
   }
 
-  public getNetworks (): T[] {
+  public getNetworks (): MesonNetwork[] {
     return this.networks
   }
 
@@ -52,7 +69,7 @@ export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMes
     return Boolean(this.networkShortCoinTypeMap[shortSlip44])
   }
 
-  public getNetworkByNetworkId (networkId: string): T {
+  public getNetworkByNetworkId (networkId: string): MesonNetwork {
     if (!this.networkIdMap[networkId]) {
       throw new Error(`Network id = '${networkId}' not found`)
     }
@@ -60,7 +77,7 @@ export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMes
     return this.networkIdMap[networkId]
   }
 
-  public getNetworkFromShortCoinType (shortCoinType: string): T {
+  public getNetworkFromShortCoinType (shortCoinType: string): MesonNetwork {
     if (!this.networkShortCoinTypeMap[shortCoinType]) {
       throw new Error(`Network shortCoinType = '${shortCoinType}' not found`)
     }
@@ -68,7 +85,7 @@ export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMes
     return this.networkShortCoinTypeMap[shortCoinType]
   }
 
-  public getNetworkFromChainId (chainId: string): T {
+  public getNetworkFromChainId (chainId: string): MesonNetwork {
     if (!this.networkChainIdMap[chainId]) {
       throw new Error(`Network chainId = '${chainId}' not found`)
     }
@@ -77,20 +94,4 @@ export class MesonPresets<T extends MesonNetwork = MesonNetwork> implements IMes
   }
 
   // endregion
-
-  protected initNetworks (data: IMesonNetworkData[], creator: (data: IMesonNetworkData) => T) {
-    this.networks = []
-    this.networkIdMap = {}
-    this.networkShortCoinTypeMap = {}
-    this.networkChainIdMap = {}
-
-    data.forEach(config => {
-      const network = creator(config)
-
-      this.networkIdMap[network.networkId] = network
-      this.networkShortCoinTypeMap[network.shortSlip44] = network
-      this.networkChainIdMap[network.chainId] = network
-      this.networks.push(network)
-    })
-  }
 }
