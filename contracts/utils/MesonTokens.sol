@@ -15,6 +15,7 @@ contract MesonTokens {
   ///       3:       BUSD
   ///       6:       CUSD (Viction/Tomo)
   ///       7:       pUSD
+  ///       16:      USD1
   ///       17:      PoD USDC
   ///       18:      PoD USDT
   ///       19:      PoD BUSD

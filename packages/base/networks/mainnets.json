@@ -712,6 +712,14 @@
         "tokenIndex": 2
       },
       {
+        "name": "World Liberty Financial USD",
+        "symbol": "USD1",
+        "decimals": 6,
+        "addr": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+        "link": "address/USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB?network=mainnet",
+        "tokenIndex": 16
+      },
+      {
         "name": "SOL",
         "symbol": "SOL",
         "decimals": 9,
@@ -4355,6 +4363,44 @@
         "decimals": 18,
         "addr": "0x0000000000000000000000000000000000000001",
         "tokenIndex": 255
+      }
+    ]
+  },
+  {
+    "id": "hype",
+    "name": "HyperEVM",
+    "alias": "HYPE",
+    "chainId": "0x3e7",
+    "slip44": "0x800003e7",
+    "shortSlip44": "0x03e7",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.hyperliquid.xyz/evm",
+    "explorer": "https://hyperevmscan.io",
+    "nativeCurrency": {
+      "name": "HYPE",
+      "symbol": "HYPE",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "USD₮0",
+        "symbol": "USD₮0",
+        "decimals": 6,
+        "addr": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+        "tokenIndex": 2
+      },
+      {
+        "name": "HYPE",
+        "symbol": "HYPE",
+        "icon": "hype",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 191
       }
     ]
   }
