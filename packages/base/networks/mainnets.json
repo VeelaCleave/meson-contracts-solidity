@@ -2243,6 +2243,15 @@
         "addr": "0x357b0b74bc833e95a115ad22604854d6b0fca151cecd94111770e5d6ffc9dc2b",
         "link": "fungible_asset/0x357b0b74bc833e95a115ad22604854d6b0fca151cecd94111770e5d6ffc9dc2b?network=mainnet",
         "tokenIndex": 2
+      },
+      {
+        "name": "OKX Wrapped BTC",
+        "symbol": "xBTC",
+        "icon": "xbtc",
+        "decimals": 8,
+        "addr": "0x81214a80d82035a190fcb76b6ff3c0145161c3a9f33d137f2bbaee4cfec8a387",
+        "link": "fungible_asset/0x81214a80d82035a190fcb76b6ff3c0145161c3a9f33d137f2bbaee4cfec8a387?network=mainnet",
+        "tokenIndex": 242
       }
     ]
   },

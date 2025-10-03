@@ -44,7 +44,7 @@ export class SuiWallet implements IMesonSuiWallet {
 
   public async transfer ({ to, value }, options?: SuiTransactionBlockResponseOptions) {
     const transaction = new SuiTransaction()
-    const [coin] = transaction.splitCoins(transaction.gas, [value])
+    const [coin] = transaction.splitCoins(transaction.gas, [value.toString()])
     transaction.transferObjects([coin], to)
     const result = await this.networkClient.signAndExecuteTransaction({ signer: this.keypair, transaction, options })
     return {

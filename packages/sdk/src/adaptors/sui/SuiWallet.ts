@@ -19,7 +19,7 @@ export default class SuiWallet extends SuiAdaptor {
 
   async transfer({ to, value }, options?: SuiTransactionBlockResponseOptions) {
     const transaction = new SuiTransaction()
-    const [coin] = transaction.splitCoins(transaction.gas, [value])
+    const [coin] = transaction.splitCoins(transaction.gas, [value.toString()])
     transaction.transferObjects([coin], to)
     const result = await this.client.signAndExecuteTransaction({ signer: this.keypair, transaction, options })
     return {

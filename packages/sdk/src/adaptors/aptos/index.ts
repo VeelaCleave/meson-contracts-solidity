@@ -69,7 +69,7 @@ export function getContract(address: string, abi, adaptor: AptosAdaptor) {
     const generalStore = await memoizedGetGeneralStore()
     const indexes: number[] = []
     const tokens: string[] = []
-    for (const i of [1, 2]) {
+    for (const i of [1, 2, 242]) {
       const result = await readTable(generalStore.supported_assets.handle, {
         key_type: 'u8',
         value_type: '0x1::object::Object<0x1::fungible_asset::Metadata>',
