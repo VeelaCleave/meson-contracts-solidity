@@ -115,7 +115,8 @@
     "deploy:memecore": "hardhat deploy --mainnet memecore --upgradable true",
     "deploy:plume": "hardhat deploy --mainnet plume --upgradable true",
     "deploy:uni": "hardhat deploy --mainnet uni --upgradable true",
-    "deploy:hype": "hardhat deploy --mainnet hype --upgradable true"
+    "deploy:hype": "hardhat deploy --mainnet hype --upgradable true",
+    "deploy:plasma": "hardhat deploy --mainnet plasma --upgradable true"
   },
   "devDependencies": {
     "@matterlabs/hardhat-zksync-deploy": "^0.6.2",

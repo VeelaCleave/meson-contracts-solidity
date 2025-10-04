@@ -4412,5 +4412,43 @@
         "tokenIndex": 191
       }
     ]
+  },
+  {
+    "id": "plasma",
+    "name": "Plasma",
+    "alias": "XPL",
+    "chainId": "0x2611",
+    "slip44": "0x80002611",
+    "shortSlip44": "0x2611",
+    "extensions": [
+      "metamask",
+      "walletconnect"
+    ],
+    "addressFormat": "ethers",
+    "url": "https://rpc.plasma.to",
+    "explorer": "https://plasmascan.to",
+    "nativeCurrency": {
+      "name": "XPL",
+      "symbol": "XPL",
+      "decimals": 18
+    },
+    "mesonAddress": "0x25aB3Efd52e6470681CE037cD546Dc60726948D3",
+    "tokens": [
+      {
+        "name": "USDT0",
+        "symbol": "USDT0",
+        "decimals": 6,
+        "addr": "0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb",
+        "tokenIndex": 2
+      },
+      {
+        "name": "XPL",
+        "symbol": "XPL",
+        "icon": "xpl",
+        "decimals": 18,
+        "addr": "0x0000000000000000000000000000000000000001",
+        "tokenIndex": 191
+      }
+    ]
   }
 ]
