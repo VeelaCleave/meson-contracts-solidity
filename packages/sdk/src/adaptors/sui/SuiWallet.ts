@@ -37,6 +37,31 @@ export default class SuiWallet extends SuiAdaptor {
     if (!(transaction instanceof SuiTransaction)) {
       return this.transfer(transaction, options)
     }
+
+    const txClone = SuiTransaction.from(transaction)
+    txClone.setSender(this.address)
+    const dry = await this.client.dryRunTransactionBlock({ transactionBlock: await txClone.build({ client: this.client }) })
+    const {
+      computationCost = '0',
+      storageCost = '0',
+      storageRebate = '0',
+    } = dry.effects?.gasUsed || {}
+    const gasNeeded = BigInt(computationCost) + BigInt(storageCost) - BigInt(storageRebate)
+
+    const { data } = await this.client.getCoins({ owner: this.address, coinType: '0x2::sui::SUI', limit: 20 })
+    const pool = data.sort(() => Math.random() - 0.5)
+
+    const gasCoins = []
+    let collected = 0n
+    for (const c of pool) {
+      gasCoins.push({ objectId: c.coinObjectId, version: c.version, digest: c.digest })
+      collected += BigInt(c.balance)
+      if (collected >= gasNeeded) {
+        break
+      }
+    }
+
+    transaction.setGasPayment(gasCoins)
     const result = await this.client.signAndExecuteTransaction({ signer: this.keypair, transaction, options })
     return {
       hash: result.digest,
