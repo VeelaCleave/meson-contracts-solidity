@@ -98,7 +98,7 @@ export default class TonAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        meson.timer(timeout * 1000).then(() => {
+        meson.timer(timeout).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

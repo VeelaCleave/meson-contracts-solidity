@@ -117,7 +117,7 @@ export default class AptosAdaptor implements IAdaptor {
       transactionHash: hash,
       options: {
         checkSuccess: !!confirmations,
-        timeoutSecs: timeout || 20
+        timeoutSecs: (timeout || 20_000) / 1000
       }
     })
     return _wrapAptosTx(result)

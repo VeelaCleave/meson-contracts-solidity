@@ -130,8 +130,11 @@ export default class BtcAdaptor implements IAdaptor {
 
   async #getTransaction(hash: string) {
     const response = await fetch(`${this.nodeUrl}/tx/${hash}`)
-    const info = await response.json()
-    return info
+    const result = await response.text()
+    if (result.includes('Transaction not found')) {
+      return
+    }
+    return JSON.parse(result)
   }
 
   protected async _getFeeRate() {
@@ -144,6 +147,10 @@ export default class BtcAdaptor implements IAdaptor {
     return new Promise<WrappedTransaction>((resolve, reject) => {
       const tryGetTransaction = async () => {
         const info = await this.#getTransaction(hash)
+        if (!info) {
+          resolve(undefined)
+          return
+        }
         const height = await this.getBlockNumber()
         if (info.status.confirmed && height - info.status.block_height + 1 >= (confirmations || 1)) {
           clearInterval(h)
@@ -154,7 +161,7 @@ export default class BtcAdaptor implements IAdaptor {
       tryGetTransaction()
 
       if (timeout) {
-        meson.timer(timeout * 1000).then(() => {
+        meson.timer(timeout).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })
