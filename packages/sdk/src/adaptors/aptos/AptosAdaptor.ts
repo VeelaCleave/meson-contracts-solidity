@@ -63,19 +63,28 @@ export default class AptosAdaptor implements IAdaptor {
   }
 
   async getLogs(filter) {
-    const list1 = await this.client.getAccountEventsByEventType({
-      accountAddress: '0x0',
-      eventType: `${filter.address}::MesonSwap::SwapExecuted`,
-      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] }
+    const query = `
+      query QueryMesonEvents($fromBlock: numeric, $toBlock: numeric, $limit: Int) {
+        meson_swaps(
+          where: { block_height: { _gte: $fromBlock, _lte: $toBlock } }
+          order_by: { version: desc }
+          limit: $limit
+        ) {
+          encoded
+          event
+          hash
+          version
+          block_height
+        }
+      }
+    `
+    const data = await this.client.queryIndexer<{ meson_swaps: unknown[] }>({
+      query: {
+        query,
+        variables: { fromBlock: filter.fromBlock || 0, toBlock: filter.toBlock || 1e12 },
+      }
     })
-    const list2 = await this.client.getAccountEventsByEventType({
-      accountAddress: '0x0',
-      eventType: `${filter.address}::MesonSwap::SwapPosted`,
-      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] }
-    })
-    return [...list1, ...list2]
-      .map(raw => _wrapAptosEvent(raw, filter.address))
-      .sort((e1, e2) => e2.blockNumber - e1.blockNumber)
+    return data.meson_swaps.map(raw => _wrapAptosEvent(raw, filter.address))
   }
 
   on () {}
@@ -125,11 +134,11 @@ export default class AptosAdaptor implements IAdaptor {
 }
 
 function _wrapAptosEvent(raw, address) {
-  const { transaction_block_height, transaction_version } = raw
+  const { block_height, hash } = raw
   return {
-    blockNumber: transaction_block_height,
+    blockNumber: block_height,
     address,
-    transactionHash: transaction_version.toString(),
+    transactionHash: hash,
   }
 }
 

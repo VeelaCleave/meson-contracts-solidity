@@ -6,11 +6,14 @@ export class ExtendedAptosClient extends AptosClient {
   constructor(url: string) {
     super(new AptosConfig({
       fullnode: url,
-      indexer: `https://api.mainnet.aptoslabs.com/v1/graphql`,
+      indexer: process.env.APTOS_GRAPHQL_URL || `https://api.mainnet.aptoslabs.com/v1/graphql`,
       network: Network.CUSTOM,
-      clientConfig: {
-        API_KEY: process.env.APTOS_API_KEY,
-      }
+      fullnodeConfig: {
+        HEADERS: { Authorization: `Bearer ${process.env.APTOS_API_KEY}` },
+      },
+      indexerConfig: {
+        HEADERS: { Authorization: `Bearer ${process.env.APTOS_GRAPHQL_API_KEY}` },
+      },
     }))
   }
 }
