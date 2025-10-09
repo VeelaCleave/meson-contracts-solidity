@@ -27,7 +27,10 @@ export function getWalletFromExtension(ext, adaptor: SuiAdaptor): SuiExtWallet {
 
 export function getContract(address: string, abi, adaptor: SuiAdaptor) {
   const getMetadata = memoize(async () => {
-    const obj = await adaptor.client.getObject({ id: address, options: { showPreviousTransaction: true } })
+    const obj = await adaptor.client.getObject({
+      id: '0x371a30d40fcc357a37d412c4750a57303d58c9482e5f51886e46f7bf774028f3',
+      options: { showPreviousTransaction: true },
+    })
     const result = await adaptor.client.getTransactionBlock({ digest: obj.data.previousTransaction, options: { showEffects: true } })
     const ownedObjects = await Promise.all(
       result.effects.created.filter(obj => !!obj.owner['AddressOwner']).map(obj => getObject(obj.reference.objectId))

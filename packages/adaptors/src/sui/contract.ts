@@ -17,7 +17,10 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
   const client = adaptor instanceof SuiWallet ? adaptor.networkClient : adaptor
 
   const getMetadata = memoize(async () => {
-    const obj = await client.getObject({ id: address, options: { showPreviousTransaction: true } })
+    const obj = await client.getObject({
+      id: '0x371a30d40fcc357a37d412c4750a57303d58c9482e5f51886e46f7bf774028f3',
+      options: { showPreviousTransaction: true },
+    })
     const result: MesonData = await client.getTransactionBlock({
       digest: obj.data.previousTransaction,
       options: { showEffects: true },
