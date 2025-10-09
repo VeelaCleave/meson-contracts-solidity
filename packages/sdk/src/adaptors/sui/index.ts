@@ -121,14 +121,18 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
     return Number(poolIndex)
   }
 
-  const pickCoinObjects = async (tokenAddr: string, amount: BigNumberish) => {
+  const pickCoinObjects = async (tokenAddr: string, swapValue: BigNumberish) => {
+    const data = await adaptor.client.getCoinMetadata({ coinType: tokenAddr })
+    const amount = data.decimals >= 6
+      ? BigNumber.from(swapValue).mul(10 ** (data.decimals - 6))
+      : BigNumber.from(swapValue).div(10 ** (6 - data.decimals))
+
     const signer = (<SuiWallet>adaptor).address
     const coins = await adaptor.client.getCoins({
       owner: signer,
       coinType: tokenAddr,
     })
-    const bnAmount = BigNumber.from(amount)
-    const enoughCoins = coins.data.find(obj => bnAmount.lte(obj.balance))
+    const enoughCoins = coins.data.find(obj => amount.lte(obj.balance))
     if (enoughCoins) {
       return [enoughCoins]
     }
@@ -138,7 +142,7 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
     for (const obj of coins.data) {
       pickedCoins.push(obj)
       mergedAmount = mergedAmount.add(obj.balance)
-      if (mergedAmount.gte(bnAmount)) {
+      if (mergedAmount.gte(amount)) {
         return pickedCoins
       }
     }
@@ -456,6 +460,16 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
                   transaction.object(metadata.storeG),
                   transaction.object('0x6'),
                 ]
+              } else if (prop === 'simpleExecuteSwap') {
+                const tokenAddr = await getTokenAddr(swap.inToken)
+                const coinList = await pickCoinObjects(tokenAddr, swap.amount)
+                payload.typeArguments = [await getTokenAddr(swap.inToken)]
+                payload.arguments = [
+                  _vectorize(transaction, swap.encoded),
+                  transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
+                ]
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
@@ -496,14 +510,6 @@ export function getContract(address: string, abi, adaptor: SuiAdaptor) {
                   transaction.object(metadata.storeG),
                   transaction.object('0x6'),
                 ]
-              } else if (prop === 'simpleRelease') {
-                const [_, recipient] = args
-                payload.typeArguments = [await getTokenAddr(swap.outToken)]
-                payload.arguments = [
-                  _vectorize(transaction, swap.encoded),
-                  transaction.pure.address(recipient),
-                  transaction.object(metadata.storeG),
-                ]
               }
             }
 
@@ -534,9 +540,8 @@ function _findMesonMethodModule(method) {
       'unlock',
       'release',
       'directRelease',
-      'simpleRelease',
     ],
-    MesonSwap: ['postSwap', 'bondSwap', 'cancelSwap', 'executeSwap'],
+    MesonSwap: ['postSwap', 'bondSwap', 'cancelSwap', 'executeSwap', 'simpleExecuteSwap'],
   }
 
   for (const module of Object.keys(moduleMethods)) {

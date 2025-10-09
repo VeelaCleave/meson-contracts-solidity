@@ -2314,7 +2314,7 @@
       "symbol": "SUI",
       "decimals": 9
     },
-    "mesonAddress": "0x371a30d40fcc357a37d412c4750a57303d58c9482e5f51886e46f7bf774028f3",
+    "mesonAddress": "0x4ddff6c6a7892e5b57ea9e25ceaa602d0cbf892a351565cac730b8ad6c17e895",
     "tokens": [
       {
         "name": "wUSDC",
@@ -2349,6 +2349,15 @@
         "addr": "0x375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
         "link": "coin/0x375f70cf2ae4c00bf37117d0c85a2c71545e6ee05c4a5c7d282cd66a4504b068::usdt::USDT",
         "tokenIndex": 10
+      },
+      {
+        "name": "OKX Wrapped BTC",
+        "symbol": "xBTC",
+        "icon": "xbtc",
+        "decimals": 8,
+        "addr": "0x876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+        "link": "coin/0x876a4b7bce8aeaef60464c11f4026903e9afacab79b9b142686158aa86560b50::xbtc::XBTC",
+        "tokenIndex": 242
       }
     ]
   },
