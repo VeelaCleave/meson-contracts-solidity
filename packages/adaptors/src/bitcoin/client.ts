@@ -135,8 +135,11 @@ export class BitcoinNetworkClient extends MesonNetworkClientBase<'bitcoin'> impl
 
   async #getTransaction (hash: string) {
     const response = await fetch(`${this.nodeUrl}/tx/${hash}`)
-    const info = await response.json()
-    return info
+    const result = await response.text()
+    if (result.includes('Transaction not found')) {
+      return
+    }
+    return JSON.parse(result)
   }
 
   public async _getFeeRate () {
@@ -149,6 +152,12 @@ export class BitcoinNetworkClient extends MesonNetworkClientBase<'bitcoin'> impl
     return new Promise<WrappedTransaction>((resolve, reject) => {
       const tryGetTransaction = async () => {
         const info = await this.#getTransaction(hash)
+
+        if (!info) {
+          resolve(undefined)
+          return
+        }
+
         const height = await this.getBlockNumber()
         if (info.status.confirmed && height - info.status.block_height + 1 >= (confirmations || 1)) {
           clearInterval(h)
@@ -159,7 +168,7 @@ export class BitcoinNetworkClient extends MesonNetworkClientBase<'bitcoin'> impl
       tryGetTransaction()
 
       if (timeout) {
-        meson.timer(timeout * 1000).then(() => {
+        meson.timer(timeout).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })

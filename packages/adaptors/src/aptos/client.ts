@@ -26,10 +26,13 @@ export class AptosNetworkClient extends MesonNetworkClientBase<'aptos'> implemen
       [
         new AptosConfig({
           fullnode: url,
-          indexer: 'https://api.mainnet.aptoslabs.com/v1/graphql',
+          indexer: process.env.APTOS_GRAPHQL_URL || 'https://api.mainnet.aptoslabs.com/v1/graphql',
           network: Network.CUSTOM,
-          clientConfig: {
-            API_KEY: process.env.APTOS_API_KEY,
+          fullnodeConfig: {
+            HEADERS: { Authorization: `Bearer ${process.env.APTOS_API_KEY}` },
+          },
+          indexerConfig: {
+            HEADERS: { Authorization: `Bearer ${process.env.APTOS_GRAPHQL_API_KEY}` },
           },
         }),
       ],
@@ -86,19 +89,28 @@ export class AptosNetworkClient extends MesonNetworkClientBase<'aptos'> implemen
   }
 
   async getLogs (filter) {
-    const list1 = await this.getAccountEventsByEventType({
-      accountAddress: '0x0',
-      eventType: `${filter.address}::MesonSwap::SwapExecuted`,
-      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] },
+    const query = `
+      query QueryMesonEvents($fromBlock: numeric, $toBlock: numeric, $limit: Int) {
+        meson_swaps(
+          where: { block_height: { _gte: $fromBlock, _lte: $toBlock } }
+          order_by: { version: desc }
+          limit: $limit
+        ) {
+          encoded
+          event
+          hash
+          version
+          block_height
+        }
+      }
+    `
+    const data = await this.queryIndexer<{ meson_swaps: unknown[] }>({
+      query: {
+        query,
+        variables: { fromBlock: filter.fromBlock || 0, toBlock: filter.toBlock || 1e12 },
+      },
     })
-    const list2 = await this.getAccountEventsByEventType({
-      accountAddress: '0x0',
-      eventType: `${filter.address}::MesonSwap::SwapPosted`,
-      options: { limit: 20, orderBy: [{ transaction_block_height: 'desc' }] },
-    })
-    return [...list1, ...list2]
-      .map(raw => _wrapAptosEvent(raw, filter.address))
-      .sort((e1, e2) => e2.blockNumber - e1.blockNumber)
+    return data.meson_swaps.map(raw => _wrapAptosEvent(raw, filter.address))
   }
 
   async send (method, params) {
@@ -138,7 +150,7 @@ export class AptosNetworkClient extends MesonNetworkClientBase<'aptos'> implemen
       transactionHash: hash,
       options: {
         checkSuccess: !!confirmations,
-        timeoutSecs: timeout || 20,
+        timeoutSecs: (timeout || 20_000) / 1000,
       },
     })
     return _wrapAptosTx(result)

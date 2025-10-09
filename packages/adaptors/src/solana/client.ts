@@ -126,7 +126,7 @@ export class SolanaNetworkClient extends MesonNetworkClientBase<'solana'> implem
       tryGetTransaction()
 
       if (timeout) {
-        meson.timer(timeout * 1000).then(() => {
+        meson.timer(timeout).then(() => {
           clearInterval(h)
           reject(new Error('Time out'))
         })
