@@ -106,14 +106,18 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
     return Number(poolIndex)
   }
 
-  const pickCoinObjects = async (tokenAddr: string, amount: BigNumberish) => {
+  const pickCoinObjects = async (tokenAddr: string, swapValue: BigNumberish) => {
+    const data = await client.getCoinMetadata({ coinType: tokenAddr })
+    const amount = data.decimals >= 6
+      ? BigNumber.from(swapValue).mul(10 ** (data.decimals - 6))
+      : BigNumber.from(swapValue).div(10 ** (6 - data.decimals))
+
     const signer = (adaptor as SuiWallet).address
     const coins = await client.getCoins({
       owner: signer,
       coinType: tokenAddr,
     })
-    const bnAmount = BigNumber.from(amount)
-    const enoughCoins = coins.data.find(obj => bnAmount.lte(obj.balance))
+    const enoughCoins = coins.data.find(obj => amount.lte(obj.balance))
     if (enoughCoins) {
       return [enoughCoins]
     }
@@ -123,7 +127,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
     for (const obj of coins.data) {
       pickedCoins.push(obj)
       mergedAmount = mergedAmount.add(obj.balance)
-      if (mergedAmount.gte(bnAmount)) {
+      if (mergedAmount.gte(amount)) {
         return pickedCoins
       }
     }
