@@ -457,6 +457,16 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
                   transaction.object(metadata.storeG),
                   transaction.object('0x6'),
                 ]
+              } else if (prop === 'simpleExecuteSwap') {
+                const tokenAddr = await getTokenAddr(swap.inToken)
+                const coinList = await pickCoinObjects(tokenAddr, swap.amount)
+                payload.typeArguments = [await getTokenAddr(swap.inToken)]
+                payload.arguments = [
+                  _vectorize(transaction, swap.encoded),
+                  transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
+                  transaction.object(metadata.storeG),
+                  transaction.object('0x6'),
+                ]
               } else if (prop === 'lockSwap') {
                 const [_, { initiator, recipient }] = args
                 payload.typeArguments = [await getTokenAddr(swap.outToken)]
@@ -497,14 +507,6 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
                   transaction.object(metadata.storeG),
                   transaction.object('0x6'),
                 ]
-              } else if (prop === 'simpleRelease') {
-                const [_, recipient] = args
-                payload.typeArguments = [await getTokenAddr(swap.outToken)]
-                payload.arguments = [
-                  _vectorize(transaction, swap.encoded),
-                  transaction.pure.address(recipient),
-                  transaction.object(metadata.storeG),
-                ]
               }
             }
 
@@ -535,9 +537,8 @@ function _findMesonMethodModule (method) {
       'unlock',
       'release',
       'directRelease',
-      'simpleRelease',
     ],
-    MesonSwap: ['postSwap', 'bondSwap', 'cancelSwap', 'executeSwap'],
+    MesonSwap: ['postSwap', 'bondSwap', 'cancelSwap', 'executeSwap', 'simpleExecuteSwap'],
   }
 
   for (const module of Object.keys(moduleMethods)) {
