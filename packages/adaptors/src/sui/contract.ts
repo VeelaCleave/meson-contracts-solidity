@@ -87,6 +87,8 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
     return tokens[i]
   }
 
+  const getTokenMetadata = memoize(async (tokenAddr: string) => client.getCoinMetadata({ coinType: tokenAddr }))
+
   // TODO: What if owner of pool is transferred?
   const ownerOfPool = memoize(async (poolIndex: BigNumberish) => {
     if (poolIndex.toString() === '0') {
@@ -109,12 +111,16 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
     return Number(poolIndex)
   }
 
-  const pickCoinObjects = async (tokenAddr: string, swapValue: BigNumberish) => {
-    const data = await client.getCoinMetadata({ coinType: tokenAddr })
+  const pickCoinBySwapValue = async (tokenAddr: string, swapValue: BigNumberish) => {
+    const data = await getTokenMetadata(tokenAddr)
     const amount = data.decimals >= 6
       ? BigNumber.from(swapValue).mul(10 ** (data.decimals - 6))
       : BigNumber.from(swapValue).div(10 ** (6 - data.decimals))
 
+    return await pickCoinObjects(tokenAddr, amount)
+  }
+
+  const pickCoinObjects = async (tokenAddr: string, amount: BigNumber) => {
     const signer = (adaptor as SuiWallet).address
     const coins = await client.getCoins({
       owner: signer,
@@ -253,13 +259,13 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
 
             // ERC20 like
             if (prop === 'name') {
-              const data = await client.getCoinMetadata({ coinType: address })
+              const data = await getTokenMetadata(address)
               return data.name
             } else if (prop === 'symbol') {
-              const data = await client.getCoinMetadata({ coinType: address })
+              const data = await getTokenMetadata(address)
               return data.symbol
             } else if (prop === 'decimals') {
-              const data = await client.getCoinMetadata({ coinType: address })
+              const data = await getTokenMetadata(address)
               return data.decimals
             } else if (prop === 'balanceOf') {
               return await client._getTokenBalance(args[0], address)
@@ -277,7 +283,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
             } else if (prop === 'poolOfAuthorizedAddr') {
               return await poolOfAuthorizedAddr(args[0])
             } else if (prop === 'poolTokenBalance') {
-              const [token, poolOwner] = args
+              const [tokenAddr, poolOwner] = args
               const poolIndex = await poolOfAuthorizedAddr(poolOwner)
               if (!poolIndex) {
                 return BigNumber.from(0)
@@ -285,16 +291,19 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
               const storeG = await getStoreG()
               const poolsForCoin = await getDynamicFieldValue(storeG.in_pool_coins, {
                 type: '0x1::type_name::TypeName',
-                value: token.replace('0x', ''),
+                value: tokenAddr.replace('0x', ''),
               })
               if (!poolsForCoin) {
                 return BigNumber.from(0)
               }
               const poolCoins = await getDynamicFieldValue(poolsForCoin, { type: 'u64', value: poolIndex.toString() })
+
               if (!poolCoins) {
                 return BigNumber.from(0)
               }
-              return BigNumber.from(poolCoins.fields.balance)
+              const data = await getTokenMetadata(tokenAddr)
+              const balance = BigNumber.from(poolCoins.fields.balance)
+              return data.decimals >= 6 ? balance.div(10 ** (data.decimals - 6)) : balance.mul(10 ** (6 - data.decimals))
             } else if (prop === 'serviceFeeCollected') {
               const [tokenIndex] = args
               const tokenAddr = await getTokenAddr(tokenIndex)
@@ -310,7 +319,9 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
               if (!poolCoins) {
                 return BigNumber.from(0)
               }
-              return BigNumber.from(poolCoins.fields.balance)
+              const data = await getTokenMetadata(tokenAddr)
+              const balance = BigNumber.from(poolCoins.fields.balance)
+              return data.decimals >= 6 ? balance.div(10 ** (data.decimals - 6)) : balance.mul(10 ** (6 - data.decimals))
             } else if (prop === 'getPostedSwap') {
               const storeG = await getStoreG()
               const swap = meson.Swap.decode(args[0])
@@ -370,11 +381,11 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
 
             if (prop === 'transfer') {
               const [to, value] = args
-              const coins = await pickCoinObjects(address, value)
+              const coins = await pickCoinObjects(address, BigNumber.from(value))
               if (coins.length > 1) {
                 throw new Error('Need to merge coins.')
               }
-              const [coin] = transaction.splitCoins(transaction.object(coins[0].coinObjectId), [value])
+              const [coin] = transaction.splitCoins(transaction.object(coins[0].coinObjectId), [value.toString()])
               transaction.transferObjects([coin], to)
             } else if (prop === 'addSupportToken') {
               const [tokenAddr, tokenIndex] = args
@@ -389,7 +400,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
               const tokenIndex = poolTokenIndex.div(2 ** 40).toNumber()
               const poolIndex = poolTokenIndex.mod(BigNumber.from(2).pow(40)).toHexString()
               const tokenAddr = await getTokenAddr(tokenIndex)
-              const coinList = await pickCoinObjects(tokenAddr, args[0])
+              const coinList = await pickCoinBySwapValue(tokenAddr, args[0])
               payload.typeArguments = [tokenAddr]
               payload.arguments = [
                 transaction.pure.u64(BigNumber.from(args[0]).toHexString()),
@@ -425,7 +436,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
                 payload.target = `${address}::${module}::postSwapFromInitiator` // TODO: update contract
                 const [_, initiator, poolIndex] = args
                 const tokenAddr = await getTokenAddr(swap.inToken)
-                const coinList = await pickCoinObjects(tokenAddr, swap.amount)
+                const coinList = await pickCoinBySwapValue(tokenAddr, swap.amount)
                 payload.typeArguments = [tokenAddr]
                 payload.arguments = [
                   _vectorize(transaction, swap.encoded),
@@ -462,7 +473,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
                 ]
               } else if (prop === 'simpleExecuteSwap') {
                 const tokenAddr = await getTokenAddr(swap.inToken)
-                const coinList = await pickCoinObjects(tokenAddr, swap.amount)
+                const coinList = await pickCoinBySwapValue(tokenAddr, swap.amount)
                 payload.typeArguments = [tokenAddr]
                 payload.arguments = [
                   _vectorize(transaction, swap.encoded),
