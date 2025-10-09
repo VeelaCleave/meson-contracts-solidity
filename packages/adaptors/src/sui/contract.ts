@@ -460,7 +460,7 @@ export function getContract (address: string, abi: MesonData, adaptor: IMesonSui
               } else if (prop === 'simpleExecuteSwap') {
                 const tokenAddr = await getTokenAddr(swap.inToken)
                 const coinList = await pickCoinObjects(tokenAddr, swap.amount)
-                payload.typeArguments = [await getTokenAddr(swap.inToken)]
+                payload.typeArguments = [tokenAddr]
                 payload.arguments = [
                   _vectorize(transaction, swap.encoded),
                   transaction.makeMoveVec({ elements: coinList.map(obj => transaction.object(obj.coinObjectId)) }),
