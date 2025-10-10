@@ -4,9 +4,9 @@
   "framework": "hardhat",
   "npmClient": "yarn",
   "compilers": {
-    "solc": "0.8.16",
+    "solc": "0.8.28",
     "truffle": "",
-    "evmVersion": "istanbul",
+    "evmVersion": "paris",
     "optimizer": {
       "enabled": true,
       "runs": 100
