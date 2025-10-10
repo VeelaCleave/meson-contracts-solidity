@@ -16,8 +16,9 @@ contract MesonSwap is IMesonSwapEvents, MesonStates {
   ///   salt: The salt value of this swap, carrying some information below:
   ///     salt & 0x80000000000000000000 == true => will release to an EOA address, otherwise a smart contract;
   ///     salt & 0x40000000000000000000 == true => will waive *service fee*;
-  ///     salt & 0x20000000000000000000 == true => meson.to;
-  ///     salt & 0x10000000000000000000 == true => API;
+  ///     salt & 0x30000000000000000000 == 0x3. => from TransferToMesonContract;
+  ///     salt & 0x30000000000000000000 == 0x2. => meson.to;
+  ///     salt & 0x30000000000000000000 == 0x1. => API;
   ///     salt & 0x08000000000000000000 == true => use *non-typed signing* (some wallets such as hardware wallets don't support EIP-712v1);
   ///     salt & 0x04000000000000000000 == true => swap for core token (n/a for releasing to contract);
   ///         salt & 0xfffff00000000000         => price for core token;

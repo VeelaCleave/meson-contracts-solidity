@@ -186,7 +186,7 @@ contract MesonStates is MesonTokens, MesonHelpers {
 
   /// @notice Determine if token has decimal 18 and therefore need to adjust amount
   /// @param tokenIndex The index of token. See `tokenForIndex` in `MesonTokens.sol`
-  function _amountFactor(uint8 tokenIndex) private pure returns (uint256) {
+  function _amountFactor(uint8 tokenIndex) public pure returns (uint256) {
     if (tokenIndex <= 32) {
       return 1;
     } else if (tokenIndex == 242 && SHORT_COIN_TYPE != 0x02ca && SHORT_COIN_TYPE != 0x1771) {
