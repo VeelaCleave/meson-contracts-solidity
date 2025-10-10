@@ -720,6 +720,15 @@
         "tokenIndex": 16
       },
       {
+        "name": "OKX Wrapped BTC",
+        "symbol": "xBTC",
+        "icon": "xbtc",
+        "decimals": 8,
+        "addr": "CtzPWv73Sn1dMGVU3ZtLv9yWSyUAanBni19YWDaznnkn",
+        "link": "address/CtzPWv73Sn1dMGVU3ZtLv9yWSyUAanBni19YWDaznnkn?network=mainnet",
+        "tokenIndex": 242
+      },
+      {
         "name": "SOL",
         "symbol": "SOL",
         "decimals": 9,
