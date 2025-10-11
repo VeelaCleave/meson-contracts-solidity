@@ -203,7 +203,7 @@ contract MesonHelpers is MesonConfig, Context {
   function _postedSwapFrom(address initiator, uint40 poolIndex, bool tokenNotFromInitiator)
     internal pure returns (uint208)
   {
-    return (tokenNotFromInitiator ? (uint208(1) << 200) : uint208(0)) | uint160(initiator) | poolIndex;
+    return (tokenNotFromInitiator ? (uint208(1) << 200) : uint208(0)) | (uint208(uint160(initiator)) << 40) | poolIndex;
   }
 
   /// @notice Decode `initiator` from `postedSwap`
