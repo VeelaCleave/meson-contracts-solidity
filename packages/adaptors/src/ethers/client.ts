@@ -29,7 +29,7 @@ export class EthersNetworkClient extends MesonNetworkClientBase<'ethers'> implem
       const h = setTimeout(() => {
         console.log('tx_timeout')
         reject(new Error('Time out'))
-      }, 10_000)
+      }, 30_000)
 
       this.callSuper('sendTransaction', signedTransaction).then(res => {
         clearTimeout(h)
