@@ -228,7 +228,8 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
     if (!feeWaived) { // If the swap should pay service fee (charged by Meson protocol)
       uint256 serviceFee = _serviceFee(encodedSwap);
       // Subtract service fee from the release amount
-      releaseAmount -= serviceFee;
+      // CLAMP: micro-swaps where amountToLock < serviceFee (has $0.50 floor) would underflow -> Panic(0x11)
+      releaseAmount = releaseAmount >= serviceFee ? releaseAmount - serviceFee : 0;
       // Collected service fee will be stored in `_balanceOfPoolToken` with `poolIndex = 0`.
       // Currently, no one is capable to withdraw fund from pool 0. In the future, Meson protocol
       // will specify the purpose of service fee and its usage permission, and upgrade the contract
@@ -238,7 +239,8 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
 
     uint256 amountToShare = _amountToShare(encodedSwap);
     if (amountToShare > 0) {
-      releaseAmount -= amountToShare;
+      // CLAMP: keep releaseAmount >= 0 after share deduction (same Panic(0x11) class)
+      releaseAmount = releaseAmount >= amountToShare ? releaseAmount - amountToShare : 0;
       _balanceOfPoolToken[_poolTokenIndexForOutToken(encodedSwap, _poolIndexToShare(encodedSwap))] += amountToShare;
     }
 
@@ -285,13 +287,15 @@ contract MesonPools is IMesonPoolsEvents, MesonStates {
 
     if (!feeWaived) {
       uint256 serviceFee = _serviceFee(encodedSwap);
-      releaseAmount -= serviceFee;
+      // CLAMP: micro-swaps where amountToLock < serviceFee (has $0.50 floor) would underflow -> Panic(0x11)
+      releaseAmount = releaseAmount >= serviceFee ? releaseAmount - serviceFee : 0;
       _balanceOfPoolToken[_poolTokenIndexForOutToken(encodedSwap, 0)] += serviceFee;
     }
 
     uint256 amountToShare = _amountToShare(encodedSwap);
     if (amountToShare > 0) {
-      releaseAmount -= amountToShare;
+      // CLAMP: keep releaseAmount >= 0 after share deduction (same Panic(0x11) class)
+      releaseAmount = releaseAmount >= amountToShare ? releaseAmount - amountToShare : 0;
       _balanceOfPoolToken[_poolTokenIndexForOutToken(encodedSwap, _poolIndexToShare(encodedSwap))] += amountToShare;
     }
 
